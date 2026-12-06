@@ -1515,14 +1515,197 @@
             </div>
         </section>
 
+        <!-- =================================================================
+             TAB 6: LUYỆN ĐỀ & CHỮA ĐỀ AI (CAMBRIDGE 17–21 | DỰ ĐOÁN 2026–2028 | AI CHỮA ĐỀ)
+             ================================================================= -->
+        <section id="view-exam" class="tab-panel stack">
+            <div class="segment">
+                <button onclick="switchSubTab('exam', 'cambridge')" id="sub-exam-cambridge" class="seg-btn active">Cambridge 17–21</button>
+                <button onclick="switchSubTab('exam', 'predict')" id="sub-exam-predict" class="seg-btn">Dự Đoán 2026–28</button>
+                <button onclick="switchSubTab('exam', 'review')" id="sub-exam-review" class="seg-btn">AI Chữa Đề</button>
+            </div>
+
+            <!-- SUB 6A: CAMBRIDGE 17–21 STUDIO & BAND CONVERTER -->
+            <div id="panel-exam-cambridge" class="stack">
+                <div class="card card-gold stack-sm">
+                    <div class="row-between">
+                        <div>
+                            <span class="pill pill-gold mono">CẬP NHẬT CAMBRIDGE 21 (2026)</span>
+                            <h3 class="title-sm" style="margin-top:6px;">Phòng Luyện Đề Chuẩn Cambridge</h3>
+                            <p class="muted-xs" style="font-size:11px;">Tạo đề chuẩn cấu trúc & bẫy của bộ Cambridge mới nhất (17–21) đủ 4 kỹ năng</p>
+                        </div>
+                        <button onclick="toggleMockExamTimer()" id="mockTimerBtn" class="btn btn-sm mono shrink-0">30:00</button>
+                    </div>
+
+                    <div class="grid-2">
+                        <select id="camBookSelect">
+                            <option value="Cambridge IELTS 21 (2026 - Mới nhất)">Cambridge 21 (2026 • Mới nhất)</option>
+                            <option value="Cambridge IELTS 20 (2025)">Cambridge 20 (2025)</option>
+                            <option value="Cambridge IELTS 19 (2024)">Cambridge 19 (2024)</option>
+                            <option value="Cambridge IELTS 18 (2023)">Cambridge 18 (2023)</option>
+                            <option value="Cambridge IELTS 17 (2022)">Cambridge 17 (2022)</option>
+                        </select>
+                        <select id="camTestSelect">
+                            <option value="Test 1">Test 1</option>
+                            <option value="Test 2">Test 2</option>
+                            <option value="Test 3">Test 3</option>
+                            <option value="Test 4">Test 4</option>
+                        </select>
+                    </div>
+
+                    <div class="grid-2">
+                        <select id="camSkillSelect">
+                            <option value="FULL4">Đủ 4 Kỹ Năng (Mini-Mock)</option>
+                            <option value="Listening">Listening (Audio UK/US)</option>
+                            <option value="Reading">Reading (Academic Passage)</option>
+                            <option value="Writing">Writing (Task 1 & 2)</option>
+                            <option value="Speaking">Speaking (Part 1-2-3)</option>
+                        </select>
+                        <select id="camTargetBand">
+                            <option value="Band 6.5">Mục tiêu Band 6.5</option>
+                            <option value="Band 7.5">Mục tiêu Band 7.5</option>
+                            <option value="Band 8.0+" selected>Mục tiêu Band 8.0+</option>
+                        </select>
+                    </div>
+
+                    <button onclick="generateExamPaper('cambridge')" id="genCamExamBtn" class="btn btn-gold w-full">
+                        <i data-lucide="file-check-2" style="width:15px;height:15px;"></i> Tạo Đề Chuẩn Cambridge & Bắt Đầu Làm
+                    </button>
+                </div>
+
+                <!-- Quy Đổi Band & Nhật Ký Điểm Cambridge Sách Giấy -->
+                <div class="card stack-sm">
+                    <div class="row-between">
+                        <div>
+                            <h3 class="title-sm">Quy Đổi Điểm & Nhật Ký Sách Cambridge</h3>
+                            <p class="muted-xs" style="font-size:11px;">Nhập số câu đúng (0–40) khi bạn làm sách giấy/PDF để tính Band & lưu lịch sử</p>
+                        </div>
+                        <span id="camLogCount" class="pill pill-jade mono">0 đề</span>
+                    </div>
+                    <div class="grid-3">
+                        <select id="calcSkillType" onchange="previewBandConvert()">
+                            <option value="L">Listening</option>
+                            <option value="R">Reading (Acad)</option>
+                        </select>
+                        <input id="calcRawScore" type="number" min="0" max="40" placeholder="Số câu đúng (0-40)" oninput="previewBandConvert()" class="mono">
+                        <div class="card-sub" style="display:flex;align-items:center;justify-content:center;padding:8px;">
+                            <span id="calcBandOut" class="mono text-gold" style="font-size:15px;font-weight:800;">Band —</span>
+                        </div>
+                    </div>
+                    <button onclick="saveCambridgeScoreLog()" class="btn btn-sm btn-jade w-full">Lưu Vào Nhật Ký & Cập Nhật Biểu Đồ Radar (+15 EXP)</button>
+                    <div id="camLogList" class="stack-sm" style="max-height:160px;overflow-y:auto;"></div>
+                </div>
+            </div>
+
+            <!-- SUB 6B: AI DỰ ĐOÁN ĐỀ THI 4 KỸ NĂNG (2026 / 2027 / 2028) -->
+            <div id="panel-exam-predict" class="hidden stack">
+                <div class="card card-violet stack-sm">
+                    <div>
+                        <span class="pill pill-violet mono">AI FORECAST ENGINE • 2026 – 2028</span>
+                        <h3 class="title-sm" style="margin-top:6px;">Tạo Đề Dự Đoán 4 Kỹ Năng Theo Năm</h3>
+                        <p class="muted-xs" style="font-size:11px;">Phân tích xu hướng đề thật & Cambridge 19–21 để dự đoán đề năm nay, năm sau & năm sau nữa</p>
+                    </div>
+                    <div class="grid-2">
+                        <select id="predictYearSelect">
+                            <option value="Năm nay (2026 - Xu hướng Quý 4)">Dự đoán Năm nay (2026)</option>
+                            <option value="Năm sau (2027 - Dự báo xu hướng mới)" selected>Dự đoán Năm sau (2027)</option>
+                            <option value="Năm sau nữa (2028 - Chủ đề tương lai)">Dự đoán Năm sau nữa (2028)</option>
+                            <option value="Tổng hợp từ đề mới nhất Cambridge 20-21">Dựa trên Cambridge 20–21 mới nhất</option>
+                        </select>
+                        <select id="predictSkillSelect">
+                            <option value="FULL4">Đủ 4 Kỹ Năng (L + R + W + S)</option>
+                            <option value="Listening">Chỉ Listening</option>
+                            <option value="Reading">Chỉ Reading</option>
+                            <option value="Writing">Chỉ Writing</option>
+                            <option value="Speaking">Chỉ Speaking</option>
+                        </select>
+                    </div>
+                    <input id="predictTopicInput" type="text" placeholder="Chủ đề trọng tâm (bỏ trống để AI tự chọn chủ đề hot nhất)...">
+                    <div id="predictQuickTopics" class="scroll-x"></div>
+                    <button onclick="generateExamPaper('predict')" id="genPredictExamBtn" class="btn btn-violet w-full">
+                        <i data-lucide="sparkles" style="width:15px;height:15px;"></i> Tạo Bộ Đề Dự Đoán 4 Kỹ Năng Ngay
+                    </button>
+                </div>
+            </div>
+
+            <!-- SHARED INTERACTIVE EXAM WORKSPACE (Hiển thị đề Cambridge / Dự Đoán để làm & chấm trực tiếp!) -->
+            <div id="activeExamWorkspace" class="hidden card stack" style="border-color:rgba(223,177,75,0.4);">
+                <div class="row-between" style="border-bottom:1px solid var(--border); padding-bottom:10px;">
+                    <div>
+                        <span id="examMetaTag" class="pill pill-gold mono">IELTS MOCK</span>
+                        <h3 id="examTitleText" class="title-sm" style="margin-top:4px;">Đề Thi 4 Kỹ Năng</h3>
+                    </div>
+                    <button onclick="closeActiveExam()" class="btn btn-xs btn-ghost">Đóng đề</button>
+                </div>
+                <div id="examBodyContainer" class="stack"></div>
+                <div class="row">
+                    <button onclick="submitAndGradeExam()" id="submitExamBtn" class="btn btn-gold flex-1">
+                        <i data-lucide="check-circle-2" style="width:15px;height:15px;"></i> Nộp Đề & AI Chữa Chi Tiết 4 Kỹ Năng (+80 EXP)
+                    </button>
+                </div>
+                <div id="examGradingReport" class="hidden selectable card-sub prose"></div>
+            </div>
+
+            <!-- SUB 6C: AI CHỮA ĐỀ & CHIẾN THUẬT LÀM BÀI ĐỦ 4 KỸ NĂNG -->
+            <div id="panel-exam-review" class="hidden stack">
+                <div class="card stack-sm">
+                    <div>
+                        <h3 class="title-sm text-jade">AI Chữa Lỗi Sai & Cách Làm Đủ 4 Kỹ Năng</h3>
+                        <p class="muted-xs" style="font-size:11px;">Dán câu hỏi/lỗi sai từ Cambridge 17–21 hoặc chụp ảnh trang đề để AI mổ xẻ bẫy & dạy cách làm</p>
+                    </div>
+                    <div class="grid-2">
+                        <select id="reviewSkillSelect">
+                            <option value="Reading">Reading (TFNG / Matching / MCQ)</option>
+                            <option value="Listening">Listening (Bẫy Distractors / Map)</option>
+                            <option value="Writing">Writing (Task 1 / Task 2)</option>
+                            <option value="Speaking">Speaking (Part 1 / 2 / 3)</option>
+                            <option value="Tất cả 4 kỹ năng">Tổng hợp 4 Kỹ Năng</option>
+                        </select>
+                        <select id="reviewSourceSelect">
+                            <option value="Cambridge IELTS 21 (2026)">Cambridge IELTS 21</option>
+                            <option value="Cambridge IELTS 20 (2025)">Cambridge IELTS 20</option>
+                            <option value="Cambridge IELTS 19 (2024)">Cambridge IELTS 19</option>
+                            <option value="Cambridge IELTS 17-18">Cambridge IELTS 17–18</option>
+                            <option value="Đề thi thật / Dự đoán 2026-2028">Đề thi thật / Dự đoán</option>
+                        </select>
+                    </div>
+                    <textarea id="reviewInputText" rows="4" placeholder="Dán câu hỏi, đoạn văn/transcript, đáp án bạn chọn và đáp án đúng (hoặc tải ảnh trang đề bên dưới)..."></textarea>
+                    <div class="row">
+                        <label class="btn btn-sm shrink-0" style="cursor:pointer;">
+                            <i data-lucide="camera" style="width:14px;height:14px;"></i> Chụp/Tải ảnh đề
+                            <input type="file" id="reviewImageInput" accept="image/*" class="hidden" onchange="handleReviewImageUpload(event)">
+                        </label>
+                        <select id="reviewFocusMode" class="flex-1">
+                            <option value="Mổ xẻ lỗi sai, bẫy Paraphrase & cách làm từng bước">Chữa lỗi + Chỉ bẫy + Cách làm</option>
+                            <option value="Hướng dẫn chiến thuật làm nhanh đạt Band 8.0">Chiến thuật làm nhanh Band 8.0</option>
+                            <option value="Giải thích từ vựng C1 & cấu trúc ăn điểm trong đề">Phân tích từ vựng & cấu trúc C1</option>
+                        </select>
+                    </div>
+                    <div id="reviewImageBadge" class="hidden card-sub row-between">
+                        <span style="font-size:12px;color:var(--gold);font-weight:700;">Đã đính kèm ảnh đề bài</span>
+                        <button onclick="clearReviewImage()" class="btn btn-xs btn-crimson">Xóa ảnh</button>
+                    </div>
+                    <button onclick="runAiExamReview()" id="runReviewBtn" class="btn btn-jade w-full">
+                        <i data-lucide="wand-2" style="width:15px;height:15px;"></i> AI Chữa Đề & Hướng Dẫn Cách Làm (+25 EXP)
+                    </button>
+                    <div id="reviewOutputBox" class="hidden selectable card-sub prose"></div>
+                    <button onclick="saveReviewMistakeToVault()" id="saveReviewErrBtn" class="hidden btn btn-sm btn-crimson w-full">+ Lưu Lỗi Này Vào Sổ Nợ Lỗi Sai (80/20)</button>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Bottom Dock Navigation -->
     <nav class="bottom-nav">
         <div class="nav-inner">
             <button onclick="switchMainTab('roadmap')" id="tab-btn-roadmap" class="nav-btn active">
-                <span class="nav-icon-wrap"><i data-lucide="compass" style="width:19px;height:19px;"></i></span>
+                <span class="nav-icon-wrap"><i data-lucide="compass" style="width:18px;height:18px;"></i></span>
                 <span>Tổng Đàn</span>
+            </button>
+            <button onclick="switchMainTab('exam')" id="tab-btn-exam" class="nav-btn">
+                <span class="nav-icon-wrap"><i data-lucide="file-check-2" style="width:18px;height:18px;"></i></span>
+                <span>Luyện Đề</span>
             </button>
             <button onclick="switchMainTab('qa')" id="tab-btn-qa" class="nav-btn">
                 <span class="nav-icon-wrap"><i data-lucide="message-square" style="width:19px;height:19px;"></i></span>
@@ -1575,7 +1758,8 @@
             CUSTOM_SHADOW: 'ielts_master_custom_shadow_v1',
             ERRORS: 'ielts_master_error_vault_v1',
             PREFS: 'ielts_master_prefs_v4',
-            BANDS: 'ielts_master_bands_v3'
+            BANDS: 'ielts_master_bands_v3',
+            EXAM_LOGS: 'ielts_master_exam_logs_v1'
         };
 
         const HOT_IELTS_TOPICS = [
@@ -3978,11 +4162,356 @@ Provide 5 collocations.` }] }], generationConfig: { responseMimeType: "applicati
             recordQuestProgress('t4', 1);
         }
 
+        // =========================================================================
+        // 11. EXAM LAB: CAMBRIDGE 17-21, AI FORECAST 2026-2028 & AI EXAM REVIEWER
+        // =========================================================================
+        let camExamLogs = [], currentMockExam = null, mockUserAnswers = {}, mockTimerInt = null, mockSecLeft = 30 * 60;
+        let pendingReviewImgBase64 = null, pendingReviewImgMime = null, lastReviewSummary = '';
+
+        function convertRawToIeltsBand(raw, type = 'L') {
+            const n = Math.min(40, Math.max(0, Number(raw) || 0));
+            const tableL = [[39,9.0],[37,8.5],[35,8.0],[32,7.5],[30,7.0],[26,6.5],[23,6.0],[18,5.5],[16,5.0],[13,4.5],[10,4.0],[6,3.5],[4,3.0]];
+            const tableR = [[39,9.0],[37,8.5],[35,8.0],[33,7.5],[30,7.0],[27,6.5],[23,6.0],[19,5.5],[15,5.0],[13,4.5],[10,4.0],[8,3.5],[6,3.0]];
+            const tbl = type === 'R' ? tableR : tableL;
+            for (const [minC, b] of tbl) { if (n >= minC) return b; }
+            return 2.5;
+        }
+
+        function previewBandConvert() {
+            const raw = document.getElementById('calcRawScore').value;
+            const out = document.getElementById('calcBandOut');
+            if (raw === '' || isNaN(Number(raw))) { out.textContent = 'Band —'; return; }
+            const b = convertRawToIeltsBand(raw, document.getElementById('calcSkillType').value);
+            out.textContent = `Band ${b.toFixed(1)}`;
+        }
+
+        function loadCamExamLogs() {
+            try { camExamLogs = JSON.parse(safeGet(STORAGE_KEYS.EXAM_LOGS, '[]')); } catch (_) { camExamLogs = []; }
+            renderCamExamLogs();
+            const pt = document.getElementById('predictQuickTopics');
+            if (pt) pt.innerHTML = HOT_IELTS_TOPICS.slice(0, 10).map(t => `<button type="button" onclick="document.getElementById('predictTopicInput').value='${t.replace(/'/g, "\\'")}'" class="topic-chip">${t}</button>`).join('');
+        }
+
+        function saveCambridgeScoreLog() {
+            const rawVal = document.getElementById('calcRawScore').value;
+            if (rawVal === '' || isNaN(Number(rawVal))) { showToast('Nhập số câu đúng (0–40) trước!', 'crimson'); return; }
+            const raw = Math.min(40, Math.max(0, Number(rawVal)));
+            const skill = document.getElementById('calcSkillType').value;
+            const band = convertRawToIeltsBand(raw, skill);
+            const book = document.getElementById('camBookSelect').value.split('(')[0].trim();
+            const test = document.getElementById('camTestSelect').value;
+            camExamLogs.unshift({ id: Date.now().toString(), date: getTodayStr(0), book, test, skill, raw, band });
+            camExamLogs = camExamLogs.slice(0, 40);
+            safeSet(STORAGE_KEYS.EXAM_LOGS, JSON.stringify(camExamLogs));
+            updateSkillBand(skill, band);
+            renderCamExamLogs();
+            document.getElementById('calcRawScore').value = '';
+            document.getElementById('calcBandOut').textContent = 'Band —';
+            gainExp(15, `${book} ${test}`, 10);
+        }
+
+        function renderCamExamLogs() {
+            const cnt = document.getElementById('camLogCount'), list = document.getElementById('camLogList');
+            if (!cnt || !list) return;
+            cnt.textContent = `${camExamLogs.length} đề`;
+            if (!camExamLogs.length) { list.innerHTML = `<p class="muted-xs" style="text-align:center;padding:6px 0;">Chưa có lịch sử luyện đề Cambridge.</p>`; return; }
+            list.innerHTML = camExamLogs.map(x => `
+                <div class="card-sub row-between" style="padding:8px 10px;">
+                    <div style="font-size:12px;"><strong>${escapeHtml(x.book)} • ${escapeHtml(x.test)}</strong> <span class="muted-xs">(${x.skill === 'L' ? 'Listening' : 'Reading'} • ${x.date})</span></div>
+                    <span class="pill pill-gold mono">${x.raw}/40 → ${Number(x.band).toFixed(1)}</span>
+                </div>`).join('');
+        }
+
+        function toggleMockExamTimer() {
+            const btn = document.getElementById('mockTimerBtn');
+            if (mockTimerInt) { clearInterval(mockTimerInt); mockTimerInt = null; mockSecLeft = 30 * 60; btn.textContent = '30:00'; btn.classList.remove('btn-gold'); return; }
+            btn.classList.add('btn-gold'); showToast('Bắt đầu bấm giờ luyện đề 30 phút!', 'gold');
+            mockTimerInt = setInterval(() => {
+                mockSecLeft--;
+                btn.textContent = `${String(Math.floor(mockSecLeft / 60)).padStart(2, '0')}:${String(mockSecLeft % 60).padStart(2, '0')}`;
+                if (mockSecLeft <= 0) { clearInterval(mockTimerInt); mockTimerInt = null; showToast('Hết giờ làm đề thi thử!', 'crimson'); }
+            }, 1000);
+        }
+
+        function closeActiveExam() {
+            document.getElementById('activeExamWorkspace').classList.add('hidden');
+        }
+
+        async function generateExamPaper(sourceMode) {
+            const isCam = sourceMode === 'cambridge';
+            const btn = document.getElementById(isCam ? 'genCamExamBtn' : 'genPredictExamBtn');
+            const ws = document.getElementById('activeExamWorkspace');
+            const body = document.getElementById('examBodyContainer');
+            const rep = document.getElementById('examGradingReport');
+
+            const sourceLabel = isCam
+                ? `${document.getElementById('camBookSelect').value} • ${document.getElementById('camTestSelect').value}`
+                : `Dự Đoán IELTS • ${document.getElementById('predictYearSelect').value}`;
+            const skill = isCam ? document.getElementById('camSkillSelect').value : document.getElementById('predictSkillSelect').value;
+            const targetBand = isCam ? document.getElementById('camTargetBand').value : 'Band 8.0+';
+            const topicHint = !isCam ? (document.getElementById('predictTopicInput').value.trim() || 'Xu hướng nóng toàn cầu (AI, Khí hậu, Giáo dục số, Kinh tế)') : 'Chuẩn phong cách Cambridge Academic mới nhất';
+
+            btn.disabled = true; btn.textContent = 'Đang khởi tạo đề thi chuẩn IELTS...';
+            ws.classList.remove('hidden'); rep.classList.add('hidden');
+            document.getElementById('examMetaTag').textContent = isCam ? 'CAMBRIDGE FORMAT' : 'AI FORECAST 2026–2028';
+            document.getElementById('examTitleText').textContent = `${sourceLabel} (${skill === 'FULL4' ? 'Đủ 4 Kỹ Năng' : skill})`;
+            body.innerHTML = '<div class="muted-xs">AI đang biên soạn bộ đề chuẩn format, bẫy Paraphrase & đáp án chấm tự động...</div>';
+            ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            const needL = skill === 'FULL4' || skill === 'Listening';
+            const needR = skill === 'FULL4' || skill === 'Reading';
+            const needW = skill === 'FULL4' || skill === 'Writing';
+            const needS = skill === 'FULL4' || skill === 'Speaking';
+
+            const schemaParts = [];
+            if (needL) schemaParts.push(`"listening": {"script": "90-120 word realistic IELTS Listening monologue/dialogue with Cambridge distractors", "questions": [{"q":"Question 1","opts":["Option A","Option B","Option C"],"ans":0,"explain":"Giải thích ngắn bằng tiếng Việt + chỉ bẫy"},{"q":"Question 2","opts":["A","B","C"],"ans":1,"explain":"..."}]}`);
+            if (needR) schemaParts.push(`"reading": {"title":"Academic Passage Title","passage":"150-180 word IELTS Academic Reading passage","questions":[{"q":"Statement 1","ans":"TRUE","explain":"Giải thích tiếng Việt + dẫn chứng"},{"q":"Statement 2","ans":"FALSE","explain":"..."},{"q":"Statement 3","ans":"NOT GIVEN","explain":"..."}]}`);
+            if (needW) schemaParts.push(`"writing": {"task_type":"Task 2","prompt":"Authentic IELTS Writing Task 2 prompt matching ${sourceLabel}","tip":"Gợi ý chiến thuật nhanh bằng tiếng Việt"}`);
+            if (needS) schemaParts.push(`"speaking": {"part1":"1 IELTS Part 1 question","part2":"IELTS Part 2 Cue Card","part3":"1 challenging IELTS Part 3 question"}`);
+
+            const prompt = `Create an authentic IELTS Academic practice paper modeled on "${sourceLabel}" (target ${targetBand}, theme: "${topicHint}"). Return ONLY valid raw JSON object containing: {${schemaParts.join(', ')}}`;
+
+            try {
+                const res = await fetchWithBackoff(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
+                });
+                currentMockExam = safeParseJson(res.candidates[0].content.parts[0].text, true);
+                currentMockExam._meta = sourceLabel;
+                mockUserAnswers = { L: {}, R: {} };
+                renderActiveMockExam();
+                showToast('Đã tạo xong đề thi! Bắt đầu làm bài ngay.', 'jade');
+            } catch (e) {
+                body.innerHTML = `<span class="text-crimson">Lỗi tạo đề: ${escapeHtml(e.message)}</span>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = isCam
+                    ? `<i data-lucide="file-check-2" style="width:15px;height:15px;"></i> Tạo Đề Chuẩn Cambridge & Bắt Đầu Làm`
+                    : `<i data-lucide="sparkles" style="width:15px;height:15px;"></i> Tạo Bộ Đề Dự Đoán 4 Kỹ Năng Ngay`;
+                safeRefreshIcons();
+            }
+        }
+
+        function renderActiveMockExam() {
+            const body = document.getElementById('examBodyContainer');
+            if (!currentMockExam) return;
+            let blocks = [];
+
+            if (currentMockExam.listening) {
+                const L = currentMockExam.listening;
+                blocks.push(`
+                <div class="card-sub stack-sm" style="border-color:rgba(129,140,248,0.32);">
+                    <div class="row-between">
+                        <span class="label-xs text-violet">1. LISTENING (Nghe Audio chuẩn UK/US)</span>
+                        <button onclick="document.getElementById('mockLScript').classList.toggle('hidden')" class="btn btn-xs btn-ghost">Hiện/Ẩn Script</button>
+                    </div>
+                    <div class="row">
+                        <button onclick="speakSentenceNative(currentMockExam.listening.script, false, currentAccent)" class="btn btn-sm btn-primary flex-1"><i data-lucide="play" style="width:13px;height:13px;"></i> Nghe Audio 1.0x</button>
+                        <button onclick="speakSentenceNative(currentMockExam.listening.script, true, currentAccent)" class="btn btn-sm shrink-0">Chậm 0.75x</button>
+                    </div>
+                    <div id="mockLScript" class="hidden selectable muted-xs" style="padding:8px;background:var(--surface);border-radius:10px;">${escapeHtml(L.script)}</div>
+                    ${(L.questions || []).map((q, qi) => `
+                        <div class="stack-sm" style="margin-top:4px;">
+                            <div style="font-size:12.5px;font-weight:700;">L${qi + 1}. ${escapeHtml(q.q)}</div>
+                            <div class="stack-sm">${(q.opts || []).map((o, oi) => `<button onclick="pickMockAns('L', ${qi}, ${oi}, this)" data-mock="L-${qi}" class="btn btn-sm w-full" style="justify-content:flex-start;text-align:left;">${String.fromCharCode(65 + oi)}. ${escapeHtml(o)}</button>`).join('')}</div>
+                        </div>`).join('')}
+                </div>`);
+            }
+
+            if (currentMockExam.reading) {
+                const R = currentMockExam.reading;
+                blocks.push(`
+                <div class="card-sub stack-sm" style="border-color:rgba(34,197,139,0.32);">
+                    <span class="label-xs text-jade">2. READING ACADEMIC (True / False / Not Given)</span>
+                    <div class="selectable prose" style="padding:10px;background:var(--surface);border-radius:10px;">
+                        <h4 style="margin-top:0;">${escapeHtml(R.title || 'Academic Passage')}</h4>
+                        <div>${escapeHtml(R.passage)}</div>
+                    </div>
+                    ${(R.questions || []).map((q, qi) => `
+                        <div class="stack-sm" style="margin-top:4px;">
+                            <div style="font-size:12.5px;font-weight:700;">R${qi + 1}. ${escapeHtml(q.q)}</div>
+                            <div class="grid-3">${['TRUE', 'FALSE', 'NOT GIVEN'].map(opt => `<button onclick="pickMockAns('R', ${qi}, '${opt}', this)" data-mock="R-${qi}" class="btn btn-sm">${opt}</button>`).join('')}</div>
+                        </div>`).join('')}
+                </div>`);
+            }
+
+            if (currentMockExam.writing) {
+                const W = currentMockExam.writing;
+                blocks.push(`
+                <div class="card-sub stack-sm" style="border-color:rgba(223,177,75,0.32);">
+                    <span class="label-xs text-gold">3. WRITING (${escapeHtml(W.task_type || 'Task 2')})</span>
+                    <div class="selectable" style="font-size:13px;font-weight:700;line-height:1.5;">${escapeHtml(W.prompt)}</div>
+                    ${W.tip ? `<div class="muted-xs">Chiến thuật: ${escapeHtml(W.tip)}</div>` : ''}
+                    <textarea id="mockWritingAns" rows="4" placeholder="Viết đoạn mở bài, dàn ý hoặc bài viết hoàn chỉnh của bạn tại đây..."></textarea>
+                </div>`);
+            }
+
+            if (currentMockExam.speaking) {
+                const S = currentMockExam.speaking;
+                blocks.push(`
+                <div class="card-sub stack-sm" style="border-color:rgba(229,72,77,0.32);">
+                    <div class="row-between">
+                        <span class="label-xs text-crimson">4. SPEAKING (Part 1 • 2 • 3)</span>
+                        <button onclick="speakSentenceNative(currentMockExam.speaking.part3 || currentMockExam.speaking.part1, false, currentAccent)" class="btn btn-xs">Nghe đề</button>
+                    </div>
+                    <div class="stack-sm" style="font-size:12.5px;">
+                        <div><strong>Part 1:</strong> ${escapeHtml(S.part1 || '')}</div>
+                        <div><strong>Part 2:</strong> ${escapeHtml(S.part2 || '')}</div>
+                        <div><strong>Part 3:</strong> ${escapeHtml(S.part3 || '')}</div>
+                    </div>
+                    <div class="row">
+                        <button onclick="toggleMockSpeakingMic()" id="mockSpkMicBtn" class="btn btn-crimson btn-icon shrink-0" title="Nhấn để nói • Nhấn lần 2 để dừng"><i data-lucide="mic" style="width:16px;height:16px;"></i></button>
+                        <textarea id="mockSpeakingAns" rows="2" placeholder="Nhấn Micro nói câu trả lời hoặc gõ tiếng Anh tại đây..." class="flex-1"></textarea>
+                    </div>
+                </div>`);
+            }
+
+            body.innerHTML = blocks.join('');
+            safeRefreshIcons();
+        }
+
+        function pickMockAns(skill, qIdx, val, btnEl) {
+            mockUserAnswers[skill][qIdx] = val;
+            document.querySelectorAll(`[data-mock="${skill}-${qIdx}"]`).forEach(b => b.classList.remove('btn-primary'));
+            btnEl.classList.add('btn-primary');
+        }
+
+        let mockSpkRec = null, isMockSpkRec = false;
+        function toggleMockSpeakingMic() {
+            const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { showToast('Không hỗ trợ Micro.', 'crimson'); return; }
+            const btn = document.getElementById('mockSpkMicBtn'), inp = document.getElementById('mockSpeakingAns');
+            if (isMockSpkRec && mockSpkRec) { isMockSpkRec = false; try { mockSpkRec.stop(); } catch (_) {} return; }
+            mockSpkRec = new SR(); mockSpkRec.lang = currentAccent === 'UK' ? 'en-GB' : 'en-US';
+            mockSpkRec.continuous = true; mockSpkRec.interimResults = true; isMockSpkRec = true;
+            btn.classList.add('mic-on'); showToast('Đang thu âm Speaking đề thi... Nhấn lại để dừng.', 'gold');
+            mockSpkRec.onresult = e => { if (inp) inp.value = extractCleanTranscript(e.results, false); };
+            mockSpkRec.onend = () => { isMockSpkRec = false; btn.classList.remove('mic-on'); };
+            mockSpkRec.start();
+        }
+
+        async function submitAndGradeExam() {
+            if (!currentMockExam) return;
+            const btn = document.getElementById('submitExamBtn'), rep = document.getElementById('examGradingReport');
+            btn.disabled = true; btn.textContent = 'Đang chấm & chữa chi tiết 4 kỹ năng...';
+            rep.classList.remove('hidden');
+
+            // 0ms Instant Objective Grading for Listening & Reading + Auto Error Vault!
+            let summaryLines = [], autoScoreSummary = [];
+            if (currentMockExam.listening) {
+                let ok = 0, qs = currentMockExam.listening.questions || [];
+                qs.forEach((q, i) => {
+                    const u = mockUserAnswers.L[i];
+                    if (u === q.ans) ok++;
+                    else addErrorToVault('Đề Listening', q.q.slice(0, 48), `${q.opts?.[q.ans] || ''} — ${q.explain || ''}`);
+                    summaryLines.push(`- **L${i + 1} (${u === q.ans ? 'ĐÚNG' : 'SAI'}):** Đáp án đúng **${String.fromCharCode(65 + q.ans)}** — ${q.explain || ''}`);
+                });
+                autoScoreSummary.push(`Listening: ${ok}/${qs.length}`);
+            }
+            if (currentMockExam.reading) {
+                let ok = 0, qs = currentMockExam.reading.questions || [];
+                qs.forEach((q, i) => {
+                    const u = mockUserAnswers.R[i] || 'Chưa chọn';
+                    if (u === q.ans) ok++;
+                    else addErrorToVault('Đề Reading', q.q.slice(0, 48), `Đáp án ${q.ans} — ${q.explain || ''}`);
+                    summaryLines.push(`- **R${i + 1} (${u === q.ans ? 'ĐÚNG' : 'SAI'}):** Chọn *${u}* | Đúng **${q.ans}** — ${q.explain || ''}`);
+                });
+                autoScoreSummary.push(`Reading: ${ok}/${qs.length}`);
+            }
+
+            const instantBlock = `### Chấm Tức Thì (${autoScoreSummary.join(' • ') || 'Tự luận'})\n` + summaryLines.join('\n');
+            rep.innerHTML = formatMarkdown(instantBlock + '\n\n*AI Giám khảo đang phân tích lỗi sai, chữa Writing/Speaking & hướng dẫn cách làm chuẩn 8.0...*');
+
+            const wAns = document.getElementById('mockWritingAns')?.value?.trim() || '';
+            const sAns = document.getElementById('mockSpeakingAns')?.value?.trim() || '';
+
+            try {
+                const aiPrompt = `Bạn là Giám khảo IELTS 8.5+. Học viên vừa làm đề "${currentMockExam._meta}".
+Kết quả trắc nghiệm: ${autoScoreSummary.join(', ')}.
+${currentMockExam.writing ? `Đề Writing: "${currentMockExam.writing.prompt}". Bài làm Writing: "${wAns || '(Chưa viết — hãy lập dàn ý & câu mẫu 8.0)'}".` : ''}
+${currentMockExam.speaking ? `Đề Speaking Part 3: "${currentMockExam.speaking.part3}". Câu trả lời Speaking: "${sAns || '(Chưa trả lời — hãy gợi ý câu trả lời mẫu 8.0)'}".` : ''}
+Hãy chữa đề sắc bén bằng tiếng Việt:
+1. Chấm Band ước lượng & sửa lỗi chi tiết cho Writing và Speaking (nếu học viên có làm) kèm bản nâng cấp Band 8.0+.
+2. Chỉ ra 3 bẫy kinh điển & cách làm nhanh nhất cho bộ đề này đủ các kỹ năng có trong đề.`;
+
+                await streamAI({ contents: [{ parts: [{ text: aiPrompt }] }] }, partial => {
+                    rep.innerHTML = formatMarkdown(instantBlock + '\n\n---\n\n' + partial);
+                });
+                adjustDaoHeart(8);
+                gainExp(80, 'Hoàn thành Đề Thi IELTS', 50);
+                recordQuestProgress('t4', 1);
+                playSfx('hit');
+            } catch (e) {
+                rep.innerHTML = formatMarkdown(instantBlock + `\n\n*Lưu ý AI:* ${e.message}`);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="check-circle-2" style="width:15px;height:15px;"></i> Nộp Đề & AI Chữa Chi Tiết 4 Kỹ Năng (+80 EXP)`;
+                safeRefreshIcons();
+            }
+        }
+
+        // Sub 6C: AI Exam Reviewer (Chữa đề sách giấy / ảnh chụp)
+        function handleReviewImageUpload(e) {
+            const f = e.target.files?.[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = ev => {
+                pendingReviewImgMime = f.type || 'image/png';
+                pendingReviewImgBase64 = ev.target.result.split(',')[1];
+                document.getElementById('reviewImageBadge').classList.remove('hidden');
+            };
+            r.readAsDataURL(f);
+        }
+        function clearReviewImage() {
+            pendingReviewImgBase64 = null; pendingReviewImgMime = null;
+            document.getElementById('reviewImageBadge').classList.add('hidden');
+            const inp = document.getElementById('reviewImageInput'); if (inp) inp.value = '';
+        }
+        async function runAiExamReview() {
+            const text = document.getElementById('reviewInputText').value.trim();
+            if (!text && !pendingReviewImgBase64) { showToast('Hãy dán nội dung câu hỏi/lỗi sai hoặc tải ảnh trang đề!', 'crimson'); return; }
+            const skill = document.getElementById('reviewSkillSelect').value;
+            const src = document.getElementById('reviewSourceSelect').value;
+            const mode = document.getElementById('reviewFocusMode').value;
+            const btn = document.getElementById('runReviewBtn'), out = document.getElementById('reviewOutputBox'), saveBtn = document.getElementById('saveReviewErrBtn');
+
+            btn.disabled = true; btn.textContent = 'AI đang mổ xẻ đề & cách làm...';
+            out.classList.remove('hidden'); saveBtn.classList.add('hidden');
+            out.innerHTML = 'Đang phân tích bẫy Cambridge & chiến thuật giải...';
+
+            const parts = [{ text: `Bạn là chuyên gia luyện thi IELTS 8.5+. Nguồn đề: ${src} | Kỹ năng: ${skill} | Yêu cầu: ${mode}.
+Nội dung học viên gửi: "${text || 'Xem ảnh trang đề đính kèm'}".
+Hãy trả lời sắc bén bằng tiếng Việt:
+1. Chỉ rõ đáp án đúng & dẫn chứng/từ khóa Paraphrase.
+2. Phân tích tại sao dễ sai (bẫy Distractor của Cambridge).
+3. Quy trình 3 bước làm dạng bài này đạt Band 8.0+.` }];
+            if (pendingReviewImgBase64) parts.push({ inlineData: { mimeType: pendingReviewImgMime, data: pendingReviewImgBase64 } });
+
+            try {
+                const full = await streamAI({ contents: [{ role: 'user', parts }] }, partial => {
+                    out.innerHTML = formatMarkdown(partial);
+                });
+                lastReviewSummary = `${src} (${skill}): ${(text || 'Đề từ ảnh').slice(0, 50)}`;
+                saveBtn.classList.remove('hidden');
+                gainExp(25, 'Chữa Đề AI', 15);
+            } catch (e) {
+                out.innerHTML = `<span class="text-crimson">${escapeHtml(e.message)}</span>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="wand-2" style="width:15px;height:15px;"></i> AI Chữa Đề & Hướng Dẫn Cách Làm (+25 EXP)`;
+                safeRefreshIcons();
+            }
+        }
+        function saveReviewMistakeToVault() {
+            if (!lastReviewSummary) return;
+            addErrorToVault('Chữa Đề Cambridge', lastReviewSummary, 'Đã chữa chi tiết bằng AI — cần ôn lại bẫy Paraphrase');
+            showToast('Đã lưu lỗi vào Sổ Nợ Lỗi Sai!', 'jade');
+            document.getElementById('saveReviewErrBtn').classList.add('hidden');
+        }
+
         window.onload = function() {
             safeRefreshIcons(); loadVoices(); updateApiStatusBadge(); setVoiceAccent(currentAccent, true);
             loadPrefsAndCultivation(); loadDailyTasks(); renderRoadmap(); loadLessonHistory();
             renderQaPromptBank(); loadQaHistory(); loadVocabAndSRS();
-            updateListeningUI(); renderShadowCard(); loadCustomSpeakingAndWriting();
+            updateListeningUI(); renderShadowCard(); loadCustomSpeakingAndWriting(); loadCamExamLogs();
             const draft = safeGet(STORAGE_KEYS.WRITING_DRAFT, '');
             if (draft) { document.getElementById('writingEssayInput').value = draft; handleWritingInput(); }
         };
