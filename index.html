@@ -1398,7 +1398,7 @@
                 <div id="speakingChatFeed" class="selectable stack-sm" style="max-height:40dvh; overflow-y:auto;"></div>
                 <div class="row" style="border-top:1px solid var(--border); padding-top:10px;">
                     <button onclick="toggleSpeakingMic()" id="speakingMicBtn" class="btn btn-crimson btn-icon shrink-0"><i data-lucide="mic" style="width:18px;height:18px;"></i></button>
-                    <input id="speakingTextInput" type="text" placeholder="Nói qua Micro hoặc gõ tiếng Anh..." class="flex-1" onkeydown="if(event.key==='Enter') submitSpeakingTurn()">
+                    <input id="speakingTextInput" type="text" placeholder="Nhấn Micro để nói • Nhấn lần nữa để phân tích luôn..." class="flex-1" onkeydown="if(event.key==='Enter') submitSpeakingTurn()">
                     <button onclick="submitSpeakingTurn()" id="speakingSendBtn" class="btn btn-primary shrink-0">Chấm</button>
                 </div>
             </div>
@@ -2680,30 +2680,64 @@ Provide 4 items in vocab, 3 in paraphrase, 2 in shadowing, 2 in listening, 2 in 
             for (const kw of kws) { const m = list.find(v => v.name.toLowerCase().includes(kw.toLowerCase())); if (m) return m; }
             return list[0] || cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith('en')) || null;
         }
+        let activeUtterance = null;
         function speakSentenceNative(text, isSlow = false, forcedAcc = null) {
-            if (activeAudioPlayer) { activeAudioPlayer.pause(); activeAudioPlayer = null; }
-            if (!('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-            const acc = forcedAcc || currentAccent, u = new SpeechSynthesisUtterance(text);
-            u.lang = acc === 'US' ? 'en-US' : 'en-GB';
-            const v = pickBestNativeVoice(acc); if (v) u.voice = v;
-            u.rate = isSlow ? 0.74 : 0.96; window.speechSynthesis.speak(u);
-        }
-        async function playNativeWord(word, forcedAcc = null) {
-            const acc = forcedAcc || currentAccent, clean = String(word || '').trim().toLowerCase(); if (!clean) return;
-            if (activeAudioPlayer) { activeAudioPlayer.pause(); activeAudioPlayer = null; }
-            if (clean.includes(' ')) { speakSentenceNative(word, false, acc); return; }
-            const k = `${clean}_${acc}`;
-            if (dictAudioCache[k]) { activeAudioPlayer = new Audio(dictAudioCache[k]); activeAudioPlayer.play().catch(() => speakSentenceNative(word, false, acc)); return; }
+            const cleanText = String(text || '').trim();
+            if (!cleanText) return;
+            if (activeAudioPlayer) { try { activeAudioPlayer.pause(); } catch (_) {} activeAudioPlayer = null; }
+            if (!('speechSynthesis' in window)) { showToast('Trình duyệt không hỗ trợ đọc giọng nói.', 'crimson'); return; }
+            const synth = window.speechSynthesis;
             try {
-                const res = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
-                if (!res.ok) throw new Error();
-                const data = await res.json();
-                const audios = (data[0]?.phonetics || []).map(p => p.audio).filter(Boolean);
-                const chosen = acc === 'UK' ? (audios.find(u => /-uk\.mp3/i.test(u)) || audios[0]) : (audios.find(u => /-us\.mp3/i.test(u)) || audios[0]);
-                if (chosen) { dictAudioCache[k] = chosen; activeAudioPlayer = new Audio(chosen); await activeAudioPlayer.play(); return; }
+                if (synth.speaking || synth.pending) synth.cancel();
+                if (synth.paused) synth.resume();
             } catch (_) {}
+            const acc = forcedAcc || currentAccent;
+            const u = new SpeechSynthesisUtterance(cleanText);
+            u.lang = acc === 'US' ? 'en-US' : 'en-GB';
+            const v = pickBestNativeVoice(acc);
+            if (v) u.voice = v;
+            u.rate = isSlow ? 0.74 : 0.98;
+            u.volume = 1.0;
+            activeUtterance = u;
+            u.onend = () => { if (activeUtterance === u) activeUtterance = null; };
+            u.onerror = () => { if (activeUtterance === u) activeUtterance = null; };
+            synth.speak(u);
+            try { if (synth.paused) synth.resume(); } catch (_) {}
+        }
+        async function prefetchWordAudio(word, acc) {
+            const clean = String(word || '').trim().toLowerCase();
+            if (!clean || clean.includes(' ')) return;
+            const k = `${clean}_${acc}`;
+            if (dictAudioCache[k] !== undefined) return;
+            dictAudioCache[k] = '';
+            try {
+                const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`);
+                if (!r.ok) return;
+                const data = await r.json();
+                if (!data || !data[0]) return;
+                const audios = (data[0].phonetics || []).map(p => p.audio).filter(Boolean);
+                const chosen = acc === 'UK' ? (audios.find(u => /-uk\.mp3/i.test(u)) || audios[0]) : (audios.find(u => /-us\.mp3/i.test(u)) || audios[0]);
+                if (chosen) dictAudioCache[k] = chosen;
+            } catch (_) {}
+        }
+        function playNativeWord(word, forcedAcc = null) {
+            const acc = forcedAcc || currentAccent;
+            const clean = String(word || '').trim().toLowerCase();
+            if (!clean) return;
+            if (activeAudioPlayer) { try { activeAudioPlayer.pause(); } catch (_) {} activeAudioPlayer = null; }
+            const k = `${clean}_${acc}`;
+            if (!clean.includes(' ') && dictAudioCache[k]) {
+                try {
+                    const a = new Audio(dictAudioCache[k]);
+                    activeAudioPlayer = a;
+                    const p = a.play();
+                    if (p && typeof p.catch === 'function') p.catch(() => speakSentenceNative(word, false, acc));
+                    return;
+                } catch (_) {}
+            }
+            // Instant 0ms synchronous speech (keeps iOS/Chrome user-gesture active, never hangs!)
             speakSentenceNative(word, false, acc);
+            if (!clean.includes(' ')) prefetchWordAudio(clean, acc);
         }
 
         function safeRefreshIcons() { if (window.lucide?.createIcons) window.lucide.createIcons(); }
@@ -3065,6 +3099,7 @@ Provide 4 items in vocab, 3 in paraphrase, 2 in shadowing, 2 in listening, 2 in 
             sb.textContent = isSaved ? 'Đã lưu' : 'Lưu từ';
             sb.className = isSaved ? 'btn btn-sm btn-gold' : 'btn btn-sm';
             document.getElementById('pronunciationFeedbackBox').classList.add('hidden');
+            prefetchWordAudio(item.word, currentAccent);
         }
         function flipFlashcard() {
             const el = document.getElementById('flashcardInner');
@@ -3158,21 +3193,44 @@ Provide 4 items in vocab, 3 in paraphrase, 2 in shadowing, 2 in listening, 2 in 
             } catch (e) { showToast(e.message, 'crimson'); }
             finally { btn.disabled = false; btn.textContent = '+6 Từ AI'; }
         }
+        let pronRecognizer = null, isPronRecording = false, pronTranscript = '', pronConfidence = 85;
         function startPronunciationCheck() {
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { showToast('Trình duyệt không hỗ trợ Micro.', 'crimson'); return; }
             const btn = document.getElementById('recordPronounceBtn'), box = document.getElementById('pronunciationFeedbackBox');
-            const rec = new SR(); rec.lang = currentAccent === 'UK' ? 'en-GB' : 'en-US';
-            btn.classList.add('mic-on'); btn.textContent = 'Đang nghe...';
-            rec.onresult = async (ev) => {
-                const sp = ev.results[0][0].transcript, conf = Math.round((ev.results[0][0].confidence || 0.85) * 100);
-                box.classList.remove('hidden'); box.innerHTML = `Bạn đọc: <strong>"${escapeHtml(sp)}"</strong> (${conf}%) — đang chấm...`;
-                try {
-                    const res = await fetchWithBackoff(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Chấm phát âm từ "${currentTargetWord.word}" (${currentTargetWord.ipa}) chuẩn ${currentAccent}. Nghe được: "${sp}" (${conf}%). Nhận xét ngắn gọn bằng tiếng Việt.` }] }] }) });
-                    box.innerHTML = formatMarkdown(res.candidates[0].content.parts[0].text); gainExp(15, 'Phát âm', 5);
-                } catch (e) { box.innerHTML = `Bạn đọc: "${escapeHtml(sp)}" (${conf}%).`; }
+            if (isPronRecording && pronRecognizer) {
+                isPronRecording = false;
+                try { pronRecognizer.stop(); } catch (_) {}
+                return;
+            }
+            pronTranscript = ''; pronConfidence = 85;
+            pronRecognizer = new SR();
+            pronRecognizer.lang = currentAccent === 'UK' ? 'en-GB' : 'en-US';
+            pronRecognizer.continuous = true;
+            pronRecognizer.interimResults = true;
+            isPronRecording = true;
+            btn.classList.add('mic-on'); btn.textContent = 'Nhấn để chấm';
+            box.classList.remove('hidden'); box.innerHTML = '<span class="muted-xs">Đang thu âm... Nói xong nhấn lại nút để phân tích ngay.</span>';
+            pronRecognizer.onresult = (ev) => {
+                let full = '', conf = 85;
+                for (let i = 0; i < ev.results.length; i++) {
+                    full += ev.results[i][0].transcript + ' ';
+                    if (ev.results[i][0].confidence) conf = Math.round(ev.results[i][0].confidence * 100);
+                }
+                pronTranscript = full.trim(); pronConfidence = conf;
+                if (pronTranscript) box.innerHTML = `Đang nghe: <strong>"${escapeHtml(pronTranscript)}"</strong> <span class="muted-xs">(nhấn nút đỏ để phân tích)</span>`;
             };
-            rec.onend = () => { btn.classList.remove('mic-on'); btn.innerHTML = `<i data-lucide="mic" style="width:14px;height:14px;"></i> Đọc thử`; safeRefreshIcons(); };
-            rec.start();
+            pronRecognizer.onend = async () => {
+                isPronRecording = false;
+                btn.classList.remove('mic-on'); btn.innerHTML = `<i data-lucide="mic" style="width:14px;height:14px;"></i> Đọc thử`; safeRefreshIcons();
+                const sp = pronTranscript.trim();
+                if (!sp) { box.innerHTML = '<span class="muted-xs">Chưa nghe rõ giọng đọc, hãy thử lại.</span>'; return; }
+                box.innerHTML = `Bạn đọc: <strong>"${escapeHtml(sp)}"</strong> (${pronConfidence}%) — đang phân tích...`;
+                try {
+                    const res = await fetchWithBackoff(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Chấm phát âm từ "${currentTargetWord.word}" (${currentTargetWord.ipa}) chuẩn ${currentAccent}. Nghe được: "${sp}" (${pronConfidence}%). Nhận xét ngắn gọn bằng tiếng Việt.` }] }] }) });
+                    box.innerHTML = formatMarkdown(res.candidates[0].content.parts[0].text); gainExp(15, 'Phát âm', 5);
+                } catch (e) { box.innerHTML = `Bạn đọc: "${escapeHtml(sp)}" (${pronConfidence}%).`; }
+            };
+            pronRecognizer.start();
         }
 
         // Dual-Mode Quiz: Meaning vs Context Cloze
@@ -3390,21 +3448,40 @@ Provide 5 collocations.` }] }], generationConfig: { responseMimeType: "applicati
             } catch (e) { showToast(e.message, 'crimson'); }
             finally { btn.disabled = false; btn.textContent = '+4 Câu AI'; }
         }
+        let shadowRecognizer = null, isShadowRecording = false, shadowTranscript = '';
         function startShadowCheck() {
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { showToast('Không hỗ trợ Micro.', 'crimson'); return; }
             const btn = document.getElementById('shadowMicBtn'), box = document.getElementById('shadowResultBox');
             const item = SHADOW_BANK[shadowIdx % SHADOW_BANK.length];
-            const rec = new SR(); rec.lang = currentAccent === 'UK' ? 'en-GB' : 'en-US';
-            btn.classList.add('mic-on'); btn.textContent = 'Đang thu...';
-            rec.onresult = (ev) => {
-                const spoken = ev.results[0][0].transcript;
-                const diff = buildWordDiff(item.plain, spoken);
-                box.classList.remove('hidden');
-                box.innerHTML = `<div class="mono ${diff.score >= 75 ? 'text-jade' : 'text-gold'}" style="font-weight:800;">Độ khớp Shadowing: ${diff.score}%</div><div style="line-height:1.8;">${diff.html}</div><div class="muted-xs">Micro nghe được: "${escapeHtml(spoken)}"</div>`;
-                if (diff.score >= 75) { gainExp(20, 'Shadowing', 10); recordQuestProgress('t2', 1); }
+            if (isShadowRecording && shadowRecognizer) {
+                isShadowRecording = false;
+                try { shadowRecognizer.stop(); } catch (_) {}
+                return;
+            }
+            shadowTranscript = '';
+            shadowRecognizer = new SR();
+            shadowRecognizer.lang = currentAccent === 'UK' ? 'en-GB' : 'en-US';
+            shadowRecognizer.continuous = true;
+            shadowRecognizer.interimResults = true;
+            isShadowRecording = true;
+            btn.classList.add('mic-on'); btn.textContent = 'Nhấn để chấm';
+            box.classList.remove('hidden'); box.innerHTML = '<span class="muted-xs">Đang thu âm... Đọc xong nhấn lại nút để phân tích ngay.</span>';
+            shadowRecognizer.onresult = (ev) => {
+                let full = '';
+                for (let i = 0; i < ev.results.length; i++) full += ev.results[i][0].transcript + ' ';
+                shadowTranscript = full.trim();
+                if (shadowTranscript) box.innerHTML = `Đang nghe: <strong>"${escapeHtml(shadowTranscript)}"</strong> <span class="muted-xs">(nhấn nút đỏ để phân tích)</span>`;
             };
-            rec.onend = () => { btn.classList.remove('mic-on'); btn.innerHTML = `<i data-lucide="mic" style="width:14px;height:14px;"></i> Đọc Đuổi`; safeRefreshIcons(); };
-            rec.start();
+            shadowRecognizer.onend = () => {
+                isShadowRecording = false;
+                btn.classList.remove('mic-on'); btn.innerHTML = `<i data-lucide="mic" style="width:14px;height:14px;"></i> Đọc Đuổi`; safeRefreshIcons();
+                const spoken = shadowTranscript.trim();
+                if (!spoken) { box.innerHTML = '<span class="muted-xs">Chưa thu được giọng nói, hãy thử lại.</span>'; return; }
+                const diff = buildWordDiff(item.plain, spoken);
+                box.innerHTML = `<div class="mono ${diff.score >= 75 ? 'text-jade' : 'text-gold'}" style="font-weight:800;">Độ khớp Shadowing: ${diff.score}%</div><div style="line-height:1.8;">${diff.html}</div><div class="muted-xs">Micro nghe được: "${escapeHtml(spoken)}"</div>`;
+                if (diff.score >= 75) { gainExp(20, 'Shadowing', 10); recordQuestProgress('t2', 1); playSfx('hit'); }
+            };
+            shadowRecognizer.start();
         }
 
         // Speaking AI + Part 2 Real Timer
@@ -3460,14 +3537,47 @@ Provide 5 collocations.` }] }], generationConfig: { responseMimeType: "applicati
                     <div style="font-size:13.5px;font-weight:600;">${escapeHtml(item.q)}</div>
                 </div>`;
         }
+        let speakingStopAndAnalyze = false, speakingLiveText = '';
         function toggleSpeakingMic() {
             const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { showToast('Không hỗ trợ Micro.', 'crimson'); return; }
-            const btn = document.getElementById('speakingMicBtn');
-            if (isSpeakingRecording && speechRecognizer) { speechRecognizer.stop(); return; }
-            speechRecognizer = new SR(); speechRecognizer.lang = currentAccent === 'UK' ? 'en-GB' : 'en-US';
-            isSpeakingRecording = true; btn.classList.add('mic-on');
-            speechRecognizer.onresult = e => { document.getElementById('speakingTextInput').value = e.results[0][0].transcript; submitSpeakingTurn(); };
-            speechRecognizer.onend = () => { isSpeakingRecording = false; btn.classList.remove('mic-on'); };
+            const btn = document.getElementById('speakingMicBtn'), inp = document.getElementById('speakingTextInput');
+            if (isSpeakingRecording && speechRecognizer) {
+                speakingStopAndAnalyze = true;
+                isSpeakingRecording = false;
+                try { speechRecognizer.stop(); } catch (_) {}
+                return;
+            }
+            speakingStopAndAnalyze = false;
+            speakingLiveText = '';
+            inp.value = '';
+            speechRecognizer = new SR();
+            speechRecognizer.lang = currentAccent === 'UK' ? 'en-GB' : 'en-US';
+            speechRecognizer.continuous = true;
+            speechRecognizer.interimResults = true;
+            isSpeakingRecording = true;
+            btn.classList.add('mic-on');
+            btn.title = 'Nhấn lần nữa để dừng & phân tích ngay';
+            showToast('Đang nghe... Nói xong nhấn lại nút Micro để chấm luôn!', 'gold');
+            speechRecognizer.onresult = e => {
+                let full = '';
+                for (let i = 0; i < e.results.length; i++) full += e.results[i][0].transcript + ' ';
+                speakingLiveText = full.trim();
+                inp.value = speakingLiveText;
+            };
+            speechRecognizer.onend = () => {
+                isSpeakingRecording = false;
+                btn.classList.remove('mic-on');
+                btn.title = 'Nhấn để bắt đầu nói';
+                const finalText = (inp.value || speakingLiveText || '').trim();
+                if (speakingStopAndAnalyze) {
+                    speakingStopAndAnalyze = false;
+                    if (finalText) {
+                        submitSpeakingTurn();
+                    } else {
+                        showToast('Chưa thu được giọng nói nào, hãy thử nói lại!', 'crimson');
+                    }
+                }
+            };
             speechRecognizer.start();
         }
         async function submitSpeakingTurn() {
