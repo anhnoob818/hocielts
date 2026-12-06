@@ -8,53 +8,31 @@
     <meta name="apple-mobile-web-app-title" content="IELTS 8.0 AI">
     <meta name="theme-color" content="#060913">
     <title>IELTS 8.0 AI Master — Lộ Trình Mất Gốc Đến 8.0 Trong 6 Tháng</title>
-    <!-- Tailwind CSS -->
-    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap)" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
-
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            950: '#060913',
-                            900: '#0C1222',
-                            800: '#162038',
-                            700: '#233152',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <!-- Static Tailwind CSS via jsDelivr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css">
+    <!-- Lucide Icons via jsDelivr -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.344.0/dist/umd/lucide.min.js"></script>
 
     <style>
+        :root {
+            --brand-950: #060913;
+            --brand-900: #0C1222;
+            --brand-800: #162038;
+            --brand-700: #233152;
+        }
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
-
         html, body {
             margin: 0;
             padding: 0;
             background-color: #060913;
             color: #F8FAFC;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
             min-height: 100vh;
             overflow-x: hidden;
         }
-
         body {
             background-image:
                 radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14), transparent 38%),
@@ -62,16 +40,93 @@
                 radial-gradient(circle at 50% 95%, rgba(139, 92, 246, 0.12), transparent 42%);
         }
 
+        /* Brand & Slate Utilities */
+        .bg-brand-950 { background-color: #060913 !important; }
+        .bg-brand-950\/90 { background-color: rgba(6, 9, 19, 0.92) !important; }
+        .bg-brand-950\/85 { background-color: rgba(6, 9, 19, 0.85) !important; }
+        .bg-brand-900 { background-color: #0C1222 !important; }
+        .bg-brand-800 { background-color: #162038 !important; }
+        .hover\:bg-brand-800:hover { background-color: #162038 !important; }
+        .bg-slate-900 { background-color: #0f172a !important; }
+        .bg-slate-900\/95 { background-color: rgba(15, 23, 42, 0.95) !important; }
+        .bg-slate-800 { background-color: #1e293b !important; }
+        .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05) !important; }
+        .hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1) !important; }
+        .bg-blue-600\/20 { background-color: rgba(37, 99, 235, 0.2) !important; }
+        .bg-blue-500\/15 { background-color: rgba(59, 130, 246, 0.15) !important; }
+        .bg-blue-500\/20 { background-color: rgba(59, 130, 246, 0.2) !important; }
+        .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15) !important; }
+        .bg-emerald-500\/20 { background-color: rgba(16, 185, 129, 0.2) !important; }
+        .bg-emerald-600\/20 { background-color: rgba(5, 150, 105, 0.2) !important; }
+        .bg-emerald-950\/80 { background-color: rgba(2, 44, 34, 0.85) !important; }
+        .bg-emerald-950\/40 { background-color: rgba(2, 44, 34, 0.45) !important; }
+        .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1) !important; }
+        .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15) !important; }
+        .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2) !important; }
+        .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.15) !important; }
+        .bg-purple-500\/20 { background-color: rgba(168, 85, 247, 0.2) !important; }
+        .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2) !important; }
+        .bg-rose-950\/80 { background-color: rgba(76, 5, 25, 0.85) !important; }
+        .bg-sky-500\/20 { background-color: rgba(14, 165, 233, 0.2) !important; }
+        .bg-black\/75 { background-color: rgba(0, 0, 0, 0.78) !important; }
+
+        .text-slate-100 { color: #f1f5f9 !important; }
+        .text-slate-200 { color: #e2e8f0 !important; }
+        .text-slate-300 { color: #cbd5e1 !important; }
+        .text-slate-400 { color: #94a3b8 !important; }
+        .text-slate-950 { color: #020617 !important; }
+        .text-emerald-300 { color: #6ee7b7 !important; }
+        .text-emerald-400 { color: #34d399 !important; }
+        .text-amber-200 { color: #fde68a !important; }
+        .text-amber-300 { color: #fcd34d !important; }
+        .text-amber-400 { color: #fbbf24 !important; }
+        .text-rose-300 { color: #fda4af !important; }
+        .text-sky-300 { color: #7dd3fc !important; }
+        .text-purple-200 { color: #e9d5ff !important; }
+        .text-purple-300 { color: #d8b4fe !important; }
+        .text-purple-400 { color: #c084fc !important; }
+
+        .border-white\/5 { border-color: rgba(255, 255, 255, 0.05) !important; }
+        .border-white\/10 { border-color: rgba(255, 255, 255, 0.1) !important; }
+        .border-white\/15 { border-color: rgba(255, 255, 255, 0.15) !important; }
+        .border-blue-500\/30 { border-color: rgba(59, 130, 246, 0.3) !important; }
+        .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.3) !important; }
+        .border-emerald-500\/35 { border-color: rgba(16, 185, 129, 0.35) !important; }
+        .border-emerald-500\/40 { border-color: rgba(16, 185, 129, 0.4) !important; }
+        .border-amber-500\/25 { border-color: rgba(245, 158, 11, 0.25) !important; }
+        .border-amber-500\/30 { border-color: rgba(245, 158, 11, 0.3) !important; }
+        .border-purple-500\/30 { border-color: rgba(168, 85, 247, 0.3) !important; }
+        .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4) !important; }
+        .border-l-emerald-400 { border-left-color: #34d399 !important; }
+
+        .rounded-3xl { border-radius: 1.5rem !important; }
+        .rounded-2xl { border-radius: 1rem !important; }
+        .rounded-xl { border-radius: 0.75rem !important; }
+        .shrink-0 { flex-shrink: 0 !important; }
+        .hidden { display: none !important; }
+        .text-\[10px\] { font-size: 10px !important; }
+        .text-\[11px\] { font-size: 11px !important; }
+        .max-h-\[420px\] { max-height: 420px !important; }
+        .max-h-\[300px\] { max-height: 300px !important; }
+        .max-h-\[540px\] { max-height: 540px !important; }
+        .max-w-\[88\%\] { max-width: 88% !important; }
+        .max-w-\[85\%\] { max-width: 85% !important; }
+
+        input, select, textarea {
+            color: #f8fafc;
+            background-color: #060913;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
         .glass-panel {
-            background: rgba(15, 23, 42, 0.78);
+            background: rgba(15, 23, 42, 0.82);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.09);
             box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
         }
-
         .glass-card {
-            background: rgba(22, 32, 56, 0.72);
+            background: rgba(22, 32, 56, 0.78);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -79,29 +134,22 @@
 
         .tab-panel {
             display: none;
-            animation: panelFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            animation: panelFadeIn 0.28s ease forwards;
         }
-
-        .tab-panel.active {
-            display: block;
-        }
-
+        .tab-panel.active { display: block; }
         @keyframes panelFadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
         .btn-tactile {
-            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
             cursor: pointer;
         }
         .btn-tactile:active { transform: scale(0.96); }
         .btn-tactile:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .no-scrollbar {
-            scrollbar-width: none;
-            -ms-overflow-style: none;
-        }
+        .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
 
         .shimmer {
@@ -124,24 +172,23 @@
         main.ios-safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
     </style>
 </head>
-<body class="text-slate-100 antialiased selection:bg-blue-500/30 selection:text-blue-200">
+<body class="text-slate-100 antialiased">
 
     <!-- Toast Notification Container -->
-    <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[92vw] pointer-events-none"></div>
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-11/12 pointer-events-none"></div>
 
     <!-- Top Sticky Navigation Bar -->
-    <header class="ios-safe-top sticky top-0 z-40 bg-brand-950/90 backdrop-blur-xl border-b border-white/10">
+    <header class="ios-safe-top sticky top-0 z-40 bg-brand-950/90 border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <!-- Brand Identity -->
             <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-blue-600/25 border border-white/15 shrink-0">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-green-500 flex items-center justify-center shadow-lg border border-white/15 shrink-0">
                         <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-2">
                             <h1 class="text-base sm:text-lg font-black tracking-tight text-white">
-                                IELTS <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400">8.0 AI MASTER</span>
+                                IELTS <span class="text-blue-400">8.0 AI MASTER</span>
                             </h1>
                             <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300">
                                 6-Month Roadmap
@@ -153,13 +200,12 @@
                 <button onclick="toggleApiSettingsModal(true)" id="apiSettingsHeaderBtn" class="btn-tactile shrink-0 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-blue-300 flex items-center gap-1.5" title="Cấu hình API Key, Base URL & Model">
                     <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
                     <span>Cài đặt API</span>
-                    <span id="apiStatusDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span id="apiStatusDot" class="hidden w-2 h-2 rounded-full bg-green-400"></span>
                 </button>
             </div>
 
-            <!-- 5 Main Navigation Tabs -->
             <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-                <button onclick="switchMainTab('roadmap')" id="tab-btn-roadmap" class="nav-tab-btn btn-tactile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-md shadow-blue-600/25 flex items-center gap-1.5">
+                <button onclick="switchMainTab('roadmap')" id="tab-btn-roadmap" class="nav-tab-btn btn-tactile shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-md flex items-center gap-1.5">
                     <i data-lucide="map" class="w-3.5 h-3.5"></i> Lộ trình & Tài liệu
                 </button>
                 <button onclick="switchMainTab('qa')" id="tab-btn-qa" class="nav-tab-btn btn-tactile shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-300 flex items-center gap-1.5">
@@ -179,7 +225,7 @@
     </header>
 
     <!-- API Key, Base URL & Model Configuration Modal -->
-    <div id="apiSettingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) toggleApiSettingsModal(false)">
+    <div id="apiSettingsModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4" onclick="if(event.target === this) toggleApiSettingsModal(false)">
         <div class="glass-panel rounded-3xl max-w-md w-full p-5 space-y-4 border border-white/15">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
@@ -192,52 +238,46 @@
             </div>
 
             <div class="space-y-3 text-xs text-slate-300">
-                <!-- Protocol Selector -->
                 <div class="space-y-1">
                     <label for="apiProtocolSelect" class="block font-bold text-slate-200">Chuẩn kết nối API</label>
-                    <select id="apiProtocolSelect" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none focus:border-blue-500">
+                    <select id="apiProtocolSelect" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none">
                         <option value="auto">Tự động nhận diện (Khuyên dùng)</option>
                         <option value="openai">OpenAI / Cloudflare Worker Proxy (sk-...)</option>
                         <option value="gemini">Google Gemini Gốc (AIza...)</option>
                     </select>
                 </div>
 
-                <!-- Base URL Input -->
                 <div class="space-y-1">
                     <label for="customBaseUrlInput" class="block font-bold text-slate-200">Base URL</label>
-                    <input id="customBaseUrlInput" type="url" autocomplete="off" placeholder="[https://my-ai-proxy.anhnoob818.workers.dev/v1](https://my-ai-proxy.anhnoob818.workers.dev/v1)" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono">
+                    <input id="customBaseUrlInput" type="url" autocomplete="off" placeholder="https://my-ai-proxy.anhnoob818.workers.dev/v1" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none font-mono">
                 </div>
 
-                <!-- API Key Input -->
                 <div class="space-y-1">
                     <label for="customGeminiKeyInput" class="block font-bold text-slate-200">API Key</label>
                     <div class="relative flex items-center">
-                        <input id="customGeminiKeyInput" type="password" autocomplete="off" placeholder="sk-... hoặc AIzaSy..." class="w-full pl-3 pr-10 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono">
+                        <input id="customGeminiKeyInput" type="password" autocomplete="off" placeholder="sk-... hoặc AIzaSy..." class="w-full pl-3 pr-10 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none font-mono">
                         <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-2.5 p-1 text-slate-400 hover:text-white" title="Hiện / Ẩn API Key">
                             <i id="apiKeyEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
-                <!-- Model Name Input -->
                 <div class="space-y-1">
                     <label for="customModelInput" class="block font-bold text-slate-200">Tên Model</label>
-                    <input id="customModelInput" type="text" autocomplete="off" placeholder="gpt-6.1-sol" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono">
+                    <input id="customModelInput" type="text" autocomplete="off" placeholder="gpt-6.1-sol" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none font-mono">
                     <p class="text-[11px] text-slate-400">Dùng với Worker của bạn: <code class="text-emerald-300">gpt-6.1-sol</code>. Nếu dùng Gemini gốc: <code class="text-blue-300">gemini-2.5-flash</code>.</p>
                 </div>
 
-                <!-- Test Status Output -->
                 <div id="apiTestStatus" class="hidden p-2.5 rounded-xl text-[11px] font-mono"></div>
 
-                <!-- Action Buttons -->
                 <div class="flex items-center gap-2 pt-2 border-t border-white/10">
-                    <button type="button" onclick="testApiConnection()" id="testApiBtn" class="btn-tactile px-3 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+                    <button type="button" onclick="testApiConnection()" id="testApiBtn" class="btn-tactile px-3 py-2.5 rounded-xl bg-emerald-600/20 border border-emerald-500/30 text-xs font-bold text-emerald-300">
                         Test kết nối
                     </button>
                     <button type="button" onclick="resetApiSettings()" class="btn-tactile px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-300">
                         Reset
                     </button>
-                    <button type="button" onclick="saveApiSettings()" class="btn-tactile flex-1 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-blue-600/25">
+                    <button type="button" onclick="saveApiSettings()" class="btn-tactile flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg">
                         Lưu cấu hình
                     </button>
                 </div>
@@ -248,9 +288,7 @@
     <!-- Main Content Workspace -->
     <main class="ios-safe-bottom max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-        <!-- =================================================================
-             TAB 1: LỘ TRÌNH 6 THÁNG, PHƯƠNG PHÁP KHOA HỌC & TÌM TÀI LIỆU
-             ================================================================= -->
+        <!-- TAB 1: LỘ TRÌNH 6 THÁNG -->
         <section id="view-roadmap" class="tab-panel active space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <div class="lg:col-span-7 glass-panel rounded-3xl p-5 space-y-4">
@@ -277,12 +315,12 @@
                                     <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
                                     Nhiệm Vụ Thực Hành Hôm Nay
                                 </h3>
-                                <p class="text-xs text-slate-400">Hoàn thành đều đặn mỗi ngày để duy trì phản xạ</p>
+                                <p class="text-xs text-slate-400" id="dailyDateSubtitle">Tự động lưu tiến độ theo ngày</p>
                             </div>
                             <span id="dailyProgressText" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-extrabold">0/4</span>
                         </div>
                         <div class="w-full h-2 rounded-full bg-brand-950 overflow-hidden border border-white/5">
-                            <div id="dailyProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
+                            <div id="dailyProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-green-400 transition-all duration-300" style="width: 0%"></div>
                         </div>
                         <div id="dailyChecklistContainer" class="space-y-2.5"></div>
                     </div>
@@ -325,12 +363,12 @@
                         <p class="text-xs text-slate-400">AI tự động tổng hợp lộ trình, bài đọc & bài tập thực hành theo trình độ của bạn</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <select id="materialLevelSelect" class="px-3 py-2 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none focus:border-blue-500">
+                        <select id="materialLevelSelect" class="px-3 py-2 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none">
                             <option value="Mất gốc hoàn toàn (IPA, 1000 từ cơ bản, Ngữ pháp nền tảng)">Giai đoạn 1: Mất gốc (Band 0 → 4.5)</option>
                             <option value="Trung cấp (IELTS Band 5.0 - 6.5, Listening & Reading cơ bản)">Giai đoạn 2: Tăng tốc (Band 5.0 → 6.5)</option>
                             <option value="Nâng cao (IELTS Band 7.0 - 8.0+, Từ vựng C1/C2, Academic Writing & Speaking)">Giai đoạn 3: Về đích (Band 7.0 → 8.0+)</option>
                         </select>
-                        <button onclick="fetchDailyMaterials()" id="fetchMaterialBtn" class="btn-tactile px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold shadow-lg flex items-center gap-1.5 shrink-0">
+                        <button onclick="fetchDailyMaterials()" id="fetchMaterialBtn" class="btn-tactile px-4 py-2 rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-bold shadow-lg flex items-center gap-1.5 shrink-0">
                             <i data-lucide="search" class="w-3.5 h-3.5"></i> Kiếm tài liệu hôm nay
                         </button>
                     </div>
@@ -363,9 +401,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             TAB 2: HỎI ĐÁP GIA SƯ AI & GIẢI BÀI TẬP QUA HÌNH ẢNH
-             ================================================================= -->
+        <!-- TAB 2: HỎI ĐÁP GIA SƯ AI & GIẢI BÀI TẬP QUA HÌNH ẢNH -->
         <section id="view-qa" class="tab-panel space-y-5">
             <div class="glass-panel rounded-3xl p-5 flex flex-col">
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
@@ -374,14 +410,14 @@
                             <i data-lucide="bot" class="w-5 h-5 text-blue-400"></i>
                             Gia Sư AI Hỏi Đáp Tiếng Anh & Giải Đề Qua Ảnh
                         </h2>
-                        <p class="text-xs text-slate-400">Nhắn tin, chọn câu hỏi từ ngân hàng hoặc tải ảnh chụp bài tập để AI giải thích cặn kẽ từ gốc</p>
+                        <p class="text-xs text-slate-400">Tự động lưu lịch sử chat vào trình duyệt — F5 không mất bài</p>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button onclick="generateMoreQaPrompts()" id="genMoreQaBtn" class="btn-tactile px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-xs font-bold text-blue-300 flex items-center gap-1.5">
+                        <button onclick="generateMoreQaPrompts()" id="genMoreQaBtn" class="btn-tactile px-3 py-1.5 rounded-xl bg-blue-600/20 border border-blue-500/30 text-xs font-bold text-blue-300 flex items-center gap-1.5">
                             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tạo thêm câu hỏi
                         </button>
                         <button onclick="clearChatHistory()" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 flex items-center gap-1.5">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Làm mới
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa lịch sử
                         </button>
                     </div>
                 </div>
@@ -397,16 +433,7 @@
                     <div id="qaQuickPromptsList" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
                 </div>
 
-                <div id="qaChatFeed" class="my-4 space-y-3 max-h-[420px] overflow-y-auto pr-1">
-                    <div class="flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="bot" class="w-4 h-4 text-white"></i>
-                        </div>
-                        <div class="glass-card rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[88%]">
-                            Chào bạn! Tôi là Gia sư IELTS 8.0 AI của bạn. Bạn có thể hỏi bất kỳ kiến thức nào từ mất gốc (thì động từ, bảng IPA, từ loại) đến chiến thuật Reading/Listening/Writing 8.0, hoặc <strong>tải ảnh / dán ảnh chụp màn hình (Ctrl+V)</strong> bài tập tiếng Anh vào đây để tôi giải chi tiết nhé!
-                        </div>
-                    </div>
-                </div>
+                <div id="qaChatFeed" class="my-4 space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
 
                 <div id="qaImagePreviewBar" class="hidden mb-3 p-2.5 rounded-2xl bg-brand-950 border border-blue-500/30 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
@@ -416,7 +443,7 @@
                             <p class="text-[11px] text-slate-400">AI sẽ đọc nội dung trong ảnh và giải thích chi tiết</p>
                         </div>
                     </div>
-                    <button onclick="removeQaImage()" class="p-1.5 rounded-xl bg-rose-500/20 text-rose-300 hover:bg-rose-500/30">
+                    <button onclick="removeQaImage()" class="p-1.5 rounded-xl bg-rose-500/20 text-rose-300">
                         <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -426,8 +453,8 @@
                         <i data-lucide="image-plus" class="w-5 h-5 text-blue-400"></i>
                         <input type="file" id="qaImageInput" accept="image/*" class="hidden" onchange="handleQaImageUpload(event)">
                     </label>
-                    <input id="qaTextInput" type="text" placeholder="Nhập câu hỏi tiếng Anh hoặc dán ảnh (Ctrl+V) vào đây..." class="flex-1 px-4 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" onkeydown="if(event.key==='Enter') sendQaMessage()">
-                    <button onclick="sendQaMessage()" id="qaSendBtn" class="btn-tactile px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold shadow-lg flex items-center gap-1.5 shrink-0">
+                    <input id="qaTextInput" type="text" placeholder="Nhập câu hỏi tiếng Anh hoặc dán ảnh (Ctrl+V) vào đây..." class="flex-1 px-4 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none" onkeydown="if(event.key==='Enter') sendQaMessage()">
+                    <button onclick="sendQaMessage()" id="qaSendBtn" class="btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-lg flex items-center gap-1.5 shrink-0">
                         <span>Gửi</span>
                         <i data-lucide="send" class="w-3.5 h-3.5"></i>
                     </button>
@@ -435,9 +462,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             TAB 3: KHO TỪ VỰNG BAND 0 → 8.0 & LUYỆN PHÁT ÂM CHẤM ĐIỂM MICRO
-             ================================================================= -->
+        <!-- TAB 3: TỪ VỰNG & PHÁT ÂM -->
         <section id="view-vocab" class="tab-panel space-y-5">
             <div class="glass-panel rounded-3xl p-5 border-l-4 border-l-emerald-400 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -453,10 +478,10 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <button onclick="playTargetWordAudio()" class="btn-tactile px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-blue-600/25">
+                        <button onclick="playTargetWordAudio()" class="btn-tactile px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg">
                             <i data-lucide="volume-2" class="w-4 h-4"></i> Nghe giọng chuẩn
                         </button>
-                        <button onclick="startPronunciationCheck()" id="recordPronounceBtn" class="btn-tactile px-4 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold flex items-center gap-2 shadow-lg shadow-emerald-600/25">
+                        <button onclick="startPronunciationCheck()" id="recordPronounceBtn" class="btn-tactile px-4 py-2.5 rounded-2xl bg-green-600 hover:bg-green-500 text-white text-xs font-bold flex items-center gap-2 shadow-lg">
                             <i data-lucide="mic" class="w-4 h-4"></i> Bấm Micro đọc từ này
                         </button>
                     </div>
@@ -493,8 +518,8 @@
                         <button onclick="quickGenerateVocabTopic('Daily Conversation & Survival English')" class="btn-tactile shrink-0 px-2.5 py-1 rounded-lg bg-brand-950 hover:bg-brand-800 border border-white/10 text-[11px] text-slate-300">💬 Giao tiếp cơ bản</button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <input id="customWordTopicInput" type="text" placeholder="Nhập chủ đề bất kỳ hoặc từ vựng cụ thể bạn muốn AI phân tích & luyện đọc..." class="sm:col-span-8 px-4 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-                        <button onclick="generateAIVocabPack()" id="genVocabBtn" class="sm:col-span-4 btn-tactile px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                        <input id="customWordTopicInput" type="text" placeholder="Nhập chủ đề bất kỳ hoặc từ vựng cụ thể bạn muốn AI phân tích & luyện đọc..." class="sm:col-span-8 px-4 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none">
+                        <button onclick="generateAIVocabPack()" id="genVocabBtn" class="sm:col-span-4 btn-tactile px-4 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-bold flex items-center justify-center gap-1.5">
                             <i data-lucide="sparkles" class="w-4 h-4"></i> AI Tạo thêm từ vựng 8.0
                         </button>
                     </div>
@@ -504,9 +529,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             TAB 4: LUYỆN NGHE CHÉP CHÍNH TẢ & HỘI THOẠI SPEAKING AI
-             ================================================================= -->
+        <!-- TAB 4: LISTENING & SPEAKING -->
         <section id="view-speaking" class="tab-panel space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <div class="lg:col-span-5 glass-panel rounded-3xl p-5 space-y-4">
@@ -532,7 +555,7 @@
                             <option value="Environment & Society (Band 8.0)">Chủ đề: Môi trường & Xã hội (Band 8.0)</option>
                             <option value="IELTS Listening Section 4 Academic">IELTS Listening Part 4 (Học thuật)</option>
                         </select>
-                        <button onclick="generateAIListeningPack()" id="genListenBtn" class="btn-tactile px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/30 text-[11px] font-bold text-amber-300 flex items-center gap-1 shrink-0">
+                        <button onclick="generateAIListeningPack()" id="genListenBtn" class="btn-tactile px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/30 text-[11px] font-bold text-amber-300 flex items-center gap-1 shrink-0">
                             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tạo 5 câu mới
                         </button>
                     </div>
@@ -543,16 +566,16 @@
                             <select id="listeningJumpSelect" onchange="jumpToListening(this.value)" class="px-2 py-0.5 rounded bg-brand-900 border border-white/10 text-[11px] font-mono text-slate-300 focus:outline-none"></select>
                         </div>
                         <div class="flex gap-2">
-                            <button onclick="playListeningSentence(false)" id="playListenBtn" class="btn-tactile flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
+                            <button onclick="playListeningSentence(false)" id="playListenBtn" class="btn-tactile flex-1 py-2.5 px-3 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
                                 <i data-lucide="play" class="w-4 h-4"></i> Nghe câu tiếng Anh
                             </button>
-                            <button onclick="playListeningSentence(true)" class="btn-tactile px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-white/10 text-xs text-slate-200 font-semibold" title="Đọc chậm từng chữ">
+                            <button onclick="playListeningSentence(true)" class="btn-tactile px-3 py-2.5 rounded-xl bg-slate-800 border border-white/10 text-xs text-slate-200 font-semibold" title="Đọc chậm từng chữ">
                                 🐢 Chậm
                             </button>
                         </div>
-                        <textarea id="dictationUserInput" rows="2" placeholder="Gõ lại chính xác những gì bạn nghe được..." class="w-full p-3 rounded-xl bg-brand-900 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+                        <textarea id="dictationUserInput" rows="2" placeholder="Gõ lại chính xác những gì bạn nghe được..." class="w-full p-3 rounded-xl bg-brand-900 border border-white/15 text-xs text-white focus:outline-none"></textarea>
                         <div class="flex gap-2">
-                            <button onclick="checkDictationAnswer()" class="btn-tactile flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Kiểm tra chính tả</button>
+                            <button onclick="checkDictationAnswer()" class="btn-tactile flex-1 py-2 rounded-xl bg-green-600 hover:bg-green-500 text-white text-xs font-bold">Kiểm tra chính tả</button>
                             <button onclick="revealDictationAnswer()" class="btn-tactile px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300">Hiện đáp án</button>
                         </div>
                         <div id="dictationFeedbackBox" class="hidden p-3 rounded-xl bg-slate-900 border border-white/10 text-xs space-y-1"></div>
@@ -588,11 +611,11 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <select id="speakingQuestionDropdown" onchange="selectSpeakingQuestionFromBank(this.value)" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-slate-200 focus:outline-none"></select>
-                            <button onclick="pickRandomSpeakingQuestion()" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-amber-300 flex items-center gap-1 shrink-0" title="Đổi câu hỏi ngẫu nhiên">
+                            <select id="speakingQuestionDropdown" onchange="selectSpeakingQuestionFromBank(this.value)" class="flex-1 px-3 py-1.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-slate-200 focus:outline-none"></select>
+                            <button onclick="pickRandomSpeakingQuestion()" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-amber-300 flex items-center gap-1 shrink-0">
                                 <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Đổi câu
                             </button>
-                            <button onclick="generateAISpeakingQuestions()" id="genSpkQBtn" class="btn-tactile px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-xs font-bold text-blue-300 flex items-center gap-1 shrink-0">
+                            <button onclick="generateAISpeakingQuestions()" id="genSpkQBtn" class="btn-tactile px-3 py-1.5 rounded-xl bg-blue-600/20 border border-blue-500/30 text-xs font-bold text-blue-300 flex items-center gap-1 shrink-0">
                                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> +5 câu AI
                             </button>
                         </div>
@@ -601,10 +624,10 @@
                     <div id="speakingChatFeed" class="space-y-3 max-h-[300px] overflow-y-auto pr-1"></div>
 
                     <div class="pt-2 border-t border-white/10 flex items-center gap-2">
-                        <button onclick="toggleSpeakingMic()" id="speakingMicBtn" class="btn-tactile p-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white shrink-0 shadow-lg shadow-rose-600/25" title="Nói câu trả lời bằng Micro">
+                        <button onclick="toggleSpeakingMic()" id="speakingMicBtn" class="btn-tactile p-3 rounded-2xl bg-red-600 hover:bg-red-500 text-white shrink-0 shadow-lg" title="Nói câu trả lời bằng Micro">
                             <i data-lucide="mic" class="w-5 h-5"></i>
                         </button>
-                        <input id="speakingTextInput" type="text" placeholder="Nói qua Micro hoặc gõ câu trả lời tiếng Anh của bạn..." class="flex-1 px-4 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" onkeydown="if(event.key==='Enter') submitSpeakingTurn()">
+                        <input id="speakingTextInput" type="text" placeholder="Nói qua Micro hoặc gõ câu trả lời tiếng Anh của bạn..." class="flex-1 px-4 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none" onkeydown="if(event.key==='Enter') submitSpeakingTurn()">
                         <button onclick="submitSpeakingTurn()" id="speakingSendBtn" class="btn-tactile px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shrink-0">
                             Chấm điểm
                         </button>
@@ -613,9 +636,7 @@
             </div>
         </section>
 
-        <!-- =================================================================
-             TAB 5: PHÒNG CHẤM ĐIỂM IELTS WRITING & NÂNG CẤP BAND 8.0+
-             ================================================================= -->
+        <!-- TAB 5: WRITING -->
         <section id="view-writing" class="tab-panel space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <div class="lg:col-span-6 glass-panel rounded-3xl p-5 space-y-4">
@@ -625,7 +646,7 @@
                                 <i data-lucide="pen-tool" class="w-5 h-5 text-purple-400"></i>
                                 Phòng Luyện Viết & Chấm Điểm IELTS Writing
                             </h2>
-                            <p class="text-xs text-slate-400">Kho 15 đề chuẩn mọi dạng bài + AI lập dàn ý & chấm 4 tiêu chí Band 8.0</p>
+                            <p class="text-xs text-slate-400">Tự động lưu bản nháp bài viết — không lo mất bài khi tải lại trang</p>
                         </div>
                         <span id="writingWordCount" class="px-2.5 py-1 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-slate-300">0 words</span>
                     </div>
@@ -644,17 +665,17 @@
                     </div>
 
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="generateAIWritingPrompt()" id="genWritingTopicBtn" class="btn-tactile flex-1 px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-xs font-bold text-blue-300 flex items-center justify-center gap-1.5">
+                        <button onclick="generateAIWritingPrompt()" id="genWritingTopicBtn" class="btn-tactile flex-1 px-3 py-2 rounded-xl bg-blue-600/20 border border-blue-500/30 text-xs font-bold text-blue-300 flex items-center justify-center gap-1.5">
                             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tạo đề Writing mới
                         </button>
-                        <button onclick="getWritingOutlineHelp()" id="writingOutlineBtn" class="btn-tactile flex-1 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-bold text-amber-300 flex items-center justify-center gap-1.5">
+                        <button onclick="getWritingOutlineHelp()" id="writingOutlineBtn" class="btn-tactile flex-1 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-xs font-bold text-amber-300 flex items-center justify-center gap-1.5">
                             <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Gợi ý dàn ý & Từ vựng 8.0
                         </button>
                     </div>
 
                     <div>
                         <label class="block text-[11px] font-semibold text-slate-400 mb-1">Đề bài (Topic / Question):</label>
-                        <textarea id="writingTopicInput" rows="3" class="w-full p-3 rounded-xl bg-brand-950 border border-white/15 text-xs text-slate-200 focus:outline-none focus:border-purple-500"></textarea>
+                        <textarea id="writingTopicInput" rows="3" class="w-full p-3 rounded-xl bg-brand-950 border border-white/15 text-xs text-slate-200 focus:outline-none"></textarea>
                     </div>
 
                     <div>
@@ -669,10 +690,10 @@
                             <span>📷 Đã đính kèm ảnh chụp bài viết tay để AI đọc & chấm điểm</span>
                             <button onclick="clearWritingImage()" class="text-rose-300 font-bold">Xóa</button>
                         </div>
-                        <textarea id="writingEssayInput" oninput="updateWritingWordCount()" rows="9" placeholder="Viết bài tiếng Anh của bạn tại đây..." class="w-full p-3.5 rounded-2xl bg-brand-950 border border-white/15 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 leading-relaxed"></textarea>
+                        <textarea id="writingEssayInput" oninput="handleWritingInput()" rows="9" placeholder="Viết bài tiếng Anh của bạn tại đây..." class="w-full p-3.5 rounded-2xl bg-brand-950 border border-white/15 text-xs sm:text-sm text-white focus:outline-none leading-relaxed"></textarea>
                     </div>
 
-                    <button onclick="gradeWritingEssay()" id="gradeWritingBtn" class="btn-tactile w-full py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-blue-600 text-white font-extrabold text-xs sm:text-sm shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2">
+                    <button onclick="gradeWritingEssay()" id="gradeWritingBtn" class="btn-tactile w-full py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-extrabold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2">
                         <i data-lucide="award" class="w-4 h-4"></i>
                         Chấm Điểm Chi Tiết & Viết Lại Chuẩn Band 8.0+
                     </button>
@@ -705,16 +726,20 @@
     </main>
 
     <script>
-        // =========================================================================
-        // 1. COMPREHENSIVE CURRICULUM, METHODS, CREATORS & QUESTION BANKS
-        // =========================================================================
+        // Storage Keys
+        const STORAGE_KEYS = {
+            DAILY: 'ielts_master_daily_tasks_v1',
+            QA_CHAT: 'ielts_master_qa_history_v1',
+            WRITING_DRAFT: 'ielts_master_writing_draft_v1'
+        };
+
         const SIX_MONTH_ROADMAP = [
-            { month: 'Tháng 1', target: 'Band 0 → 3.5', title: 'Xóa Mù Ngữ Âm IPA & Ngữ Pháp Cốt Lõi', focus: 'Làm chủ 44 âm IPA, trọng âm từ, 6 thì cơ bản, cấu trúc S-V-O và 600 từ vựng sinh tồn.', color: 'from-blue-600 to-cyan-500' },
-            { month: 'Tháng 2', target: 'Band 3.5 → 4.5', title: 'Nghe Chép Chính Tả & Câu Phức Cơ Bản', focus: 'Luyện Dictation 15 phút/ngày, mệnh đề quan hệ, câu điều kiện, mở rộng 1.200 từ vựng theo chủ đề.', color: 'from-cyan-500 to-emerald-500' },
-            { month: 'Tháng 3', target: 'Band 4.5 → 5.5', title: 'Làm Quen 4 Kỹ Năng IELTS Chuẩn Format', focus: 'Kỹ thuật Skimming/Scanning Reading, Listening Part 1-2, Speaking Part 1 và viết đoạn văn chuẩn.', color: 'from-emerald-500 to-teal-500' },
-            { month: 'Tháng 4', target: 'Band 5.5 → 6.5', title: 'Tư Duy Paraphrase & Cấu Trúc Writing Task 1-2', focus: 'Thành thạo biểu đồ Task 1, 4 dạng bài luận Task 2, Speaking Part 2 Cue Card trong 2 phút.', color: 'from-amber-500 to-orange-500' },
+            { month: 'Tháng 1', target: 'Band 0 → 3.5', title: 'Xóa Mù Ngữ Âm IPA & Ngữ Pháp Cốt Lõi', focus: 'Làm chủ 44 âm IPA, trọng âm từ, 6 thì cơ bản, cấu trúc S-V-O và 600 từ vựng sinh tồn.', color: 'from-blue-600 to-indigo-500' },
+            { month: 'Tháng 2', target: 'Band 3.5 → 4.5', title: 'Nghe Chép Chính Tả & Câu Phức Cơ Bản', focus: 'Luyện Dictation 15 phút/ngày, mệnh đề quan hệ, câu điều kiện, mở rộng 1.200 từ vựng theo chủ đề.', color: 'from-blue-500 to-green-500' },
+            { month: 'Tháng 3', target: 'Band 4.5 → 5.5', title: 'Làm Quen 4 Kỹ Năng IELTS Chuẩn Format', focus: 'Kỹ thuật Skimming/Scanning Reading, Listening Part 1-2, Speaking Part 1 và viết đoạn văn chuẩn.', color: 'from-green-500 to-teal-500' },
+            { month: 'Tháng 4', target: 'Band 5.5 → 6.5', title: 'Tư Duy Paraphrase & Cấu Trúc Writing Task 1-2', focus: 'Thành thạo biểu đồ Task 1, 4 dạng bài luận Task 2, Speaking Part 2 Cue Card trong 2 phút.', color: 'from-yellow-500 to-red-500' },
             { month: 'Tháng 5', target: 'Band 6.5 → 7.5', title: 'Nâng Cấp Từ Vựng C1 & Phản Biện Part 3', focus: 'Áp dụng Collocations học thuật, nối âm tự nhiên, luyện giải đề Cambridge 15–19 bấm giờ thật.', color: 'from-purple-600 to-pink-500' },
-            { month: 'Tháng 6', target: 'Band 7.5 → 8.0+', title: 'Tối Ưu Hóa Điểm Yếu & Thực Chiến Đề Khó', focus: 'Chữa lỗi chuyên sâu Writing/Speaking cùng Giám khảo AI, hoàn thiện tốc độ & độ chính xác 8.0+.', color: 'from-rose-600 to-amber-500' }
+            { month: 'Tháng 6', target: 'Band 7.5 → 8.0+', title: 'Tối Ưu Hóa Điểm Yếu & Thực Chiến Đề Khó', focus: 'Chữa lỗi chuyên sâu Writing/Speaking cùng Giám khảo AI, hoàn thiện tốc độ & độ chính xác 8.0+.', color: 'from-red-600 to-yellow-500' }
         ];
 
         const DAILY_TASKS = [
@@ -836,9 +861,6 @@
             { type: 'Task 1 ProcessMap', title: '[Task 1 Map] Sự thay đổi của thị trấn ven biển từ 1995 đến nay', prompt: 'The two maps show the structural developments that took place in the coastal town of Meadowside between 1995 and the present day. Summarize the main changes and make comparisons.' }
         ];
 
-        // =========================================================================
-        // 2. APPLICATION STATE & UNIVERSAL AI ADAPTER (OPENAI PROXY + GEMINI)
-        // =========================================================================
         const apiKey = "";
         let activeVocabLevel = 'ALL';
         let currentTargetWord = VOCAB_DATABASE[0];
@@ -853,6 +875,14 @@
         let isSpeakingRecording = false;
         let speechRecognizer = null;
 
+        function getTodayStr() {
+            const d = new Date();
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
         function safeRefreshIcons() {
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
                 window.lucide.createIcons();
@@ -864,18 +894,21 @@
             if (!container) return;
             const toast = document.createElement('div');
             const styles = {
-                info: 'bg-slate-900/95 border-blue-500/40 text-blue-100',
-                success: 'bg-emerald-950/95 border-emerald-500/40 text-emerald-100',
-                error: 'bg-rose-950/95 border-rose-500/40 text-rose-100'
+                info: 'bg-slate-900/95 border-blue-500/30 text-blue-100',
+                success: 'bg-emerald-950/80 border-emerald-500/40 text-emerald-300',
+                error: 'bg-rose-950/80 border-rose-500/40 text-rose-300'
             };
-            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border backdrop-blur-md shadow-2xl text-xs font-medium transition-all duration-300 ${styles[type] || styles.info}`;
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl text-xs font-medium transition-all duration-300 ${styles[type] || styles.info}`;
             toast.textContent = message;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.style.opacity = '0';
-                toast.style.transform = 'translateY(-8px)';
                 setTimeout(() => toast.remove(), 280);
             }, 3400);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
         }
 
         function formatMarkdown(text) {
@@ -902,12 +935,117 @@
                 .trim();
             const start = cleaned.indexOf('[');
             const end = cleaned.lastIndexOf(']');
-            if (start !== -1 && end !== -1 && end > start) {
-                cleaned = cleaned.slice(start, end + 1);
-            }
+            if (start !== -1 && end !== -1 && end > start) cleaned = cleaned.slice(start, end + 1);
             return JSON.parse(cleaned);
         }
 
+        // =========================================================================
+        // LOCALSTORAGE PERSISTENCE (DAILY TASKS + QA CHAT + WRITING DRAFT)
+        // =========================================================================
+        function loadDailyTasksFromStorage() {
+            const today = getTodayStr();
+            const sub = document.getElementById('dailyDateSubtitle');
+            if (sub) sub.textContent = `Tự động lưu tiến độ hôm nay (${today})`;
+
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.DAILY) || 'null');
+                if (saved && saved.date === today && Array.isArray(saved.doneIds)) {
+                    DAILY_TASKS.forEach(t => { t.done = saved.doneIds.includes(t.id); });
+                } else {
+                    DAILY_TASKS.forEach(t => { t.done = false; });
+                    saveDailyTasksToStorage();
+                }
+            } catch (_) {
+                DAILY_TASKS.forEach(t => { t.done = false; });
+            }
+        }
+
+        function saveDailyTasksToStorage() {
+            const payload = {
+                date: getTodayStr(),
+                doneIds: DAILY_TASKS.filter(t => t.done).map(t => t.id)
+            };
+            localStorage.setItem(STORAGE_KEYS.DAILY, JSON.stringify(payload));
+        }
+
+        function loadQaHistoryFromStorage() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.QA_CHAT) || '[]');
+                if (Array.isArray(saved)) qaChatHistory = saved;
+            } catch (_) {
+                qaChatHistory = [];
+            }
+            renderQaChatFeed();
+        }
+
+        function saveQaHistoryToStorage() {
+            // Giới hạn tối đa 50 tin nhắn gần nhất để không phình bộ nhớ
+            const trimmed = qaChatHistory.slice(-50);
+            localStorage.setItem(STORAGE_KEYS.QA_CHAT, JSON.stringify(trimmed));
+        }
+
+        function renderQaChatFeed() {
+            const feed = document.getElementById('qaChatFeed');
+            if (!feed) return;
+            const welcomeHtml = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                    </div>
+                    <div class="glass-card rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[88%]">
+                        Chào bạn! Tôi là Gia sư IELTS 8.0 AI của bạn. Bạn có thể hỏi bất kỳ kiến thức nào từ mất gốc đến Band 8.0, hoặc <strong>tải ảnh / dán ảnh chụp màn hình (Ctrl+V)</strong> bài tập tiếng Anh vào đây để tôi giải chi tiết nhé!
+                    </div>
+                </div>
+            `;
+
+            const msgsHtml = qaChatHistory.map(m => {
+                if (m.role === 'user') {
+                    const imgTag = m.hasImage ? `<p class="text-[11px] text-blue-200 italic mb-1">📷 [Đã gửi kèm ảnh bài tập]</p>` : '';
+                    return `
+                        <div class="flex justify-end">
+                            <div class="bg-blue-600 text-white rounded-2xl p-3.5 text-xs sm:text-sm max-w-[85%] shadow-lg">
+                                ${imgTag}
+                                <p>${escapeHtml(m.text)}</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
+                                <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <div class="glass-card rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[88%] space-y-1.5">
+                                ${formatMarkdown(m.text)}
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            feed.innerHTML = welcomeHtml + msgsHtml;
+            safeRefreshIcons();
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function loadWritingDraftFromStorage() {
+            const draft = localStorage.getItem(STORAGE_KEYS.WRITING_DRAFT) || '';
+            const el = document.getElementById('writingEssayInput');
+            if (el && draft) {
+                el.value = draft;
+                updateWritingWordCount();
+            }
+        }
+
+        function handleWritingInput() {
+            updateWritingWordCount();
+            const val = document.getElementById('writingEssayInput').value;
+            localStorage.setItem(STORAGE_KEYS.WRITING_DRAFT, val);
+        }
+
+        // =========================================================================
+        // UNIVERSAL AI ADAPTER (OPENAI PROXY + GEMINI)
+        // =========================================================================
         function getActiveApiConfig() {
             const key = (localStorage.getItem('ielts_master_gemini_key') || apiKey || '').trim();
             const baseUrl = (localStorage.getItem('ielts_master_base_url') || '').trim().replace(/\/+$/, '');
@@ -915,16 +1053,9 @@
             const protocolPref = localStorage.getItem('ielts_master_protocol') || 'auto';
 
             let useOpenAI = false;
-            if (protocolPref === 'openai') {
-                useOpenAI = true;
-            } else if (protocolPref === 'gemini') {
-                useOpenAI = false;
-            } else {
-                // Auto-detect: key starts with sk- OR custom baseUrl isn't googleapis.com
-                if (key.startsWith('sk-') || (baseUrl && !baseUrl.includes('googleapis.com'))) {
-                    useOpenAI = true;
-                }
-            }
+            if (protocolPref === 'openai') useOpenAI = true;
+            else if (protocolPref === 'gemini') useOpenAI = false;
+            else if (key.startsWith('sk-') || (baseUrl && !baseUrl.includes('googleapis.com'))) useOpenAI = true;
 
             return {
                 key,
@@ -934,11 +1065,9 @@
             };
         }
 
-        // Adapter: Chuyển đổi tự động giữa OpenAI Proxy (/v1/chat/completions) & Gemini Native
         async function fetchWithBackoff(url, options, maxRetries = 2) {
             const cfg = getActiveApiConfig();
 
-            // Nếu là OpenAI-compatible Proxy (như Cloudflare Worker của bạn)
             if (cfg.useOpenAI) {
                 if (!cfg.baseUrl || !cfg.key) {
                     throw new Error('Chưa nhập Base URL hoặc API Key trong mục "Cài đặt API".');
@@ -951,8 +1080,7 @@
                     if (sysText) messages.push({ role: 'system', content: sysText });
                 }
 
-                const wantJson = geminiBody.generationConfig?.responseMimeType === 'application/json';
-                if (wantJson) {
+                if (geminiBody.generationConfig?.responseMimeType === 'application/json') {
                     messages.push({ role: 'system', content: 'Return ONLY a valid raw JSON array. No markdown code fences, no extra explanation.' });
                 }
 
@@ -962,8 +1090,7 @@
                     const hasImage = parts.some(p => p.inlineData);
 
                     if (!hasImage) {
-                        const text = parts.map(p => p.text || '').join('\n');
-                        messages.push({ role, content: text });
+                        messages.push({ role, content: parts.map(p => p.text || '').join('\n') });
                     } else {
                         const contentArr = [];
                         parts.forEach(p => {
@@ -991,29 +1118,15 @@
                                 'Content-Type': 'application/json',
                                 'Authorization': `Bearer ${cfg.key}`
                             },
-                            body: JSON.stringify({
-                                model: cfg.model,
-                                messages,
-                                stream: false
-                            })
+                            body: JSON.stringify({ model: cfg.model, messages, stream: false })
                         });
-
                         if (!res.ok) {
                             const errBody = await res.text();
-                            const errMsg = `HTTP ${res.status}: ${errBody.slice(0, 180)}`;
-                            // Không retry lỗi 4xx (sai key, sai model, sai quyền)
-                            if (res.status >= 400 && res.status < 500 && res.status !== 429) {
-                                throw new Error(errMsg);
-                            }
-                            throw new Error(errMsg);
+                            throw new Error(`HTTP ${res.status}: ${errBody.slice(0, 180)}`);
                         }
-
                         const data = await res.json();
                         const text = data.choices?.[0]?.message?.content || '';
-                        // Trả về định dạng giống Gemini để toàn bộ UI đọc mượt
-                        return {
-                            candidates: [{ content: { parts: [{ text }] } }]
-                        };
+                        return { candidates: [{ content: { parts: [{ text }] } }] };
                     } catch (err) {
                         if (attempt === maxRetries || /HTTP 4(?!29)/.test(err.message)) throw err;
                         await new Promise(resolve => setTimeout(resolve, delay));
@@ -1022,7 +1135,6 @@
                 }
             }
 
-            // Chế độ Gemini Native
             let finalUrl = url;
             if (cfg.model && finalUrl.includes('/models/gemini-3-flash-preview')) {
                 finalUrl = finalUrl.replace('gemini-3-flash-preview', cfg.model);
@@ -1107,17 +1219,14 @@
                 showToast('Base URL phải bắt đầu bằng http:// hoặc https://', 'error');
                 return false;
             }
-
             if (keyVal) localStorage.setItem('ielts_master_gemini_key', keyVal);
             else localStorage.removeItem('ielts_master_gemini_key');
-
             if (baseVal) localStorage.setItem('ielts_master_base_url', baseVal.replace(/\/+$/, ''));
             else localStorage.removeItem('ielts_master_base_url');
-
             if (modelVal) localStorage.setItem('ielts_master_model', modelVal);
             else localStorage.removeItem('ielts_master_model');
-
             localStorage.setItem('ielts_master_protocol', protocolVal);
+
             updateApiStatusBadge();
             if (!silent) {
                 toggleApiSettingsModal(false);
@@ -1139,7 +1248,7 @@
             const t0 = Date.now();
             try {
                 const res = await fetchWithBackoff(
-                    `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`,
+                    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`,
                     {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -1180,25 +1289,22 @@
             if (panel) panel.classList.add('active');
 
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-                btn.classList.remove('bg-blue-600', 'text-white', 'font-bold', 'shadow-md', 'shadow-blue-600/25');
+                btn.classList.remove('bg-blue-600', 'text-white', 'font-bold', 'shadow-md');
                 btn.classList.add('bg-white/5', 'text-slate-300', 'font-semibold');
             });
             const activeBtn = document.getElementById(`tab-btn-${tabId}`);
             if (activeBtn) {
                 activeBtn.classList.remove('bg-white/5', 'text-slate-300', 'font-semibold');
-                activeBtn.classList.add('bg-blue-600', 'text-white', 'font-bold', 'shadow-md', 'shadow-blue-600/25');
+                activeBtn.classList.add('bg-blue-600', 'text-white', 'font-bold', 'shadow-md');
             }
             safeRefreshIcons();
         }
 
-        // =========================================================================
-        // 3. TAB 1: ROADMAP, DAILY TASKS, SCIENCE METHODS & SEARCH MATERIALS
-        // =========================================================================
         function renderRoadmap() {
             const grid = document.getElementById('roadmapTimelineGrid');
             if (!grid) return;
             grid.innerHTML = SIX_MONTH_ROADMAP.map(item => `
-                <div class="p-4 rounded-2xl bg-brand-950/90 border border-white/10 hover:border-blue-500/35 transition-all space-y-2">
+                <div class="p-4 rounded-2xl bg-brand-950/90 border border-white/10 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r ${item.color} text-white text-[11px] font-extrabold">${item.month}</span>
                         <span class="font-mono text-[11px] font-bold text-emerald-400">${item.target}</span>
@@ -1214,16 +1320,15 @@
             if (!container) return;
             const doneCount = DAILY_TASKS.filter(t => t.done).length;
             const pct = Math.round((doneCount / DAILY_TASKS.length) * 100);
-
             document.getElementById('dailyProgressText').textContent = `${doneCount}/${DAILY_TASKS.length}`;
             document.getElementById('dailyProgressBar').style.width = `${pct}%`;
 
             container.innerHTML = DAILY_TASKS.map(task => `
-                <button onclick="toggleDailyTask('${task.id}')" class="btn-tactile w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-3 ${
-                    task.done ? 'bg-emerald-950/40 border-emerald-500/35 text-emerald-100' : 'bg-brand-950/85 border-white/10 hover:border-white/20 text-slate-200'
+                <button onclick="toggleDailyTask('${task.id}')" class="btn-tactile w-full text-left p-3 rounded-2xl border flex items-start gap-3 ${
+                    task.done ? 'bg-emerald-950/40 border-emerald-500/35 text-emerald-300' : 'bg-brand-950/85 border-white/10 text-slate-200'
                 }">
                     <div class="w-5 h-5 rounded-lg mt-0.5 flex items-center justify-center shrink-0 border ${
-                        task.done ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-600'
+                        task.done ? 'bg-green-500 border-emerald-400 text-slate-950' : 'border-white/15'
                     }">
                         ${task.done ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
                     </div>
@@ -1240,8 +1345,9 @@
             const task = DAILY_TASKS.find(t => t.id === id);
             if (task) {
                 task.done = !task.done;
+                saveDailyTasksToStorage();
                 renderDailyChecklist();
-                if (task.done) showToast('Tuyệt vời! Bạn đã hoàn thành thêm 1 mục tiêu hôm nay 🎉', 'success');
+                if (task.done) showToast('Đã lưu tiến độ! Bạn vừa hoàn thành thêm 1 mục tiêu 🎉', 'success');
             }
         }
 
@@ -1250,21 +1356,14 @@
             const crePanel = document.getElementById('panel-method-creators');
             const sciBtn = document.getElementById('btn-method-science');
             const creBtn = document.getElementById('btn-method-creators');
-
             if (tab === 'science') {
-                sciPanel.classList.remove('hidden');
-                crePanel.classList.add('hidden');
-                sciBtn.classList.add('bg-purple-600', 'text-white', 'font-bold');
-                sciBtn.classList.remove('text-slate-300', 'font-semibold');
-                creBtn.classList.remove('bg-purple-600', 'text-white', 'font-bold');
-                creBtn.classList.add('text-slate-300', 'font-semibold');
+                sciPanel.classList.remove('hidden'); crePanel.classList.add('hidden');
+                sciBtn.classList.add('bg-purple-600', 'text-white', 'font-bold'); sciBtn.classList.remove('text-slate-300', 'font-semibold');
+                creBtn.classList.remove('bg-purple-600', 'text-white', 'font-bold'); creBtn.classList.add('text-slate-300', 'font-semibold');
             } else {
-                crePanel.classList.remove('hidden');
-                sciPanel.classList.add('hidden');
-                creBtn.classList.add('bg-purple-600', 'text-white', 'font-bold');
-                creBtn.classList.remove('text-slate-300', 'font-semibold');
-                sciBtn.classList.remove('bg-purple-600', 'text-white', 'font-bold');
-                sciBtn.classList.add('text-slate-300', 'font-semibold');
+                crePanel.classList.remove('hidden'); sciPanel.classList.add('hidden');
+                creBtn.classList.add('bg-purple-600', 'text-white', 'font-bold'); creBtn.classList.remove('text-slate-300', 'font-semibold');
+                sciBtn.classList.remove('bg-purple-600', 'text-white', 'font-bold'); sciBtn.classList.add('text-slate-300', 'font-semibold');
             }
         }
 
@@ -1293,73 +1392,32 @@
 
         async function fetchDailyMaterials() {
             const level = document.getElementById('materialLevelSelect').value;
-            const query = `Tìm các lộ trình và nguồn tài liệu học tiếng Anh & luyện thi IELTS miễn phí uy tín nhất (kết hợp Spaced Repetition, Shadowing, Comprehensible Input, tham khảo Gấu Forum, IELTS Simon, IELTS Liz, British Council, ACET, ZIM) phù hợp cho trình độ: ${level}.
+            const query = `Tìm các lộ trình và nguồn tài liệu học tiếng Anh & luyện thi IELTS miễn phí uy tín nhất phù hợp cho trình độ: ${level}.
 Hãy lập một "Giáo án & Lộ trình tự học thực chiến" bằng tiếng Việt gồm:
-1. Lộ trình & nguồn tài liệu video/audio/bài đọc miễn phí (nêu rõ tên kênh/chuyên mục).
-2. 1 bài đọc học thuật ngắn (khoảng 110 từ tiếng Anh) kèm bản dịch tiếng Việt và 5 từ vựng/collocations Band 8.0 rút ra từ bài.
+1. Lộ trình & nguồn tài liệu video/audio/bài đọc miễn phí.
+2. 1 bài đọc học thuật ngắn (khoảng 110 từ tiếng Anh) kèm bản dịch tiếng Việt và 5 từ vựng Band 8.0 rút ra từ bài.
 3. 1 bài tập thực hành nhanh có đáp án giải thích.`;
             await runMaterialSearch(query);
         }
 
-        async function fetchCustomMaterialQuery(customPrompt) {
-            await runMaterialSearch(customPrompt);
-        }
+        async function fetchCustomMaterialQuery(customPrompt) { await runMaterialSearch(customPrompt); }
 
         async function runMaterialSearch(prompt) {
             const btn = document.getElementById('fetchMaterialBtn');
             const out = document.getElementById('dailyMaterialOutput');
-
             btn.disabled = true;
-            btn.innerHTML = `<span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full"></span> Đang tìm tài liệu...`;
-            out.innerHTML = `
-                <div class="space-y-2.5">
-                    <div class="h-4 w-1/2 rounded shimmer"></div>
-                    <div class="h-20 w-full rounded-2xl shimmer"></div>
-                    <div class="h-20 w-full rounded-2xl shimmer"></div>
-                </div>
-            `;
+            btn.innerHTML = `Đang tìm tài liệu...`;
+            out.innerHTML = `<div class="space-y-2.5"><div class="h-4 w-1/2 rounded shimmer"></div><div class="h-20 w-full rounded-2xl shimmer"></div></div>`;
 
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    tools: [{ "google_search": {} }]
-                };
-
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
                 const result = await fetchWithBackoff(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], tools: [{ "google_search": {} }] })
                 });
-
-                const candidate = result.candidates?.[0];
-                const rawText = candidate?.content?.parts?.[0]?.text || "Không tìm thấy kết quả phù hợp.";
-                const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
-                const sources = Array.from(
-                    new Map(
-                        attributions
-                            .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
-                            .filter(s => s.uri && s.title)
-                            .map(s => [s.uri, s])
-                    ).values()
-                ).slice(0, 5);
-
-                out.innerHTML = `
-                    <div class="space-y-2 leading-relaxed">${formatMarkdown(rawText)}</div>
-                    ${sources.length > 0 ? `
-                        <div class="pt-3 border-t border-white/10 space-y-1.5">
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Nguồn tài liệu tham khảo:</p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                ${sources.map(s => `
-                                    <a href="${s.uri}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-xs text-emerald-300 flex items-center justify-between gap-2 transition-colors">
-                                        <span class="truncate">🔗 ${s.title}</span>
-                                        <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
-                                    </a>
-                                `).join('')}
-                            </div>
-                        </div>
-                    ` : ''}
-                `;
+                const rawText = result.candidates?.[0]?.content?.parts?.[0]?.text || "Không tìm thấy kết quả phù hợp.";
+                out.innerHTML = `<div class="space-y-2 leading-relaxed">${formatMarkdown(rawText)}</div>`;
                 safeRefreshIcons();
                 showToast('Đã tổng hợp lộ trình & tài liệu thực tế!', 'success');
             } catch (e) {
@@ -1372,9 +1430,6 @@ Hãy lập một "Giáo án & Lộ trình tự học thực chiến" bằng ti�
             }
         }
 
-        // =========================================================================
-        // 4. TAB 2: Q&A TUTOR + MULTIMODAL IMAGE SOLVER (PASTE & UPLOAD)
-        // =========================================================================
         function filterQaPrompts(category) {
             activeQaCategory = category;
             document.querySelectorAll('.qa-cat-btn').forEach(btn => {
@@ -1392,10 +1447,7 @@ Hãy lập một "Giáo án & Lộ trình tự học thực chiến" bằng ti�
         function renderQaPromptBank() {
             const list = document.getElementById('qaQuickPromptsList');
             if (!list) return;
-            const filtered = activeQaCategory === 'ALL'
-                ? QA_PROMPT_BANK
-                : QA_PROMPT_BANK.filter(item => item.cat === activeQaCategory);
-
+            const filtered = activeQaCategory === 'ALL' ? QA_PROMPT_BANK : QA_PROMPT_BANK.filter(item => item.cat === activeQaCategory);
             list.innerHTML = filtered.map(item => `
                 <button onclick="sendQuickQA('${item.prompt.replace(/'/g, "\\'")}')" class="btn-tactile shrink-0 px-3 py-1.5 rounded-xl bg-brand-950 hover:bg-brand-800 border border-white/10 text-xs text-slate-200">
                     ${item.label}
@@ -1410,227 +1462,115 @@ Hãy lập một "Giáo án & Lộ trình tự học thực chiến" bằng ti�
 
         async function generateMoreQaPrompts() {
             const btn = document.getElementById('genMoreQaBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="animate-spin inline-block w-3 h-3 border-2 border-blue-300 border-t-transparent rounded-full"></span> Đang tạo...`;
-
-            const prompt = `Tạo thêm 6 câu hỏi luyện tư duy tiếng Anh & IELTS (từ mất gốc đến Band 8.0) thuộc các nhóm: Grammar, Pronunciation, ReadingListening, Band8.
-Trả về JSON thuần túy theo mảng:
-[
-  { "cat": "Grammar hoặc Pronunciation hoặc ReadingListening hoặc Band8", "label": "Emoji + Tiêu đề ngắn dưới 45 ký tự", "prompt": "Câu hỏi chi tiết để gửi cho gia sư AI" }
-]`;
+            btn.disabled = true; btn.textContent = 'Đang tạo...';
+            const prompt = `Tạo thêm 6 câu hỏi luyện tư duy tiếng Anh & IELTS thuộc các nhóm: Grammar, Pronunciation, ReadingListening, Band8. Trả về JSON thuần túy theo mảng: [{"cat":"Grammar","label":"Emoji + Tiêu đề ngắn","prompt":"Câu hỏi chi tiết"}]`;
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { responseMimeType: "application/json" }
-                };
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
                 const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
                 });
                 const added = safeParseJsonArray(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
                 if (Array.isArray(added) && added.length > 0) {
                     QA_PROMPT_BANK = [...added, ...QA_PROMPT_BANK];
                     activeQaCategory = 'ALL';
                     renderQaPromptBank();
-                    showToast(`Đã tạo thêm ${added.length} câu hỏi mới vào ngân hàng Hỏi Đáp!`, 'success');
+                    showToast(`Đã tạo thêm ${added.length} câu hỏi mới!`, 'success');
                 }
-            } catch (e) {
-                showToast(`Lỗi tạo câu hỏi: ${e.message}`, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tạo thêm câu hỏi`;
-                safeRefreshIcons();
-            }
+            } catch (e) { showToast(`Lỗi tạo câu hỏi: ${e.message}`, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tạo thêm câu hỏi`; safeRefreshIcons(); }
         }
 
-        function handleQaImageUpload(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
-            readImageFileForQa(file);
-        }
-
+        function handleQaImageUpload(event) { const f = event.target.files?.[0]; if (f) readImageFileForQa(f); }
         function readImageFileForQa(file) {
             const reader = new FileReader();
             reader.onload = function(e) {
-                const dataUrl = e.target.result;
                 pendingQaImageMime = file.type || 'image/png';
-                pendingQaImageBase64 = dataUrl.split(',')[1];
-                document.getElementById('qaImagePreviewImg').src = dataUrl;
+                pendingQaImageBase64 = e.target.result.split(',')[1];
+                document.getElementById('qaImagePreviewImg').src = e.target.result;
                 document.getElementById('qaImagePreviewBar').classList.remove('hidden');
                 showToast('Đã đính kèm hình ảnh bài tập!', 'info');
             };
             reader.readAsDataURL(file);
         }
-
         function removeQaImage() {
-            pendingQaImageBase64 = null;
-            pendingQaImageMime = null;
+            pendingQaImageBase64 = null; pendingQaImageMime = null;
             document.getElementById('qaImagePreviewBar').classList.add('hidden');
             document.getElementById('qaImageInput').value = '';
         }
-
         window.addEventListener('paste', function(e) {
             const items = e.clipboardData?.items;
             if (!items) return;
             for (let item of items) {
                 if (item.type.indexOf('image') !== -1) {
                     const file = item.getAsFile();
-                    if (file) {
-                        switchMainTab('qa');
-                        readImageFileForQa(file);
-                    }
+                    if (file) { switchMainTab('qa'); readImageFileForQa(file); }
                 }
             }
         });
 
         function clearChatHistory() {
             qaChatHistory = [];
+            localStorage.removeItem(STORAGE_KEYS.QA_CHAT);
             removeQaImage();
-            document.getElementById('qaChatFeed').innerHTML = `
-                <div class="flex items-start gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="bot" class="w-4 h-4 text-white"></i>
-                    </div>
-                    <div class="glass-card rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[88%]">
-                        Đã làm mới cuộc trò chuyện! Bạn muốn hỏi ngữ pháp, từ vựng hay giải bài tập qua ảnh tiếp theo nào?
-                    </div>
-                </div>
-            `;
-            safeRefreshIcons();
+            renderQaChatFeed();
+            showToast('Đã xóa sạch lịch sử chat!', 'info');
         }
 
         async function sendQaMessage() {
             const input = document.getElementById('qaTextInput');
             const text = input.value.trim();
-            if (!text && !pendingQaImageBase64) {
-                showToast('Bạn hãy nhập câu hỏi hoặc tải ảnh bài tập nhé!', 'info');
-                return;
-            }
-
+            if (!text && !pendingQaImageBase64) { showToast('Bạn hãy nhập câu hỏi hoặc tải ảnh bài tập nhé!', 'info'); return; }
             const feed = document.getElementById('qaChatFeed');
             const btn = document.getElementById('qaSendBtn');
             const userPrompt = text || 'Hãy đọc hình ảnh bài tập tiếng Anh này, dịch nghĩa, chọn đáp án đúng và giải thích chi tiết từng câu cho người mất gốc.';
+            const hasImage = Boolean(pendingQaImageBase64);
 
-            const imgPreviewHtml = pendingQaImageBase64
-                ? `<img src="data:${pendingQaImageMime};base64,${pendingQaImageBase64}" class="max-h-40 rounded-xl mb-2 border border-white/15">`
-                : '';
-            feed.innerHTML += `
-                <div class="flex justify-end">
-                    <div class="bg-blue-600 text-white rounded-2xl rounded-tr-none p-3.5 text-xs sm:text-sm max-w-[85%] shadow-lg">
-                        ${imgPreviewHtml}
-                        <p>${userPrompt}</p>
-                    </div>
-                </div>
-            `;
+            const imgPreviewHtml = hasImage ? `<img src="data:${pendingQaImageMime};base64,${pendingQaImageBase64}" class="max-h-40 rounded-xl mb-2 border border-white/15">` : '';
+            feed.innerHTML += `<div class="flex justify-end"><div class="bg-blue-600 text-white rounded-2xl p-3.5 text-xs sm:text-sm max-w-[85%] shadow-lg">${imgPreviewHtml}<p>${escapeHtml(userPrompt)}</p></div></div>`;
 
             const loadingId = `qa-load-${Date.now()}`;
-            feed.innerHTML += `
-                <div id="${loadingId}" class="flex items-start gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="bot" class="w-4 h-4 text-white"></i>
-                    </div>
-                    <div class="glass-card rounded-2xl rounded-tl-none p-3.5 text-xs text-slate-300 flex items-center gap-2">
-                        <span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-blue-400 border-t-transparent rounded-full"></span>
-                        <span>Gia sư AI đang phân tích & soạn lời giải chi tiết...</span>
-                    </div>
-                </div>
-            `;
+            feed.innerHTML += `<div id="${loadingId}" class="flex items-start gap-3"><div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-4 h-4 text-white"></i></div><div class="glass-card rounded-2xl p-3.5 text-xs text-slate-300">Gia sư AI đang phân tích & soạn lời giải chi tiết...</div></div>`;
             feed.scrollTop = feed.scrollHeight;
             safeRefreshIcons();
 
-            const parts = [{ text: userPrompt }];
-            if (pendingQaImageBase64) {
-                parts.push({
-                    inlineData: {
-                        mimeType: pendingQaImageMime,
-                        data: pendingQaImageBase64
-                    }
-                });
-            }
+            // Lấy 6 tin nhắn gần nhất làm ngữ cảnh cho AI nhớ mạch hội thoại
+            const contextContents = qaChatHistory.slice(-6).map(m => ({
+                role: m.role,
+                parts: [{ text: m.text }]
+            }));
+            const currentParts = [{ text: userPrompt }];
+            if (hasImage) currentParts.push({ inlineData: { mimeType: pendingQaImageMime, data: pendingQaImageBase64 } });
+            contextContents.push({ role: 'user', parts: currentParts });
 
-            input.value = '';
-            removeQaImage();
-            btn.disabled = true;
+            // Lưu tin nhắn user ngay vào lịch sử
+            qaChatHistory.push({ role: 'user', text: userPrompt, hasImage });
+            saveQaHistoryToStorage();
+
+            input.value = ''; removeQaImage(); btn.disabled = true;
 
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const payload = {
-                    contents: [{ role: 'user', parts }],
-                    systemInstruction: {
-                        parts: [{
-                            text: "Bạn là Gia sư tiếng Anh & IELTS 8.0 tận tâm. Giải thích bằng tiếng Việt cực kỳ dễ hiểu cho người mất gốc, luôn kèm ví dụ tiếng Anh chuẩn xác, dịch nghĩa tiếng Việt, phiên âm IPA cho từ khó và mẹo nâng cấp lên Band 8.0."
-                        }]
-                    }
-                };
-
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
                 const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: contextContents,
+                        systemInstruction: { parts: [{ text: "Bạn là Gia sư tiếng Anh & IELTS 8.0 tận tâm. Giải thích bằng tiếng Việt cực kỳ dễ hiểu cho người mất gốc, luôn kèm ví dụ tiếng Anh chuẩn xác, dịch nghĩa tiếng Việt, phiên âm IPA cho từ khó và mẹo nâng cấp lên Band 8.0." }] }
+                    })
                 });
-
                 const reply = result?.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, tôi chưa thể phân tích câu hỏi này.';
+                qaChatHistory.push({ role: 'model', text: reply });
+                saveQaHistoryToStorage();
+
                 const loadEl = document.getElementById(loadingId);
                 if (loadEl) {
-                    loadEl.innerHTML = `
-                        <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="bot" class="w-4 h-4 text-white"></i>
-                        </div>
-                        <div class="glass-card rounded-2xl rounded-tl-none p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[88%] space-y-1.5">
-                            ${formatMarkdown(reply)}
-                        </div>
-                    `;
+                    loadEl.innerHTML = `<div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0"><i data-lucide="bot" class="w-4 h-4 text-white"></i></div><div class="glass-card rounded-2xl p-3.5 text-xs sm:text-sm text-slate-200 leading-relaxed max-w-[88%] space-y-1.5">${formatMarkdown(reply)}</div>`;
                 }
-                safeRefreshIcons();
-                feed.scrollTop = feed.scrollHeight;
+                safeRefreshIcons(); feed.scrollTop = feed.scrollHeight;
             } catch (e) {
                 const loadEl = document.getElementById(loadingId);
                 if (loadEl) loadEl.innerHTML = `<p class="text-xs text-rose-300">Lỗi kết nối Gia sư AI: ${e.message}</p>`;
-            } finally {
-                btn.disabled = false;
-            }
-        }
-
-        // =========================================================================
-        // 5. TAB 3: VOCABULARY BANK, NATIVE TTS & MICROPHONE PRONUNCIATION
-        // =========================================================================
-        function base64ToArrayBuffer(base64) {
-            const binaryString = atob(base64);
-            const len = binaryString.length;
-            const bytes = new Uint8Array(len);
-            for (let i = 0; i < len; i++) bytes[i] = binaryString.charCodeAt(i);
-            return bytes.buffer;
-        }
-
-        function pcmToWav(pcm16, sampleRate) {
-            const numChannels = 1;
-            const byteRate = sampleRate * numChannels * 2;
-            const blockAlign = numChannels * 2;
-            const dataSize = pcm16.byteLength;
-            const buffer = new ArrayBuffer(44 + dataSize);
-            const view = new DataView(buffer);
-
-            function writeString(offset, str) {
-                for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
-            }
-            writeString(0, 'RIFF');
-            view.setUint32(4, 36 + dataSize, true);
-            writeString(8, 'WAVE');
-            writeString(12, 'fmt ');
-            view.setUint32(16, 16, true);
-            view.setUint16(20, 1, true);
-            view.setUint16(22, numChannels, true);
-            view.setUint32(24, sampleRate, true);
-            view.setUint32(28, byteRate, true);
-            view.setUint16(32, blockAlign, true);
-            view.setUint16(34, 16, true);
-            writeString(36, 'data');
-            view.setUint32(40, dataSize, true);
-
-            new Uint8Array(buffer, 44).set(new Uint8Array(pcm16.buffer));
-            return new Blob([buffer], { type: 'audio/wav' });
+            } finally { btn.disabled = false; }
         }
 
         function speakWithBrowserTTS(text, isSlow) {
@@ -1643,65 +1583,15 @@ Trả về JSON thuần túy theo mảng:
             }
         }
 
-        async function speakEnglishText(text, stylePrompt = 'Pronounce clearly in standard British English:', voiceName = 'Kore') {
-            if (activeAudioPlayer) {
-                activeAudioPlayer.pause();
-                activeAudioPlayer = null;
-            }
-            const cfg = getActiveApiConfig();
-            const isSlow = stylePrompt.includes('slowly');
-
-            // Dùng OpenAI Proxy -> phát ngay bằng giọng trình duyệt không bị trễ
-            if (cfg.useOpenAI) {
-                speakWithBrowserTTS(text, isSlow);
-                return;
-            }
-
-            try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=$){apiKey}`;
-                const payload = {
-                    contents: [{ parts: [{ text: `${stylePrompt} "${text}"` }] }],
-                    generationConfig: {
-                        responseModalities: ["AUDIO"],
-                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
-                    },
-                    model: "gemini-2.5-flash-preview-tts"
-                };
-
-                const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                }, 0);
-
-                const part = result?.candidates?.[0]?.content?.parts?.[0];
-                const audioData = part?.inlineData?.data;
-                const mimeType = part?.inlineData?.mimeType || '';
-
-                if (audioData && mimeType.startsWith('audio/')) {
-                    const rateMatch = mimeType.match(/rate=(\d+)/);
-                    const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-                    const wavBlob = pcmToWav(new Int16Array(base64ToArrayBuffer(audioData)), sampleRate);
-                    activeAudioPlayer = new Audio(URL.createObjectURL(wavBlob));
-                    activeAudioPlayer.play();
-                    return;
-                }
-                speakWithBrowserTTS(text, isSlow);
-            } catch (e) {
-                speakWithBrowserTTS(text, isSlow);
-            }
+        async function speakEnglishText(text, stylePrompt = 'Pronounce clearly:') {
+            speakWithBrowserTTS(text, stylePrompt.includes('slowly'));
         }
 
         function filterVocabLevel(level) {
             activeVocabLevel = level;
             document.querySelectorAll('.vocab-filter-btn').forEach(btn => {
-                if (btn.dataset.vlevel === level) {
-                    btn.classList.add('bg-blue-600', 'text-white', 'font-bold');
-                    btn.classList.remove('bg-brand-950', 'text-slate-300', 'font-semibold');
-                } else {
-                    btn.classList.remove('bg-blue-600', 'text-white', 'font-bold');
-                    btn.classList.add('bg-brand-950', 'text-slate-300', 'font-semibold');
-                }
+                if (btn.dataset.vlevel === level) { btn.classList.add('bg-blue-600', 'text-white', 'font-bold'); btn.classList.remove('bg-brand-950', 'text-slate-300', 'font-semibold'); }
+                else { btn.classList.remove('bg-blue-600', 'text-white', 'font-bold'); btn.classList.add('bg-brand-950', 'text-slate-300', 'font-semibold'); }
             });
             renderVocabGrid();
         }
@@ -1709,18 +1599,11 @@ Trả về JSON thuần túy theo mảng:
         function renderVocabGrid() {
             const grid = document.getElementById('vocabCardsGrid');
             if (!grid) return;
-            const list = activeVocabLevel === 'ALL'
-                ? VOCAB_DATABASE
-                : VOCAB_DATABASE.filter(v => v.level === activeVocabLevel);
-
+            const list = activeVocabLevel === 'ALL' ? VOCAB_DATABASE : VOCAB_DATABASE.filter(v => v.level === activeVocabLevel);
             grid.innerHTML = list.map(item => {
-                const badgeColor = item.level === 'Foundation'
-                    ? 'bg-sky-500/20 text-sky-300'
-                    : item.level === 'Band 6.5'
-                    ? 'bg-amber-500/20 text-amber-300'
-                    : 'bg-purple-500/20 text-purple-300';
+                const badgeColor = item.level === 'Foundation' ? 'bg-sky-500/20 text-sky-300' : item.level === 'Band 6.5' ? 'bg-amber-500/20 text-amber-300' : 'bg-purple-500/20 text-purple-300';
                 return `
-                    <div class="p-4 rounded-2xl bg-brand-950/90 border border-white/10 hover:border-blue-500/40 transition-all flex flex-col justify-between space-y-2.5">
+                    <div class="p-4 rounded-2xl bg-brand-950/90 border border-white/10 flex flex-col justify-between space-y-2.5">
                         <div class="space-y-1.5">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="px-2 py-0.5 rounded text-[10px] font-bold ${badgeColor}">${item.level}</span>
@@ -1735,15 +1618,10 @@ Trả về JSON thuần túy theo mảng:
                             <p class="text-[11px] text-slate-400 italic leading-relaxed">"${item.example}"</p>
                         </div>
                         <div class="pt-2 border-t border-white/10 flex gap-2">
-                            <button onclick="speakEnglishText('${item.word.replace(/'/g, "\\'")}', 'Pronounce clearly:')" class="btn-tactile flex-1 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1">
-                                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-blue-400"></i> Nghe
-                            </button>
-                            <button onclick="selectTargetWordForPractice('${item.word.replace(/'/g, "\\'")}')" class="btn-tactile flex-1 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs font-bold text-emerald-300 flex items-center justify-center gap-1">
-                                <i data-lucide="mic" class="w-3.5 h-3.5"></i> Luyện đọc
-                            </button>
+                            <button onclick="speakEnglishText('${item.word.replace(/'/g, "\\'")}')" class="btn-tactile flex-1 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-200 flex items-center justify-center gap-1"><i data-lucide="volume-2" class="w-3.5 h-3.5 text-blue-400"></i> Nghe</button>
+                            <button onclick="selectTargetWordForPractice('${item.word.replace(/'/g, "\\'")}')" class="btn-tactile flex-1 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300 flex items-center justify-center gap-1"><i data-lucide="mic" class="w-3.5 h-3.5"></i> Luyện đọc</button>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }).join('');
             safeRefreshIcons();
         }
@@ -1760,570 +1638,254 @@ Trả về JSON thuần túy theo mảng:
                 showToast(`Đã chọn từ "${found.word}" lên phòng chấm phát âm!`, 'info');
             }
         }
-
-        function playTargetWordAudio() {
-            speakEnglishText(currentTargetWord.word, 'Pronounce this English word clearly with standard stress:');
-        }
-
-        function quickGenerateVocabTopic(topicName) {
-            document.getElementById('customWordTopicInput').value = topicName;
-            generateAIVocabPack();
-        }
+        function playTargetWordAudio() { speakEnglishText(currentTargetWord.word); }
+        function quickGenerateVocabTopic(topicName) { document.getElementById('customWordTopicInput').value = topicName; generateAIVocabPack(); }
 
         async function generateAIVocabPack() {
             const topic = document.getElementById('customWordTopicInput').value.trim();
-            if (!topic) {
-                showToast('Hãy nhập chủ đề hoặc từ vựng bạn muốn tạo nhé!', 'info');
-                return;
-            }
+            if (!topic) { showToast('Hãy nhập chủ đề hoặc từ vựng bạn muốn tạo nhé!', 'info'); return; }
             const btn = document.getElementById('genVocabBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full"></span> Đang tạo từ...`;
-
-            const prompt = `Tạo bộ 6 từ vựng tiếng Anh chất lượng cao cho chủ đề "${topic}" (bao gồm từ cơ bản và từ học thuật Band 8.0).
-Trả về JSON thuần túy theo mảng sau:
-[
-  {
-    "word": "từ tiếng Anh",
-    "pos": "n. / v. / adj. / adv.",
-    "ipa": "/phiên âm IPA chuẩn/",
-    "level": "Foundation hoặc Band 6.5 hoặc Band 8.0",
-    "meaning": "Nghĩa tiếng Việt rõ ràng",
-    "collocation": "Cụm từ đi kèm tự nhiên",
-    "example": "Câu ví dụ tiếng Anh chuẩn học thuật"
-  }
-]`;
+            btn.disabled = true; btn.textContent = 'Đang tạo từ...';
+            const prompt = `Tạo bộ 6 từ vựng tiếng Anh cho chủ đề "${topic}" (Foundation, Band 6.5, Band 8.0). Trả về JSON thuần túy theo mảng: [{"word":"","pos":"n./v./adj.","ipa":"/.../","level":"Band 8.0","meaning":"","collocation":"","example":""}]`;
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { responseMimeType: "application/json" }
-                };
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
                 const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } })
                 });
                 const added = safeParseJsonArray(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
                 if (Array.isArray(added) && added.length > 0) {
                     VOCAB_DATABASE = [...added, ...VOCAB_DATABASE];
-                    activeVocabLevel = 'ALL';
-                    renderVocabGrid();
-                    selectTargetWordForPractice(added[0].word);
-                    showToast(`Đã tạo thêm ${added.length} từ vựng chủ đề "${topic}"!`, 'success');
+                    activeVocabLevel = 'ALL'; renderVocabGrid(); selectTargetWordForPractice(added[0].word);
+                    showToast(`Đã tạo thêm ${added.length} từ vựng!`, 'success');
                 }
-            } catch (e) {
-                showToast(`Lỗi tạo từ vựng: ${e.message}`, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> AI Tạo thêm từ vựng 8.0`;
-                safeRefreshIcons();
-            }
+            } catch (e) { showToast(`Lỗi tạo từ vựng: ${e.message}`, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> AI Tạo thêm từ vựng 8.0`; safeRefreshIcons(); }
         }
 
         function startPronunciationCheck() {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             const btn = document.getElementById('recordPronounceBtn');
             const box = document.getElementById('pronunciationFeedbackBox');
-
-            if (!SpeechRecognition) {
-                showToast('Trình duyệt không hỗ trợ nhận diện giọng nói Micro. Hãy dùng Chrome/Edge!', 'error');
-                return;
-            }
-
+            if (!SpeechRecognition) { showToast('Trình duyệt không hỗ trợ Micro. Hãy dùng Chrome/Edge!', 'error'); return; }
             const recognition = new SpeechRecognition();
-            recognition.lang = 'en-US';
-            recognition.interimResults = false;
-            recognition.maxAlternatives = 1;
-
-            btn.classList.add('mic-recording', 'from-rose-600', 'to-red-600');
-            btn.innerHTML = `<i data-lucide="radio" class="w-4 h-4"></i> Đang nghe bạn đọc...`;
-            safeRefreshIcons();
+            recognition.lang = 'en-US'; recognition.interimResults = false; recognition.maxAlternatives = 1;
+            btn.classList.add('mic-recording', 'bg-red-600'); btn.textContent = 'Đang nghe bạn đọc...';
 
             recognition.onresult = async function(event) {
                 const spoken = event.results[0][0].transcript;
                 const confidence = Math.round((event.results[0][0].confidence || 0.85) * 100);
                 box.classList.remove('hidden');
                 box.innerHTML = `<p class="text-xs text-slate-300">Bạn vừa đọc: <strong class="text-white">"${spoken}"</strong> — AI đang chấm điểm âm vị IPA...</p>`;
-
                 try {
-                    const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                    const prompt = `Học viên đang luyện phát âm từ "${currentTargetWord.word}" (${currentTargetWord.ipa}). Hệ thống nhận diện giọng nói nghe được: "${spoken}" (độ tự tin ${confidence}%).
-Hãy chấm điểm phát âm trên thang 100%, phân tích âm tiết/trọng âm nào đã chuẩn và hướng dẫn khẩu hình bằng tiếng Việt ngắn gọn, khích lệ.`;
-                    const result = await fetchWithBackoff(apiUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                    });
+                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                    const prompt = `Học viên đang luyện phát âm từ "${currentTargetWord.word}" (${currentTargetWord.ipa}). Hệ thống nghe được: "${spoken}" (${confidence}%). Chấm điểm trên thang 100% và hướng dẫn khẩu hình ngắn gọn bằng tiếng Việt.`;
+                    const result = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
                     const feedback = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                    box.innerHTML = `
-                        <div class="flex items-center justify-between border-b border-white/10 pb-1.5">
-                            <span class="font-bold text-emerald-400">Kết quả nhận diện: "${spoken}"</span>
-                            <span class="font-mono text-xs text-amber-300">Độ rõ: ${confidence}%</span>
-                        </div>
-                        <div class="leading-relaxed">${formatMarkdown(feedback)}</div>
-                    `;
-                } catch (err) {
-                    box.innerHTML = `<p class="text-xs text-emerald-300">Bạn đã đọc: "${spoken}" (Độ rõ: ${confidence}%). Lỗi gọi AI chấm chi tiết: ${err.message}</p>`;
-                }
+                    box.innerHTML = `<div class="flex items-center justify-between border-b border-white/10 pb-1.5"><span class="font-bold text-emerald-400">Kết quả: "${spoken}"</span><span class="font-mono text-xs text-amber-300">Độ rõ: ${confidence}%</span></div><div class="leading-relaxed">${formatMarkdown(feedback)}</div>`;
+                } catch (err) { box.innerHTML = `<p class="text-xs text-emerald-300">Bạn đã đọc: "${spoken}" (Độ rõ: ${confidence}%). Lỗi AI: ${err.message}</p>`; }
             };
-
-            recognition.onerror = function() {
-                showToast('Không thu được âm thanh. Hãy kiểm tra quyền Micro trên trình duyệt.', 'error');
-            };
-
-            recognition.onend = function() {
-                btn.classList.remove('mic-recording', 'from-rose-600', 'to-red-600');
-                btn.innerHTML = `<i data-lucide="mic" class="w-4 h-4"></i> Bấm Micro đọc từ này`;
-                safeRefreshIcons();
-            };
-
+            recognition.onerror = () => showToast('Không thu được âm thanh. Kiểm tra quyền Micro.', 'error');
+            recognition.onend = () => { btn.classList.remove('mic-recording', 'bg-red-600'); btn.innerHTML = `<i data-lucide="mic" class="w-4 h-4"></i> Bấm Micro đọc từ này`; safeRefreshIcons(); };
             recognition.start();
         }
 
-        // =========================================================================
-        // 6. TAB 4: LISTENING DICTATION & HUMAN-AI SPEAKING CONVERSATION
-        // =========================================================================
         function updateListeningUI() {
             const item = LISTENING_EXERCISES[currentListeningIdx];
             document.getElementById('listeningLevelTag').textContent = `Level: ${item.level}`;
             document.getElementById('dictationUserInput').value = '';
             document.getElementById('dictationFeedbackBox').classList.add('hidden');
-
             const jumpSelect = document.getElementById('listeningJumpSelect');
-            if (jumpSelect) {
-                jumpSelect.innerHTML = LISTENING_EXERCISES.map((ex, i) => `
-                    <option value="${i}" ${i === currentListeningIdx ? 'selected' : ''}>Bài ${i + 1}/${LISTENING_EXERCISES.length} (${ex.level.split(' ')[0]})</option>
-                `).join('');
-            }
+            if (jumpSelect) jumpSelect.innerHTML = LISTENING_EXERCISES.map((ex, i) => `<option value="${i}" ${i === currentListeningIdx ? 'selected' : ''}>Bài ${i + 1}/${LISTENING_EXERCISES.length}</option>`).join('');
         }
-
-        function jumpToListening(idx) {
-            currentListeningIdx = parseInt(idx, 10) || 0;
-            updateListeningUI();
-            playListeningSentence(false);
-        }
-
-        function prevListeningExercise() {
-            currentListeningIdx = (currentListeningIdx - 1 + LISTENING_EXERCISES.length) % LISTENING_EXERCISES.length;
-            updateListeningUI();
-            playListeningSentence(false);
-        }
-
-        function playListeningSentence(isSlow) {
-            const item = LISTENING_EXERCISES[currentListeningIdx];
-            const style = isSlow
-                ? "Read this English sentence very slowly and clearly word by word for a beginner student:"
-                : "Read this English sentence naturally at standard IELTS listening pace:";
-            speakEnglishText(item.sentence, style, isSlow ? "Kore" : "Puck");
-        }
-
-        function nextListeningExercise() {
-            currentListeningIdx = (currentListeningIdx + 1) % LISTENING_EXERCISES.length;
-            updateListeningUI();
-            playListeningSentence(false);
-        }
+        function jumpToListening(idx) { currentListeningIdx = parseInt(idx, 10) || 0; updateListeningUI(); playListeningSentence(false); }
+        function prevListeningExercise() { currentListeningIdx = (currentListeningIdx - 1 + LISTENING_EXERCISES.length) % LISTENING_EXERCISES.length; updateListeningUI(); playListeningSentence(false); }
+        function nextListeningExercise() { currentListeningIdx = (currentListeningIdx + 1) % LISTENING_EXERCISES.length; updateListeningUI(); playListeningSentence(false); }
+        function playListeningSentence(isSlow) { speakWithBrowserTTS(LISTENING_EXERCISES[currentListeningIdx].sentence, isSlow); }
 
         function checkDictationAnswer() {
             const item = LISTENING_EXERCISES[currentListeningIdx];
             const userVal = document.getElementById('dictationUserInput').value.trim();
             const box = document.getElementById('dictationFeedbackBox');
-            if (!userVal) {
-                showToast('Hãy gõ lại câu bạn nghe được trước khi kiểm tra!', 'info');
-                return;
-            }
-
+            if (!userVal) { showToast('Hãy gõ lại câu bạn nghe được!', 'info'); return; }
             const cleanTarget = item.sentence.toLowerCase().replace(/[.,!?;:'"]/g, '').split(/\s+/);
             const cleanUser = userVal.toLowerCase().replace(/[.,!?;:'"]/g, '').split(/\s+/);
-            let matched = 0;
-            cleanTarget.forEach((word, i) => { if (cleanUser[i] === word) matched++; });
+            let matched = 0; cleanTarget.forEach((w, i) => { if (cleanUser[i] === w) matched++; });
             const score = Math.round((matched / cleanTarget.length) * 100);
-
             box.classList.remove('hidden');
-            box.innerHTML = `
-                <div class="flex items-center justify-between">
-                    <span class="font-bold ${score >= 85 ? 'text-emerald-400' : 'text-amber-300'}">Độ chính xác: ${score}%</span>
-                    <span class="text-[11px] text-slate-400">${matched}/${cleanTarget.length} từ khớp</span>
-                </div>
-                <p class="text-white font-semibold mt-1">Đáp án chuẩn: ${item.sentence}</p>
-                <p class="text-slate-400">Dịch nghĩa: ${item.vi}</p>
-            `;
+            box.innerHTML = `<div class="flex items-center justify-between"><span class="font-bold ${score >= 85 ? 'text-emerald-400' : 'text-amber-300'}">Độ chính xác: ${score}%</span><span class="text-[11px] text-slate-400">${matched}/${cleanTarget.length} từ khớp</span></div><p class="text-white font-semibold mt-1">Đáp án: ${item.sentence}</p><p class="text-slate-400">Dịch nghĩa: ${item.vi}</p>`;
         }
-
         function revealDictationAnswer() {
             const item = LISTENING_EXERCISES[currentListeningIdx];
             const box = document.getElementById('dictationFeedbackBox');
             box.classList.remove('hidden');
-            box.innerHTML = `
-                <p class="text-emerald-300 font-bold">Đáp án: ${item.sentence}</p>
-                <p class="text-slate-400">Dịch nghĩa: ${item.vi}</p>
-            `;
+            box.innerHTML = `<p class="text-emerald-300 font-bold">Đáp án: ${item.sentence}</p><p class="text-slate-400">Dịch nghĩa: ${item.vi}</p>`;
         }
 
         async function generateAIListeningPack() {
             const topic = document.getElementById('listeningTopicSelect').value;
             const btn = document.getElementById('genListenBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="animate-spin inline-block w-3 h-3 border-2 border-amber-300 border-t-transparent rounded-full"></span> Tạo...`;
-
-            const prompt = `Tạo 5 câu luyện nghe chép chính tả (Dictation) tiếng Anh mới lạ, tự nhiên chuẩn bản xứ cho chủ đề: "${topic}".
-Trả về JSON thuần túy theo mảng sau:
-[
-  {
-    "level": "${topic}",
-    "sentence": "Câu tiếng Anh chuẩn ngữ pháp, tự nhiên (dài 10-18 từ)",
-    "vi": "Bản dịch tiếng Việt tự nhiên"
-  }
-]`;
+            btn.disabled = true; btn.textContent = 'Tạo...';
+            const prompt = `Tạo 5 câu luyện nghe chép chính tả tiếng Anh cho chủ đề "${topic}". Trả về JSON mảng: [{"level":"${topic}","sentence":"10-18 từ","vi":"dịch tiếng Việt"}]`;
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { responseMimeType: "application/json" }
-                };
-                const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const result = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }) });
                 const added = safeParseJsonArray(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
                 if (Array.isArray(added) && added.length > 0) {
                     LISTENING_EXERCISES = [...added, ...LISTENING_EXERCISES];
-                    currentListeningIdx = 0;
-                    updateListeningUI();
-                    playListeningSentence(false);
-                    showToast(`Đã tạo thêm ${added.length} bài nghe chép chính tả mới!`, 'success');
+                    currentListeningIdx = 0; updateListeningUI(); playListeningSentence(false);
+                    showToast(`Đã tạo thêm ${added.length} bài nghe mới!`, 'success');
                 }
-            } catch (e) {
-                showToast(`Lỗi tạo bài nghe: ${e.message}`, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tạo 5 câu mới`;
-                safeRefreshIcons();
-            }
+            } catch (e) { showToast(`Lỗi tạo bài nghe: ${e.message}`, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tạo 5 câu mới`; safeRefreshIcons(); }
         }
 
         function getFilteredSpeakingQuestions() {
             const mode = document.getElementById('speakingModeSelect').value;
-            return SPEAKING_QUESTION_BANK.filter(item => {
-                const matchMode = mode === 'ALL' || item.mode === mode;
-                const matchTopic = activeSpeakingTopic === 'ALL' || item.topic === activeSpeakingTopic;
-                return matchMode && matchTopic;
-            });
+            return SPEAKING_QUESTION_BANK.filter(item => (mode === 'ALL' || item.mode === mode) && (activeSpeakingTopic === 'ALL' || item.topic === activeSpeakingTopic));
         }
-
         function setSpeakingTopic(topic) {
             activeSpeakingTopic = topic;
             document.querySelectorAll('.spk-topic-btn').forEach(btn => {
-                if (btn.dataset.spktopic === topic) {
-                    btn.classList.add('bg-blue-600', 'text-white', 'font-bold');
-                    btn.classList.remove('bg-brand-950', 'text-slate-300', 'font-semibold');
-                } else {
-                    btn.classList.remove('bg-blue-600', 'text-white', 'font-bold');
-                    btn.classList.add('bg-brand-950', 'text-slate-300', 'font-semibold');
-                }
+                if (btn.dataset.spktopic === topic) { btn.classList.add('bg-blue-600', 'text-white', 'font-bold'); btn.classList.remove('bg-brand-950', 'text-slate-300', 'font-semibold'); }
+                else { btn.classList.remove('bg-blue-600', 'text-white', 'font-bold'); btn.classList.add('bg-brand-950', 'text-slate-300', 'font-semibold'); }
             });
             filterSpeakingQuestions();
         }
-
         function filterSpeakingQuestions() {
             const list = getFilteredSpeakingQuestions();
             const dropdown = document.getElementById('speakingQuestionDropdown');
             if (!dropdown) return;
-
-            if (list.length === 0) {
-                dropdown.innerHTML = `<option value="">Không có câu khớp bộ lọc — bấm "+5 câu AI" để tạo</option>`;
-                return;
-            }
-
-            dropdown.innerHTML = list.map((item, idx) => `
-                <option value="${idx}">[${item.mode}] ${item.q.slice(0, 68)}...</option>
-            `).join('');
-
+            if (list.length === 0) { dropdown.innerHTML = `<option value="">Không có câu khớp — bấm "+5 câu AI"</option>`; return; }
+            dropdown.innerHTML = list.map((item, idx) => `<option value="${idx}">[${item.mode}] ${item.q.slice(0, 68)}...</option>`).join('');
             startSpeakingWithQuestion(list[0]);
         }
-
-        function selectSpeakingQuestionFromBank(idxStr) {
-            const list = getFilteredSpeakingQuestions();
-            const idx = parseInt(idxStr, 10);
-            if (list[idx]) startSpeakingWithQuestion(list[idx]);
-        }
-
+        function selectSpeakingQuestionFromBank(idxStr) { const list = getFilteredSpeakingQuestions(); const idx = parseInt(idxStr, 10); if (list[idx]) startSpeakingWithQuestion(list[idx]); }
         function pickRandomSpeakingQuestion() {
             const list = getFilteredSpeakingQuestions();
-            if (list.length === 0) {
-                generateAISpeakingQuestions();
-                return;
-            }
-            const randomIdx = Math.floor(Math.random() * list.length);
-            const dropdown = document.getElementById('speakingQuestionDropdown');
-            if (dropdown) dropdown.value = randomIdx;
-            startSpeakingWithQuestion(list[randomIdx]);
-            showToast('Đã chuyển sang câu hỏi Speaking mới!', 'info');
+            if (list.length === 0) { generateAISpeakingQuestions(); return; }
+            const r = Math.floor(Math.random() * list.length);
+            document.getElementById('speakingQuestionDropdown').value = r;
+            startSpeakingWithQuestion(list[r]);
         }
-
         function startSpeakingWithQuestion(item) {
             speakingHistory = [{ role: 'model', text: item.q }];
-            const feed = document.getElementById('speakingChatFeed');
-            feed.innerHTML = `
+            document.getElementById('speakingChatFeed').innerHTML = `
                 <div class="flex items-start gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="user-check" class="w-4 h-4 text-white"></i>
-                    </div>
-                    <div class="glass-card rounded-2xl rounded-tl-none p-3.5 text-xs text-slate-200 space-y-2 flex-1">
+                    <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0"><i data-lucide="user-check" class="w-4 h-4 text-white"></i></div>
+                    <div class="glass-card rounded-2xl p-3.5 text-xs text-slate-200 space-y-2 flex-1">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <span class="font-bold text-blue-300">Giám khảo AI • ${item.mode} (${item.topic})</span>
-                            <button onclick="speakEnglishText('${item.q.replace(/'/g, "\\'")}', 'Speak warmly as an IELTS Examiner:')" class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold flex items-center gap-1">
-                                <i data-lucide="volume-2" class="w-3 h-3"></i> Nghe câu hỏi
-                            </button>
+                            <button onclick="speakEnglishText('${item.q.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 text-[10px] font-bold flex items-center gap-1"><i data-lucide="volume-2" class="w-3 h-3"></i> Nghe</button>
                         </div>
                         <p class="text-white font-medium leading-relaxed">${item.q}</p>
                     </div>
-                </div>
-            `;
+                </div>`;
             safeRefreshIcons();
         }
 
         async function generateAISpeakingQuestions() {
             const mode = document.getElementById('speakingModeSelect').value;
-            const topic = activeSpeakingTopic === 'ALL' ? 'Diverse IELTS Topics (AI, Work, Culture, Environment, Health)' : activeSpeakingTopic;
+            const topic = activeSpeakingTopic === 'ALL' ? 'Diverse IELTS Topics' : activeSpeakingTopic;
             const btn = document.getElementById('genSpkQBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="animate-spin inline-block w-3 h-3 border-2 border-blue-300 border-t-transparent rounded-full"></span> Tạo...`;
-
-            const prompt = `Tạo 5 câu hỏi luyện nói IELTS Speaking mới lạ, sát đề thi thật 2025–2026 cho chế độ: "${mode === 'ALL' ? 'IELTS Part 1, Part 2 và Part 3' : mode}" và chủ đề "${topic}".
-Trả về JSON thuần túy theo mảng sau:
-[
-  {
-    "mode": "Beginner Daily hoặc IELTS Part 1 hoặc IELTS Part 2 hoặc IELTS Part 3",
-    "topic": "${activeSpeakingTopic === 'ALL' ? 'Technology & AI' : activeSpeakingTopic}",
-    "q": "Câu hỏi tiếng Anh tự nhiên chuẩn giám khảo IELTS"
-  }
-]`;
+            btn.disabled = true; btn.textContent = 'Tạo...';
+            const prompt = `Tạo 5 câu hỏi IELTS Speaking cho chế độ "${mode}" và chủ đề "${topic}". Trả về JSON mảng: [{"mode":"IELTS Part 1","topic":"${activeSpeakingTopic === 'ALL' ? 'Technology & AI' : activeSpeakingTopic}","q":"Câu hỏi tiếng Anh"}]`;
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { responseMimeType: "application/json" }
-                };
-                const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const result = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json" } }) });
                 const added = safeParseJsonArray(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
                 if (Array.isArray(added) && added.length > 0) {
                     SPEAKING_QUESTION_BANK = [...added, ...SPEAKING_QUESTION_BANK];
                     filterSpeakingQuestions();
                     showToast(`Đã bổ sung ${added.length} câu hỏi Speaking mới!`, 'success');
                 }
-            } catch (e) {
-                showToast(`Lỗi tạo câu hỏi Speaking: ${e.message}`, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> +5 câu AI`;
-                safeRefreshIcons();
-            }
+            } catch (e) { showToast(`Lỗi tạo câu hỏi Speaking: ${e.message}`, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> +5 câu AI`; safeRefreshIcons(); }
         }
 
         function toggleSpeakingMic() {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             const btn = document.getElementById('speakingMicBtn');
-            if (!SpeechRecognition) {
-                showToast('Trình duyệt không hỗ trợ nhận diện giọng nói Micro.', 'error');
-                return;
-            }
-            if (isSpeakingRecording && speechRecognizer) {
-                speechRecognizer.stop();
-                return;
-            }
+            if (!SpeechRecognition) { showToast('Trình duyệt không hỗ trợ Micro.', 'error'); return; }
+            if (isSpeakingRecording && speechRecognizer) { speechRecognizer.stop(); return; }
             speechRecognizer = new SpeechRecognition();
-            speechRecognizer.lang = 'en-US';
-            speechRecognizer.interimResults = false;
-
-            isSpeakingRecording = true;
-            btn.classList.add('mic-recording');
+            speechRecognizer.lang = 'en-US'; speechRecognizer.interimResults = false;
+            isSpeakingRecording = true; btn.classList.add('mic-recording');
             showToast('Đang thu âm câu trả lời tiếng Anh của bạn...', 'info');
-
-            speechRecognizer.onresult = function(event) {
-                document.getElementById('speakingTextInput').value = event.results[0][0].transcript;
-                submitSpeakingTurn();
-            };
-            speechRecognizer.onend = function() {
-                isSpeakingRecording = false;
-                btn.classList.remove('mic-recording');
-            };
+            speechRecognizer.onresult = (e) => { document.getElementById('speakingTextInput').value = e.results[0][0].transcript; submitSpeakingTurn(); };
+            speechRecognizer.onend = () => { isSpeakingRecording = false; btn.classList.remove('mic-recording'); };
             speechRecognizer.start();
         }
 
         async function submitSpeakingTurn() {
             const input = document.getElementById('speakingTextInput');
             const answer = input.value.trim();
-            if (!answer) {
-                showToast('Hãy nói hoặc nhập câu trả lời tiếng Anh của bạn!', 'info');
-                return;
-            }
-
+            if (!answer) { showToast('Hãy nói hoặc nhập câu trả lời tiếng Anh!', 'info'); return; }
             const feed = document.getElementById('speakingChatFeed');
             const btn = document.getElementById('speakingSendBtn');
             const lastQuestion = speakingHistory[speakingHistory.length - 1]?.text || '';
-
-            feed.innerHTML += `
-                <div class="flex justify-end">
-                    <div class="bg-blue-600 text-white rounded-2xl rounded-tr-none p-3 text-xs max-w-[85%]">
-                        <p class="font-semibold text-[10px] text-blue-200 mb-0.5">Câu trả lời của bạn:</p>
-                        <p>${answer}</p>
-                    </div>
-                </div>
-            `;
-
+            feed.innerHTML += `<div class="flex justify-end"><div class="bg-blue-600 text-white rounded-2xl p-3 text-xs max-w-[85%]"><p class="font-semibold text-[10px] text-blue-200 mb-0.5">Câu trả lời của bạn:</p><p>${escapeHtml(answer)}</p></div></div>`;
             const loadId = `spk-load-${Date.now()}`;
-            feed.innerHTML += `
-                <div id="${loadId}" class="flex items-start gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="award" class="w-4 h-4 text-white"></i>
-                    </div>
-                    <div class="glass-card rounded-2xl rounded-tl-none p-3 text-xs text-slate-300 flex items-center gap-2">
-                        <span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full"></span>
-                        <span>Giám khảo IELTS đang chấm Band & viết mẫu 8.0+...</span>
-                    </div>
-                </div>
-            `;
-            feed.scrollTop = feed.scrollHeight;
-            safeRefreshIcons();
+            feed.innerHTML += `<div id="${loadId}" class="flex items-start gap-2.5"><div class="w-8 h-8 rounded-xl bg-green-600 flex items-center justify-center shrink-0"><i data-lucide="award" class="w-4 h-4 text-white"></i></div><div class="glass-card rounded-2xl p-3 text-xs text-slate-300">Giám khảo IELTS đang chấm Band & viết mẫu 8.0+...</div></div>`;
+            feed.scrollTop = feed.scrollHeight; safeRefreshIcons();
+            input.value = ''; btn.disabled = true;
 
-            input.value = '';
-            btn.disabled = true;
-
-            const prompt = `Bạn là Giám khảo IELTS Speaking 8.5+.
-Câu hỏi giám khảo vừa hỏi: "${lastQuestion}"
-Câu trả lời của thí sinh: "${answer}"
-
-Hãy phản hồi bằng tiếng Việt kèm tiếng Anh chuẩn xác gồm 4 phần:
-1. **Ước lượng Band điểm Speaking (0–9.0)** theo 4 tiêu chí (Fluency & Coherence, Lexical Resource, Grammatical Range, Pronunciation).
-2. **Sửa lỗi ngữ pháp & từ vựng** trong câu trả lời của thí sinh.
-3. **Câu trả lời mẫu nâng cấp chuẩn Band 8.0+ (Sample Answer)** tự nhiên, giàu Collocations.
-4. **1 Câu hỏi nối tiếp (Follow-up Question)** bằng tiếng Anh để tiếp tục hội thoại.`;
-
+            const prompt = `Bạn là Giám khảo IELTS Speaking 8.5+. Câu hỏi: "${lastQuestion}". Trả lời của thí sinh: "${answer}". Phản hồi bằng tiếng Việt gồm: 1. Ước lượng Band (0-9.0) 4 tiêu chí. 2. Sửa lỗi ngữ pháp/từ vựng. 3. Câu trả lời mẫu Band 8.0+. 4. 1 câu hỏi nối tiếp bằng tiếng Anh.`;
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                });
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const result = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
                 const feedback = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
                 speakingHistory.push({ role: 'user', text: answer }, { role: 'model', text: feedback });
-
                 const loadEl = document.getElementById(loadId);
-                if (loadEl) {
-                    loadEl.innerHTML = `
-                        <div class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center shrink-0">
-                            <i data-lucide="award" class="w-4 h-4 text-white"></i>
-                        </div>
-                        <div class="glass-card rounded-2xl rounded-tl-none p-3.5 text-xs text-slate-200 leading-relaxed flex-1 space-y-1.5">
-                            ${formatMarkdown(feedback)}
-                        </div>
-                    `;
-                }
-                safeRefreshIcons();
-                feed.scrollTop = feed.scrollHeight;
+                if (loadEl) loadEl.innerHTML = `<div class="w-8 h-8 rounded-xl bg-green-600 flex items-center justify-center shrink-0"><i data-lucide="award" class="w-4 h-4 text-white"></i></div><div class="glass-card rounded-2xl p-3.5 text-xs text-slate-200 leading-relaxed flex-1 space-y-1.5">${formatMarkdown(feedback)}</div>`;
+                safeRefreshIcons(); feed.scrollTop = feed.scrollHeight;
             } catch (e) {
                 const loadEl = document.getElementById(loadId);
                 if (loadEl) loadEl.innerHTML = `<p class="text-xs text-rose-300">Lỗi chấm điểm: ${e.message}</p>`;
-            } finally {
-                btn.disabled = false;
-            }
+            } finally { btn.disabled = false; }
         }
 
-        // =========================================================================
-        // 7. TAB 5: IELTS WRITING BANK, OUTLINE HELPER & EXAMINER GRADER
-        // =========================================================================
         function filterWritingBank() {
             const type = document.getElementById('writingTaskType').value;
             const select = document.getElementById('writingPresetSelect');
             if (!select) return;
-
-            const filtered = type === 'ALL'
-                ? WRITING_PROMPT_BANK
-                : WRITING_PROMPT_BANK.filter(w => w.type === type);
-
+            const filtered = type === 'ALL' ? WRITING_PROMPT_BANK : WRITING_PROMPT_BANK.filter(w => w.type === type);
             select.innerHTML = filtered.map((item, i) => `<option value="${i}">${item.title}</option>`).join('');
             if (filtered[0]) document.getElementById('writingTopicInput').value = filtered[0].prompt;
         }
-
         function selectWritingPreset(idxStr) {
             const type = document.getElementById('writingTaskType').value;
-            const filtered = type === 'ALL'
-                ? WRITING_PROMPT_BANK
-                : WRITING_PROMPT_BANK.filter(w => w.type === type);
+            const filtered = type === 'ALL' ? WRITING_PROMPT_BANK : WRITING_PROMPT_BANK.filter(w => w.type === type);
             const idx = parseInt(idxStr, 10);
-            if (filtered[idx]) {
-                document.getElementById('writingTopicInput').value = filtered[idx].prompt;
-                showToast('Đã nạp đề bài luyện viết mới!', 'info');
-            }
+            if (filtered[idx]) { document.getElementById('writingTopicInput').value = filtered[idx].prompt; showToast('Đã nạp đề bài luyện viết mới!', 'info'); }
         }
-
         function updateWritingWordCount() {
             const text = document.getElementById('writingEssayInput').value.trim();
-            const count = text ? text.split(/\s+/).length : 0;
-            document.getElementById('writingWordCount').textContent = `${count} words`;
+            document.getElementById('writingWordCount').textContent = `${text ? text.split(/\s+/).length : 0} words`;
         }
-
         function handleWritingImageUpload(event) {
-            const file = event.target.files?.[0];
-            if (!file) return;
+            const file = event.target.files?.[0]; if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
-                pendingWritingImageMime = file.type || 'image/png';
-                pendingWritingImageBase64 = e.target.result.split(',')[1];
-                document.getElementById('writingImageBadge').classList.remove('hidden');
-                showToast('Đã đính kèm ảnh bài viết tay!', 'info');
-            };
+            reader.onload = (e) => { pendingWritingImageMime = file.type || 'image/png'; pendingWritingImageBase64 = e.target.result.split(',')[1]; document.getElementById('writingImageBadge').classList.remove('hidden'); showToast('Đã đính kèm ảnh bài viết tay!', 'info'); };
             reader.readAsDataURL(file);
         }
-
-        function clearWritingImage() {
-            pendingWritingImageBase64 = null;
-            pendingWritingImageMime = null;
-            document.getElementById('writingImageBadge').classList.add('hidden');
-            document.getElementById('writingImageInput').value = '';
-        }
+        function clearWritingImage() { pendingWritingImageBase64 = null; pendingWritingImageMime = null; document.getElementById('writingImageBadge').classList.add('hidden'); document.getElementById('writingImageInput').value = ''; }
 
         async function generateAIWritingPrompt() {
             const taskType = document.getElementById('writingTaskType').value;
             const btn = document.getElementById('genWritingTopicBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-blue-300 border-t-transparent rounded-full"></span> Đang sinh đề...`;
-
-            const prompt = `Tạo 1 đề thi IELTS Writing mới lạ, sát đề thi thật 2025–2026 cho dạng bài: "${taskType === 'ALL' ? 'IELTS Writing Task 2' : taskType}".
-Chỉ trả về duy nhất nội dung đề bài bằng tiếng Anh chuẩn xác, không giải thích thêm.`;
-
+            btn.disabled = true; btn.textContent = 'Đang sinh đề...';
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                });
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const result = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Tạo 1 đề thi IELTS Writing dạng "${taskType}". Chỉ trả về nội dung đề bài tiếng Anh.` }] }] }) });
                 const newTopic = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
                 if (newTopic) {
                     document.getElementById('writingTopicInput').value = newTopic;
-                    WRITING_PROMPT_BANK.unshift({
-                        type: taskType === 'ALL' ? 'Task 2 Opinion' : taskType,
-                        title: `[Đề AI Mới] ${newTopic.slice(0, 48)}...`,
-                        prompt: newTopic
-                    });
-                    filterWritingBank();
-                    showToast('Đã tạo đề bài IELTS Writing mới toanh!', 'success');
+                    WRITING_PROMPT_BANK.unshift({ type: taskType === 'ALL' ? 'Task 2 Opinion' : taskType, title: `[Đề AI Mới] ${newTopic.slice(0, 48)}...`, prompt: newTopic });
+                    filterWritingBank(); showToast('Đã tạo đề bài Writing mới!', 'success');
                 }
-            } catch (e) {
-                showToast(`Lỗi tạo đề: ${e.message}`, 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tạo đề Writing mới`;
-                safeRefreshIcons();
-            }
+            } catch (e) { showToast(`Lỗi tạo đề: ${e.message}`, 'error'); }
+            finally { btn.disabled = false; btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tạo đề Writing mới`; safeRefreshIcons(); }
         }
 
         async function getWritingOutlineHelp() {
@@ -2331,109 +1893,50 @@ Chỉ trả về duy nhất nội dung đề bài bằng tiếng Anh chuẩn xá
             if (!topic) return;
             const btn = document.getElementById('writingOutlineBtn');
             const out = document.getElementById('writingGradingOutput');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="animate-spin inline-block w-3.5 h-3.5 border-2 border-amber-300 border-t-transparent rounded-full"></span> Lập dàn ý...`;
-
-            const prompt = `Bạn là giáo viên luyện thi IELTS Writing 8.5. Học viên đang chuẩn bị viết đề bài sau:
-"${topic}"
-Hãy lập nhanh một **Dàn ý chi tiết (Outline) & Bộ từ vựng ăn điểm Band 8.0** bằng tiếng Việt kèm cụm từ tiếng Anh:
-1. Mở bài (Paraphrase đề + Thesis statement).
-2. Thân bài 1 (Luận điểm chính + Giải thích + Ví dụ).
-3. Thân bài 2 (Luận điểm 2 + Giải thích + Ví dụ).
-4. Kết bài tóm tắt.
-5. 8 Collocations & Từ vựng C1 đắt giá nhất cho đề này (kèm nghĩa tiếng Việt).`;
-
+            btn.disabled = true; btn.textContent = 'Lập dàn ý...';
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
-                });
-                const guide = result?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                out.innerHTML = `<div class="space-y-2">${formatMarkdown(guide)}</div>`;
-                showToast('Đã tạo dàn ý chi tiết & từ vựng Band 8.0!', 'success');
-            } catch (e) {
-                out.innerHTML = `<p class="text-xs text-rose-300">Lỗi lập dàn ý: ${e.message}</p>`;
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Gợi ý dàn ý & Từ vựng 8.0`;
-                safeRefreshIcons();
-            }
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const result = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: `Lập dàn ý chi tiết (Mở bài, Thân bài 1-2, Kết bài) và 8 Collocations Band 8.0 bằng tiếng Việt cho đề IELTS Writing: "${topic}"` }] }] }) });
+                out.innerHTML = `<div class="space-y-2">${formatMarkdown(result?.candidates?.[0]?.content?.parts?.[0]?.text || '')}</div>`;
+                showToast('Đã tạo dàn ý & từ vựng Band 8.0!', 'success');
+            } catch (e) { out.innerHTML = `<p class="text-xs text-rose-300">Lỗi lập dàn ý: ${e.message}</p>`; }
+            finally { btn.disabled = false; btn.innerHTML = `<i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Gợi ý dàn ý & Từ vựng 8.0`; safeRefreshIcons(); }
         }
 
         async function gradeWritingEssay() {
             const topic = document.getElementById('writingTopicInput').value.trim();
             const essay = document.getElementById('writingEssayInput').value.trim();
-            if (!essay && !pendingWritingImageBase64) {
-                showToast('Hãy viết bài hoặc tải ảnh chụp bài viết tay trước khi chấm!', 'info');
-                return;
-            }
-
+            if (!essay && !pendingWritingImageBase64) { showToast('Hãy viết bài hoặc tải ảnh chụp bài viết tay!', 'info'); return; }
             const btn = document.getElementById('gradeWritingBtn');
             const out = document.getElementById('writingGradingOutput');
-            btn.disabled = true;
-            btn.innerHTML = `<span class="animate-spin inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full"></span> Giám khảo đang chấm bài...`;
-            out.innerHTML = `
-                <div class="space-y-2.5">
-                    <div class="h-5 w-1/3 rounded shimmer"></div>
-                    <div class="h-24 w-full rounded-2xl shimmer"></div>
-                    <div class="h-32 w-full rounded-2xl shimmer"></div>
-                </div>
-            `;
+            btn.disabled = true; btn.textContent = 'Giám khảo đang chấm bài...';
+            out.innerHTML = `<div class="space-y-2.5"><div class="h-5 w-1/3 rounded shimmer"></div><div class="h-24 w-full rounded-2xl shimmer"></div></div>`;
 
-            const instruction = `Bạn là Giám khảo chấm thi IELTS Writing quốc tế (Band 9.0).
-Đề bài: "${topic}"
-${essay ? `Bài làm của thí sinh:\n"${essay}"` : 'Hãy đọc nội dung bài viết tay trong ảnh đính kèm.'}
-
-Hãy chấm điểm và chữa bài cực kỳ chi tiết bằng tiếng Việt (kèm bài mẫu tiếng Anh):
-1. **Điểm Band Tổng (Overall Writing Band)** và điểm chi tiết 4 tiêu chí: Task Response/Achievement, Coherence & Cohesion, Lexical Resource, Grammatical Range & Accuracy.
-2. **Sửa lỗi từng câu (Error Correction)**: Chỉ ra lỗi ngữ pháp, dùng từ chưa tự nhiên và cách sửa chuẩn.
-3. **Bài viết mẫu hoàn chỉnh chuẩn Band 8.0+ (Band 8.0+ Model Rewrite)** giữ đúng ý tưởng của thí sinh nhưng nâng cấp từ vựng C1 và cấu trúc câu mạch lạc.`;
-
-            const parts = [{ text: instruction }];
-            if (pendingWritingImageBase64) {
-                parts.push({
-                    inlineData: {
-                        mimeType: pendingWritingImageMime,
-                        data: pendingWritingImageBase64
-                    }
-                });
-            }
-
+            const parts = [{ text: `Bạn là Giám khảo IELTS Writing 9.0. Đề: "${topic}". ${essay ? `Bài làm:\n"${essay}"` : 'Đọc bài viết tay trong ảnh.'} Chấm điểm 4 tiêu chí, sửa lỗi từng câu và viết lại bài mẫu Band 8.0+ bằng tiếng Việt (kèm bài mẫu tiếng Anh).` }];
+            if (pendingWritingImageBase64) parts.push({ inlineData: { mimeType: pendingWritingImageMime, data: pendingWritingImageBase64 } });
             try {
-                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
-                const result = await fetchWithBackoff(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ contents: [{ role: 'user', parts }] })
-                });
-                const report = result?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-                out.innerHTML = `<div class="space-y-2 leading-relaxed">${formatMarkdown(report)}</div>`;
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const result = await fetchWithBackoff(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts }] }) });
+                out.innerHTML = `<div class="space-y-2 leading-relaxed">${formatMarkdown(result?.candidates?.[0]?.content?.parts?.[0]?.text || '')}</div>`;
                 showToast('Đã hoàn thành báo cáo chấm điểm IELTS Writing!', 'success');
-            } catch (e) {
-                out.innerHTML = `<p class="text-xs text-rose-300">Lỗi chấm bài: ${e.message}</p>`;
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="award" class="w-4 h-4"></i> Chấm Điểm Chi Tiết & Viết Lại Chuẩn Band 8.0+`;
-                safeRefreshIcons();
-            }
+            } catch (e) { out.innerHTML = `<p class="text-xs text-rose-300">Lỗi chấm bài: ${e.message}</p>`; }
+            finally { btn.disabled = false; btn.innerHTML = `<i data-lucide="award" class="w-4 h-4"></i> Chấm Điểm Chi Tiết & Viết Lại Chuẩn Band 8.0+`; safeRefreshIcons(); }
         }
 
-        // =========================================================================
-        // 8. INITIALIZE APPLICATION ON WINDOW LOAD
-        // =========================================================================
         window.onload = function() {
             safeRefreshIcons();
             updateApiStatusBadge();
+            loadDailyTasksFromStorage();
             renderRoadmap();
             renderDailyChecklist();
             renderScienceAndCreators();
             renderQaPromptBank();
+            loadQaHistoryFromStorage();
             renderVocabGrid();
             updateListeningUI();
             filterSpeakingQuestions();
             filterWritingBank();
+            loadWritingDraftFromStorage();
         };
     </script>
 </body>
