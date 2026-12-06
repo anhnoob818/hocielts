@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AI Chat Terminal</title>
+  <title>AI Chat Terminal (Responses API)</title>
   <style>
     :root {
       --bg: #0f1117;
@@ -66,7 +66,11 @@
       color: var(--text);
     }
     .btn-ghost:hover { border-color: var(--accent); }
-    .btn-danger { background: rgba(239,68,68,0.15); color: var(--danger); border: 1px solid rgba(239,68,68,0.3); }
+    .btn-danger {
+      background: rgba(239,68,68,0.15);
+      color: var(--danger);
+      border: 1px solid rgba(239,68,68,0.3);
+    }
     .btn-danger:hover { background: rgba(239,68,68,0.25); }
 
     .chat-list {
@@ -352,7 +356,7 @@
 
       <div class="field">
         <label>Base URL (Link Cloudflare Worker + /v1)</label>
-        <input type="text" id="cfgBaseUrl" placeholder="https://my-ai-proxy.ten-ban.workers.dev/v1" />
+        <input type="text" id="cfgBaseUrl" placeholder="https://my-ai-proxy.anhnoob818.workers.dev/v1" />
       </div>
 
       <div class="field">
@@ -533,16 +537,12 @@
 
     function formatMarkdown(text) {
       let html = escapeHtml(text);
-      // Code blocks ```lang ... ```
       html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) => {
         const id = "code_" + Math.random().toString(36).slice(2, 9);
         return `<pre><div class="code-header"><span>${lang || "code"}</span><button class="copy-code-btn" onclick="copyCode('${id}', this)">Copy</button></div><code id="${id}">${code}</code></pre>`;
       });
-      // Inline code `...`
       html = html.replace(/`([^`\n]+)`/g, '<code class="inline">$1</code>');
-      // Bold **...**
       html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      // Newlines outside pre
       return html.split(/(<pre>[\s\S]*?<\/pre>)/g).map(part =>
         part.startsWith("<pre>") ? part : part.replace(/\n/g, "<br>")
       ).join("");
@@ -611,24 +611,23 @@
       elSendBtn.classList.add("btn-danger");
       abortController = new AbortController();
 
-      const payloadMessages = [];
+      const bodyPayload = {
+        model: config.model,
+        input: chat.messages.map(m => ({ role: m.role, content: m.content })),
+        stream: true
+      };
       if (config.systemPrompt) {
-        payloadMessages.push({ role: "system", content: config.systemPrompt });
+        bodyPayload.instructions = config.systemPrompt;
       }
-      payloadMessages.push(...chat.messages);
 
       try {
-        const res = await fetch(`${config.baseUrl}/chat/completions`, {
+        const res = await fetch(`${config.baseUrl}/responses`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${config.apiKey}`
           },
-          body: JSON.stringify({
-            model: config.model,
-            messages: payloadMessages,
-            stream: true
-          }),
+          body: JSON.stringify(bodyPayload),
           signal: abortController.signal
         });
 
@@ -655,7 +654,13 @@
             if (dataStr === "[DONE]") break;
             try {
               const json = JSON.parse(dataStr);
-              const delta = json.choices?.[0]?.delta?.content || "";
+              let delta = "";
+              if (json.type === "response.output_text.delta" && typeof json.delta === "string") {
+                delta = json.delta;
+              } else if (json.choices?.[0]?.delta?.content) {
+                delta = json.choices[0].delta.content;
+              }
+
               if (delta) {
                 fullReply += delta;
                 aiBubble.innerHTML = formatMarkdown(fullReply);
