@@ -9,13 +9,13 @@
     <meta name="theme-color" content="#060913">
     <title>IELTS 8.0 AI Master — Lộ Trình Mất Gốc Đến 8.0 Trong 6 Tháng</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap)" rel="stylesheet">
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="[https://unpkg.com/lucide@latest](https://unpkg.com/lucide@latest)"></script>
 
     <script>
         tailwind.config = {
@@ -62,7 +62,6 @@
                 radial-gradient(circle at 50% 95%, rgba(139, 92, 246, 0.12), transparent 42%);
         }
 
-        /* Glassmorphism Surfaces */
         .glass-panel {
             background: rgba(15, 23, 42, 0.78);
             backdrop-filter: blur(16px);
@@ -78,7 +77,6 @@
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
-        /* Smooth View Transitions */
         .tab-panel {
             display: none;
             animation: panelFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -89,39 +87,23 @@
         }
 
         @keyframes panelFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Tactile Button Interaction */
         .btn-tactile {
             transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
             cursor: pointer;
         }
-        .btn-tactile:active {
-            transform: scale(0.96);
-        }
-        .btn-tactile:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
+        .btn-tactile:active { transform: scale(0.96); }
+        .btn-tactile:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        /* Hide Scrollbars cleanly */
         .no-scrollbar {
             scrollbar-width: none;
             -ms-overflow-style: none;
         }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
 
-        /* Shimmer Loading Effect */
         .shimmer {
             background: linear-gradient(90deg, rgba(30,41,59,0.55) 25%, rgba(51,65,85,0.85) 50%, rgba(30,41,59,0.55) 75%);
             background-size: 200% 100%;
@@ -132,22 +114,14 @@
             100% { background-position: -200% 0; }
         }
 
-        /* Recording Pulse Ring */
         @keyframes micPulse {
             0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
             50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
         }
-        .mic-recording {
-            animation: micPulse 1.3s infinite;
-        }
+        .mic-recording { animation: micPulse 1.3s infinite; }
 
-        /* iPhone 15 Pro Max Dynamic Island & Home Indicator Safe Areas */
-        header.ios-safe-top {
-            padding-top: max(0.75rem, env(safe-area-inset-top));
-        }
-        main.ios-safe-bottom {
-            padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-        }
+        header.ios-safe-top { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+        main.ios-safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
     </style>
 </head>
 <body class="text-slate-100 antialiased selection:bg-blue-500/30 selection:text-blue-200">
@@ -176,7 +150,7 @@
                         <p class="text-[11px] text-slate-400">Lộ trình từ mất gốc hoàn toàn → Band 8.0 IELTS cùng Gia sư AI</p>
                     </div>
                 </div>
-                <button onclick="toggleApiSettingsModal(true)" id="apiSettingsHeaderBtn" class="btn-tactile shrink-0 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-blue-300 flex items-center gap-1.5" title="Cấu hình API Key & Base URL">
+                <button onclick="toggleApiSettingsModal(true)" id="apiSettingsHeaderBtn" class="btn-tactile shrink-0 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-blue-300 flex items-center gap-1.5" title="Cấu hình API Key, Base URL & Model">
                     <i data-lucide="key-round" class="w-3.5 h-3.5"></i>
                     <span>Cài đặt API</span>
                     <span id="apiStatusDot" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -204,46 +178,67 @@
         </div>
     </header>
 
-    <!-- API Key & Base URL Configuration Modal -->
+    <!-- API Key, Base URL & Model Configuration Modal -->
     <div id="apiSettingsModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) toggleApiSettingsModal(false)">
         <div class="glass-panel rounded-3xl max-w-md w-full p-5 space-y-4 border border-white/15">
             <div class="flex items-center justify-between border-b border-white/10 pb-3">
                 <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
                     <i data-lucide="sliders-horizontal" class="w-4 h-4 text-blue-400"></i>
-                    Cấu Hình API Key & Base URL
+                    Cấu Hình API (OpenAI Proxy / Gemini)
                 </h3>
                 <button onclick="toggleApiSettingsModal(false)" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <div class="space-y-3.5 text-xs text-slate-300">
+            <div class="space-y-3 text-xs text-slate-300">
+                <!-- Protocol Selector -->
+                <div class="space-y-1">
+                    <label for="apiProtocolSelect" class="block font-bold text-slate-200">Chuẩn kết nối API</label>
+                    <select id="apiProtocolSelect" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none focus:border-blue-500">
+                        <option value="auto">Tự động nhận diện (Khuyên dùng)</option>
+                        <option value="openai">OpenAI / Cloudflare Worker Proxy (sk-...)</option>
+                        <option value="gemini">Google Gemini Gốc (AIza...)</option>
+                    </select>
+                </div>
+
+                <!-- Base URL Input -->
+                <div class="space-y-1">
+                    <label for="customBaseUrlInput" class="block font-bold text-slate-200">Base URL</label>
+                    <input id="customBaseUrlInput" type="url" autocomplete="off" placeholder="[https://my-ai-proxy.anhnoob818.workers.dev/v1](https://my-ai-proxy.anhnoob818.workers.dev/v1)" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono">
+                </div>
+
                 <!-- API Key Input -->
-                <div class="space-y-1.5">
+                <div class="space-y-1">
                     <label for="customGeminiKeyInput" class="block font-bold text-slate-200">API Key</label>
                     <div class="relative flex items-center">
-                        <input id="customGeminiKeyInput" type="password" autocomplete="off" placeholder="Nhập API Key (ví dụ: AIzaSy...)" class="w-full pl-3 pr-10 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono">
+                        <input id="customGeminiKeyInput" type="password" autocomplete="off" placeholder="sk-... hoặc AIzaSy..." class="w-full pl-3 pr-10 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono">
                         <button type="button" onclick="toggleApiKeyVisibility()" class="absolute right-2.5 p-1 text-slate-400 hover:text-white" title="Hiện / Ẩn API Key">
                             <i id="apiKeyEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
                         </button>
                     </div>
-                    <p class="text-[11px] text-slate-400">Để trống nếu dùng mặc định của hệ thống. Dữ liệu chỉ lưu cục bộ trên trình duyệt của bạn.</p>
                 </div>
 
-                <!-- Base URL Input -->
-                <div class="space-y-1.5">
-                    <label for="customBaseUrlInput" class="block font-bold text-slate-200">Base URL</label>
-                    <input id="customBaseUrlInput" type="url" autocomplete="off" placeholder="https://generativelanguage.googleapis.com" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono">
-                    <p class="text-[11px] text-slate-400">Nhập địa chỉ máy chủ / proxy tương thích Gemini API (hỗ trợ cả dạng có hoặc không có <code class="text-blue-300">/v1beta</code>). Để trống để dùng mặc định.</p>
+                <!-- Model Name Input -->
+                <div class="space-y-1">
+                    <label for="customModelInput" class="block font-bold text-slate-200">Tên Model</label>
+                    <input id="customModelInput" type="text" autocomplete="off" placeholder="gpt-6.1-sol" class="w-full px-3 py-2.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 font-mono">
+                    <p class="text-[11px] text-slate-400">Dùng với Worker của bạn: <code class="text-emerald-300">gpt-6.1-sol</code>. Nếu dùng Gemini gốc: <code class="text-blue-300">gemini-2.5-flash</code>.</p>
                 </div>
+
+                <!-- Test Status Output -->
+                <div id="apiTestStatus" class="hidden p-2.5 rounded-xl text-[11px] font-mono"></div>
 
                 <!-- Action Buttons -->
                 <div class="flex items-center gap-2 pt-2 border-t border-white/10">
-                    <button type="button" onclick="resetApiSettings()" class="btn-tactile px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-300">
-                        Đặt lại mặc định
+                    <button type="button" onclick="testApiConnection()" id="testApiBtn" class="btn-tactile px-3 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+                        Test kết nối
+                    </button>
+                    <button type="button" onclick="resetApiSettings()" class="btn-tactile px-3 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-slate-300">
+                        Reset
                     </button>
                     <button type="button" onclick="saveApiSettings()" class="btn-tactile flex-1 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-blue-600/25">
-                        Lưu cấu hình API
+                        Lưu cấu hình
                     </button>
                 </div>
             </div>
@@ -257,9 +252,7 @@
              TAB 1: LỘ TRÌNH 6 THÁNG, PHƯƠNG PHÁP KHOA HỌC & TÌM TÀI LIỆU
              ================================================================= -->
         <section id="view-roadmap" class="tab-panel active space-y-6">
-            <!-- Top Grid: 6-Month Roadmap (7 cols) + Daily Study Checklist (5 cols) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <!-- 6-Month Roadmap -->
                 <div class="lg:col-span-7 glass-panel rounded-3xl p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                         <div>
@@ -273,13 +266,9 @@
                             2.5 – 3 giờ / ngày
                         </span>
                     </div>
-
-                    <div id="roadmapTimelineGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <div id="roadmapTimelineGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                 </div>
 
-                <!-- Daily Action Checklist -->
                 <div class="lg:col-span-5 glass-panel rounded-3xl p-5 flex flex-col justify-between space-y-4">
                     <div class="space-y-4">
                         <div class="flex items-center justify-between border-b border-white/10 pb-3">
@@ -292,15 +281,10 @@
                             </div>
                             <span id="dailyProgressText" class="px-2.5 py-1 rounded-xl bg-emerald-500/15 text-emerald-300 text-xs font-extrabold">0/4</span>
                         </div>
-
-                        <!-- Progress Bar -->
                         <div class="w-full h-2 rounded-full bg-brand-950 overflow-hidden border border-white/5">
                             <div id="dailyProgressBar" class="h-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
                         </div>
-
-                        <div id="dailyChecklistContainer" class="space-y-2.5">
-                            <!-- Rendered via JS -->
-                        </div>
+                        <div id="dailyChecklistContainer" class="space-y-2.5"></div>
                     </div>
 
                     <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 leading-relaxed">
@@ -309,7 +293,6 @@
                 </div>
             </div>
 
-            <!-- Scientific Methods & Renowned Creators / Longstanding IELTS Centers -->
             <div class="glass-panel rounded-3xl p-5 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
                     <div>
@@ -328,19 +311,10 @@
                         </button>
                     </div>
                 </div>
-
-                <!-- Sub-panel 1: 6 Evidence-Based Scientific Methods -->
-                <div id="panel-method-science" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <!-- Rendered via JS -->
-                </div>
-
-                <!-- Sub-panel 2: Famous YouTubers (Gấu Forum, etc.) & Longstanding Centers -->
-                <div id="panel-method-creators" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <!-- Rendered via JS -->
-                </div>
+                <div id="panel-method-science" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                <div id="panel-method-creators" class="hidden grid grid-cols-1 md:grid-cols-2 gap-3"></div>
             </div>
 
-            <!-- Live Daily Study Material Curator (Google Search Grounded) -->
             <div class="glass-panel rounded-3xl p-5 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -348,7 +322,7 @@
                             <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
                             Trình Tìm Tài Liệu & Lộ Trình Thực Tế Hàng Ngày
                         </h3>
-                        <p class="text-xs text-slate-400">AI tự động tìm kiếm lộ trình, video & bài học từ YouTubers nổi tiếng, trung tâm uy tín và kho học thuật quốc tế</p>
+                        <p class="text-xs text-slate-400">AI tự động tổng hợp lộ trình, bài đọc & bài tập thực hành theo trình độ của bạn</p>
                     </div>
                     <div class="flex flex-wrap gap-2">
                         <select id="materialLevelSelect" class="px-3 py-2 rounded-xl bg-brand-950 border border-white/15 text-xs text-white focus:outline-none focus:border-blue-500">
@@ -362,7 +336,6 @@
                     </div>
                 </div>
 
-                <!-- Quick Source Search Chips -->
                 <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
                     <button onclick="fetchCustomMaterialQuery('Tìm lộ trình và phương pháp tự học tiếng Anh giao tiếp & IELTS của YouTuber Gấu Forum và các kênh tự học tiếng Anh thực chiến hiệu quả nhất cho người Việt')" class="btn-tactile shrink-0 px-3 py-1.5 rounded-xl bg-brand-950 hover:bg-brand-800 border border-purple-500/30 text-xs text-purple-200">
                         🎬 Tham khảo kênh Gấu Forum & YouTubers tự học
@@ -384,7 +357,7 @@
                         <span>Sẵn sàng tìm kiếm tài liệu & lộ trình thực tế theo trình độ của bạn</span>
                     </div>
                     <p class="text-xs text-slate-400">
-                        Chọn giai đoạn học hoặc bấm vào các nút tham khảo nhanh phía trên (kênh <strong>Gấu Forum</strong>, khung lộ trình trung tâm lâu đời, hoặc bài mẫu giám khảo <strong>Simon/Liz</strong>). Hệ thống sẽ tra cứu Google Search và soạn giáo án thực hành ngay lập tức.
+                        Chọn giai đoạn học hoặc bấm vào các nút tham khảo nhanh phía trên để AI soạn giáo án thực hành ngay lập tức.
                     </p>
                 </div>
             </div>
@@ -395,7 +368,6 @@
              ================================================================= -->
         <section id="view-qa" class="tab-panel space-y-5">
             <div class="glass-panel rounded-3xl p-5 flex flex-col">
-                <!-- Header -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/10">
                     <div>
                         <h2 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
@@ -414,7 +386,6 @@
                     </div>
                 </div>
 
-                <!-- Categorized Question Bank for Q&A -->
                 <div class="pt-3 space-y-2">
                     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="qaCategoryTabs">
                         <button onclick="filterQaPrompts('ALL')" data-qacat="ALL" class="qa-cat-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 text-white shrink-0">Tất cả (16+)</button>
@@ -423,12 +394,9 @@
                         <button onclick="filterQaPrompts('ReadingListening')" data-qacat="ReadingListening" class="qa-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-brand-950 text-slate-300 border border-white/10 shrink-0">Chiến thuật Đọc & Nghe</button>
                         <button onclick="filterQaPrompts('Band8')" data-qacat="Band8" class="qa-cat-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-brand-950 text-slate-300 border border-white/10 shrink-0">Tư duy Band 8.0+</button>
                     </div>
-                    <div id="qaQuickPromptsList" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-                        <!-- Rendered via JS -->
-                    </div>
+                    <div id="qaQuickPromptsList" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
                 </div>
 
-                <!-- Chat Feed -->
                 <div id="qaChatFeed" class="my-4 space-y-3 max-h-[420px] overflow-y-auto pr-1">
                     <div class="flex items-start gap-3">
                         <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
@@ -440,7 +408,6 @@
                     </div>
                 </div>
 
-                <!-- Image Attachment Preview -->
                 <div id="qaImagePreviewBar" class="hidden mb-3 p-2.5 rounded-2xl bg-brand-950 border border-blue-500/30 flex items-center justify-between gap-3">
                     <div class="flex items-center gap-3">
                         <img id="qaImagePreviewImg" src="" alt="Preview" class="w-12 h-12 rounded-xl object-cover border border-white/15">
@@ -454,7 +421,6 @@
                     </button>
                 </div>
 
-                <!-- Input Composer -->
                 <div class="flex items-center gap-2 pt-2 border-t border-white/10">
                     <label class="btn-tactile p-2.5 rounded-xl bg-brand-950 hover:bg-brand-800 border border-white/15 text-slate-300 cursor-pointer shrink-0" title="Tải ảnh bài tập lên">
                         <i data-lucide="image-plus" class="w-5 h-5 text-blue-400"></i>
@@ -473,7 +439,6 @@
              TAB 3: KHO TỪ VỰNG BAND 0 → 8.0 & LUYỆN PHÁT ÂM CHẤM ĐIỂM MICRO
              ================================================================= -->
         <section id="view-vocab" class="tab-panel space-y-5">
-            <!-- Pronunciation Studio Banner -->
             <div class="glass-panel rounded-3xl p-5 border-l-4 border-l-emerald-400 space-y-4">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="space-y-1">
@@ -496,14 +461,9 @@
                         </button>
                     </div>
                 </div>
-
-                <!-- Pronunciation AI Scoring Result -->
-                <div id="pronunciationFeedbackBox" class="hidden p-4 rounded-2xl bg-brand-950/90 border border-white/10 text-xs text-slate-200 space-y-2">
-                    <!-- Populated after speech recognition + Gemini evaluation -->
-                </div>
+                <div id="pronunciationFeedbackBox" class="hidden p-4 rounded-2xl bg-brand-950/90 border border-white/10 text-xs text-slate-200 space-y-2"></div>
             </div>
 
-            <!-- Vocabulary Bank & Custom AI Generator -->
             <div class="glass-panel rounded-3xl p-5 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -514,7 +474,6 @@
                         <p class="text-xs text-slate-400">Bấm vào từng thẻ để nghe phát âm chuẩn và đưa lên phòng luyện Micro</p>
                     </div>
 
-                    <!-- Level Filter Pills -->
                     <div class="flex gap-1.5 flex-wrap">
                         <button onclick="filterVocabLevel('ALL')" data-vlevel="ALL" class="vocab-filter-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white">Tất cả</button>
                         <button onclick="filterVocabLevel('Foundation')" data-vlevel="Foundation" class="vocab-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-brand-950 text-slate-300 border border-white/10">Mất gốc</button>
@@ -523,7 +482,6 @@
                     </div>
                 </div>
 
-                <!-- Custom Word / Topic AI Generator -->
                 <div class="space-y-2 pt-2 border-t border-white/10">
                     <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
                         <span class="text-[11px] text-slate-400 shrink-0">Chủ đề gợi ý:</span>
@@ -542,10 +500,7 @@
                     </div>
                 </div>
 
-                <!-- Vocabulary Grid -->
-                <div id="vocabCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
-                    <!-- Rendered via JS -->
-                </div>
+                <div id="vocabCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 pt-2"></div>
             </div>
         </section>
 
@@ -554,7 +509,6 @@
              ================================================================= -->
         <section id="view-speaking" class="tab-panel space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <!-- Left Column: Listening Dictation Trainer (5 cols) -->
                 <div class="lg:col-span-5 glass-panel rounded-3xl p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -565,16 +519,11 @@
                             <p class="text-[11px] text-slate-400">Kho 12+ bài đa chủ đề & AI tạo thêm câu nghe vô hạn</p>
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <button onclick="prevListeningExercise()" class="btn-tactile px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-slate-300" title="Câu trước">
-                                ←
-                            </button>
-                            <button onclick="nextListeningExercise()" class="btn-tactile px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-amber-300">
-                                Câu tiếp →
-                            </button>
+                            <button onclick="prevListeningExercise()" class="btn-tactile px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-slate-300" title="Câu trước">←</button>
+                            <button onclick="nextListeningExercise()" class="btn-tactile px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-bold text-amber-300">Câu tiếp →</button>
                         </div>
                     </div>
 
-                    <!-- AI Generate More Listening Sentences by Topic -->
                     <div class="flex gap-1.5">
                         <select id="listeningTopicSelect" class="flex-1 px-2.5 py-1.5 rounded-xl bg-brand-950 border border-white/15 text-[11px] text-white focus:outline-none">
                             <option value="Daily Life & Travel (Foundation)">Chủ đề: Giao tiếp đời sống (Mất gốc)</option>
@@ -591,9 +540,7 @@
                     <div class="p-4 rounded-2xl bg-brand-950/90 border border-white/10 space-y-3">
                         <div class="flex items-center justify-between gap-2">
                             <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold" id="listeningLevelTag">Level: Foundation</span>
-                            <select id="listeningJumpSelect" onchange="jumpToListening(this.value)" class="px-2 py-0.5 rounded bg-brand-900 border border-white/10 text-[11px] font-mono text-slate-300 focus:outline-none">
-                                <!-- Options populated via JS -->
-                            </select>
+                            <select id="listeningJumpSelect" onchange="jumpToListening(this.value)" class="px-2 py-0.5 rounded bg-brand-900 border border-white/10 text-[11px] font-mono text-slate-300 focus:outline-none"></select>
                         </div>
                         <div class="flex gap-2">
                             <button onclick="playListeningSentence(false)" id="playListenBtn" class="btn-tactile flex-1 py-2.5 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
@@ -605,18 +552,13 @@
                         </div>
                         <textarea id="dictationUserInput" rows="2" placeholder="Gõ lại chính xác những gì bạn nghe được..." class="w-full p-3 rounded-xl bg-brand-900 border border-white/15 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
                         <div class="flex gap-2">
-                            <button onclick="checkDictationAnswer()" class="btn-tactile flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-                                Kiểm tra chính tả
-                            </button>
-                            <button onclick="revealDictationAnswer()" class="btn-tactile px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300">
-                                Hiện đáp án
-                            </button>
+                            <button onclick="checkDictationAnswer()" class="btn-tactile flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">Kiểm tra chính tả</button>
+                            <button onclick="revealDictationAnswer()" class="btn-tactile px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-slate-300">Hiện đáp án</button>
                         </div>
                         <div id="dictationFeedbackBox" class="hidden p-3 rounded-xl bg-slate-900 border border-white/10 text-xs space-y-1"></div>
                     </div>
                 </div>
 
-                <!-- Right Column: Human-AI Speaking Partner & IELTS Band Grader (7 cols) -->
                 <div class="lg:col-span-7 glass-panel rounded-3xl p-5 flex flex-col space-y-3.5">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                         <div>
@@ -635,7 +577,6 @@
                         </select>
                     </div>
 
-                    <!-- Speaking Topic Filter & AI Question Generator -->
                     <div class="space-y-2">
                         <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="speakingTopicPills">
                             <button onclick="setSpeakingTopic('ALL')" data-spktopic="ALL" class="spk-topic-btn active px-2.5 py-1 rounded-lg text-[11px] font-bold bg-blue-600 text-white shrink-0">Tất cả chủ đề</button>
@@ -646,11 +587,8 @@
                             <button onclick="setSpeakingTopic('Culture & Society')" data-spktopic="Culture & Society" class="spk-topic-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-brand-950 text-slate-300 border border-white/10 shrink-0">🎭 Văn hóa & Xã hội</button>
                         </div>
 
-                        <!-- Question Picker & Generator Toolbar -->
                         <div class="flex flex-wrap items-center gap-1.5">
-                            <select id="speakingQuestionDropdown" onchange="selectSpeakingQuestionFromBank(this.value)" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-slate-200 focus:outline-none">
-                                <!-- Populated via JS -->
-                            </select>
+                            <select id="speakingQuestionDropdown" onchange="selectSpeakingQuestionFromBank(this.value)" class="flex-1 min-w-[200px] px-3 py-1.5 rounded-xl bg-brand-950 border border-white/15 text-xs text-slate-200 focus:outline-none"></select>
                             <button onclick="pickRandomSpeakingQuestion()" class="btn-tactile px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-amber-300 flex items-center gap-1 shrink-0" title="Đổi câu hỏi ngẫu nhiên">
                                 <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Đổi câu
                             </button>
@@ -660,12 +598,8 @@
                         </div>
                     </div>
 
-                    <!-- Speaking Conversation Log -->
-                    <div id="speakingChatFeed" class="space-y-3 max-h-[300px] overflow-y-auto pr-1">
-                        <!-- Initial Examiner Prompt -->
-                    </div>
+                    <div id="speakingChatFeed" class="space-y-3 max-h-[300px] overflow-y-auto pr-1"></div>
 
-                    <!-- User Speaking Input (Voice + Text) -->
                     <div class="pt-2 border-t border-white/10 flex items-center gap-2">
                         <button onclick="toggleSpeakingMic()" id="speakingMicBtn" class="btn-tactile p-3 rounded-2xl bg-rose-600 hover:bg-rose-500 text-white shrink-0 shadow-lg shadow-rose-600/25" title="Nói câu trả lời bằng Micro">
                             <i data-lucide="mic" class="w-5 h-5"></i>
@@ -684,7 +618,6 @@
              ================================================================= -->
         <section id="view-writing" class="tab-panel space-y-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-                <!-- Left Column: Essay Composer (6 cols) -->
                 <div class="lg:col-span-6 glass-panel rounded-3xl p-5 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
                         <div>
@@ -694,9 +627,7 @@
                             </h2>
                             <p class="text-xs text-slate-400">Kho 15 đề chuẩn mọi dạng bài + AI lập dàn ý & chấm 4 tiêu chí Band 8.0</p>
                         </div>
-                        <span id="writingWordCount" class="px-2.5 py-1 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-slate-300">
-                            0 words
-                        </span>
+                        <span id="writingWordCount" class="px-2.5 py-1 rounded-xl bg-white/5 border border-white/10 font-mono text-xs text-slate-300">0 words</span>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -709,9 +640,7 @@
                             <option value="Task 2 Discussion">Task 2: Discuss Both Views</option>
                             <option value="Task 2 Problem">Task 2: Causes, Effects & Solutions</option>
                         </select>
-                        <select id="writingPresetSelect" onchange="selectWritingPreset(this.value)" class="sm:col-span-7 px-3 py-2 rounded-xl bg-brand-950 border border-white/15 text-xs text-slate-200 focus:outline-none">
-                            <!-- Populated via JS -->
-                        </select>
+                        <select id="writingPresetSelect" onchange="selectWritingPreset(this.value)" class="sm:col-span-7 px-3 py-2 rounded-xl bg-brand-950 border border-white/15 text-xs text-slate-200 focus:outline-none"></select>
                     </div>
 
                     <div class="flex flex-wrap gap-2">
@@ -749,7 +678,6 @@
                     </button>
                 </div>
 
-                <!-- Right Column: Examiner Band Feedback & Band 8.0 Rewrite (6 cols) -->
                 <div class="lg:col-span-6 glass-panel rounded-3xl p-5 space-y-4">
                     <div class="flex items-center justify-between border-b border-white/10 pb-3">
                         <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2">
@@ -781,48 +709,12 @@
         // 1. COMPREHENSIVE CURRICULUM, METHODS, CREATORS & QUESTION BANKS
         // =========================================================================
         const SIX_MONTH_ROADMAP = [
-            {
-                month: 'Tháng 1',
-                target: 'Band 0 → 3.5',
-                title: 'Xóa Mù Ngữ Âm IPA & Ngữ Pháp Cốt Lõi',
-                focus: 'Làm chủ 44 âm IPA, trọng âm từ, 6 thì cơ bản, cấu trúc S-V-O và 600 từ vựng sinh tồn.',
-                color: 'from-blue-600 to-cyan-500'
-            },
-            {
-                month: 'Tháng 2',
-                target: 'Band 3.5 → 4.5',
-                title: 'Nghe Chép Chính Tả & Câu Phức Cơ Bản',
-                focus: 'Luyện Dictation 15 phút/ngày, mệnh đề quan hệ, câu điều kiện, mở rộng 1.200 từ vựng theo chủ đề.',
-                color: 'from-cyan-500 to-emerald-500'
-            },
-            {
-                month: 'Tháng 3',
-                target: 'Band 4.5 → 5.5',
-                title: 'Làm Quen 4 Kỹ Năng IELTS Chuẩn Format',
-                focus: 'Kỹ thuật Skimming/Scanning Reading, Listening Part 1-2, Speaking Part 1 và viết đoạn văn chuẩn.',
-                color: 'from-emerald-500 to-teal-500'
-            },
-            {
-                month: 'Tháng 4',
-                target: 'Band 5.5 → 6.5',
-                title: 'Tư Duy Paraphrase & Cấu Trúc Writing Task 1-2',
-                focus: 'Thành thạo biểu đồ Task 1, 4 dạng bài luận Task 2, Speaking Part 2 Cue Card trong 2 phút.',
-                color: 'from-amber-500 to-orange-500'
-            },
-            {
-                month: 'Tháng 5',
-                target: 'Band 6.5 → 7.5',
-                title: 'Nâng Cấp Từ Vựng C1 & Phản Biện Part 3',
-                focus: 'Áp dụng Collocations học thuật, nối âm tự nhiên, luyện giải đề Cambridge 15–19 bấm giờ thật.',
-                color: 'from-purple-600 to-pink-500'
-            },
-            {
-                month: 'Tháng 6',
-                target: 'Band 7.5 → 8.0+',
-                title: 'Tối Ưu Hóa Điểm Yếu & Thực Chiến Đề Khó',
-                focus: 'Chữa lỗi chuyên sâu Writing/Speaking cùng Giám khảo AI, hoàn thiện tốc độ & độ chính xác 8.0+.',
-                color: 'from-rose-600 to-amber-500'
-            }
+            { month: 'Tháng 1', target: 'Band 0 → 3.5', title: 'Xóa Mù Ngữ Âm IPA & Ngữ Pháp Cốt Lõi', focus: 'Làm chủ 44 âm IPA, trọng âm từ, 6 thì cơ bản, cấu trúc S-V-O và 600 từ vựng sinh tồn.', color: 'from-blue-600 to-cyan-500' },
+            { month: 'Tháng 2', target: 'Band 3.5 → 4.5', title: 'Nghe Chép Chính Tả & Câu Phức Cơ Bản', focus: 'Luyện Dictation 15 phút/ngày, mệnh đề quan hệ, câu điều kiện, mở rộng 1.200 từ vựng theo chủ đề.', color: 'from-cyan-500 to-emerald-500' },
+            { month: 'Tháng 3', target: 'Band 4.5 → 5.5', title: 'Làm Quen 4 Kỹ Năng IELTS Chuẩn Format', focus: 'Kỹ thuật Skimming/Scanning Reading, Listening Part 1-2, Speaking Part 1 và viết đoạn văn chuẩn.', color: 'from-emerald-500 to-teal-500' },
+            { month: 'Tháng 4', target: 'Band 5.5 → 6.5', title: 'Tư Duy Paraphrase & Cấu Trúc Writing Task 1-2', focus: 'Thành thạo biểu đồ Task 1, 4 dạng bài luận Task 2, Speaking Part 2 Cue Card trong 2 phút.', color: 'from-amber-500 to-orange-500' },
+            { month: 'Tháng 5', target: 'Band 6.5 → 7.5', title: 'Nâng Cấp Từ Vựng C1 & Phản Biện Part 3', focus: 'Áp dụng Collocations học thuật, nối âm tự nhiên, luyện giải đề Cambridge 15–19 bấm giờ thật.', color: 'from-purple-600 to-pink-500' },
+            { month: 'Tháng 6', target: 'Band 7.5 → 8.0+', title: 'Tối Ưu Hóa Điểm Yếu & Thực Chiến Đề Khó', focus: 'Chữa lỗi chuyên sâu Writing/Speaking cùng Giám khảo AI, hoàn thiện tốc độ & độ chính xác 8.0+.', color: 'from-rose-600 to-amber-500' }
         ];
 
         const DAILY_TASKS = [
@@ -833,69 +725,21 @@
         ];
 
         const SCIENCE_METHODS = [
-            {
-                badge: 'Trí nhớ dài hạn',
-                title: '1. Spaced Repetition (SRS - Ebbinghaus)',
-                desc: 'Ôn lại từ vựng và cấu trúc đúng thời điểm não sắp quên (Ngày 1 → Ngày 3 → Ngày 7 → Ngày 14 → Ngày 28), giúp tăng khả năng ghi nhớ gấp 3 lần so với học nhồi.'
-            },
-            {
-                badge: 'Truy xuất chủ động',
-                title: '2. Active Recall (Gợi nhớ chủ động)',
-                desc: 'Ép não tự nhớ nghĩa, phát âm và viết ra câu trả lời trước khi xem đáp án (qua Dictation & Speaking), tạo liên kết thần kinh sâu thay vì chỉ đọc lướt.'
-            },
-            {
-                badge: 'Thụ đắc ngôn ngữ',
-                title: '3. Comprehensible Input (i + 1 - Krashen)',
-                desc: 'Tiếp xúc nguồn nghe/đọc hiểu được 75–80% nội dung và chỉ chứa 20% từ mới vừa sức, giúp người mất gốc tiến bộ tự nhiên không bị quá tải.'
-            },
-            {
-                badge: 'Chuẩn hóa ngữ âm',
-                title: '4. Dictation + Shadowing (Nói đuổi)',
-                desc: 'Nghe chép từng âm cuối kết hợp nói đuổi đồng thời theo ngữ điệu bản xứ (Alexander Arguelles) giúp sửa triệt để lỗi phát âm kiểu Việt.'
-            },
-            {
-                badge: 'Tối ưu hiệu suất',
-                title: '5. Deliberate Practice (Luyện có chủ đích)',
-                desc: 'Tập trung sửa đúng điểm yếu (âm /θ/, chia thì quá khứ, lỗi liên kết câu) với phản hồi chấm điểm tức thì từ AI thay vì luyện dàn trải.'
-            },
-            {
-                badge: 'Tư duy hệ thống',
-                title: '6. Linearthinking & Mind-mapping',
-                desc: 'Đơn giản hóa câu phức tạp theo cấu trúc S-V-O cốt lõi khi đọc hiểu và phát triển luận điểm theo chuỗi nguyên nhân – kết quả trong Writing.'
-            }
+            { badge: 'Trí nhớ dài hạn', title: '1. Spaced Repetition (SRS - Ebbinghaus)', desc: 'Ôn lại từ vựng và cấu trúc đúng thời điểm não sắp quên (Ngày 1 → Ngày 3 → Ngày 7 → Ngày 14 → Ngày 28), giúp tăng khả năng ghi nhớ gấp 3 lần so với học nhồi.' },
+            { badge: 'Truy xuất chủ động', title: '2. Active Recall (Gợi nhớ chủ động)', desc: 'Ép não tự nhớ nghĩa, phát âm và viết ra câu trả lời trước khi xem đáp án (qua Dictation & Speaking), tạo liên kết thần kinh sâu thay vì chỉ đọc lướt.' },
+            { badge: 'Thụ đắc ngôn ngữ', title: '3. Comprehensible Input (i + 1 - Krashen)', desc: 'Tiếp xúc nguồn nghe/đọc hiểu được 75–80% nội dung và chỉ chứa 20% từ mới vừa sức, giúp người mất gốc tiến bộ tự nhiên không bị quá tải.' },
+            { badge: 'Chuẩn hóa ngữ âm', title: '4. Dictation + Shadowing (Nói đuổi)', desc: 'Nghe chép từng âm cuối kết hợp nói đuổi đồng thời theo ngữ điệu bản xứ (Alexander Arguelles) giúp sửa triệt để lỗi phát âm kiểu Việt.' },
+            { badge: 'Tối ưu hiệu suất', title: '5. Deliberate Practice (Luyện có chủ đích)', desc: 'Tập trung sửa đúng điểm yếu (âm /θ/, chia thì quá khứ, lỗi liên kết câu) với phản hồi chấm điểm tức thì từ AI thay vì luyện dàn trải.' },
+            { badge: 'Tư duy hệ thống', title: '6. Linearthinking & Mind-mapping', desc: 'Đơn giản hóa câu phức tạp theo cấu trúc S-V-O cốt lõi khi đọc hiểu và phát triển luận điểm theo chuỗi nguyên nhân – kết quả trong Writing.' }
         ];
 
         const CREATORS_AND_CENTERS = [
-            {
-                tag: 'YouTuber Tự Học Thực Chiến',
-                name: 'Gấu Forum & Cộng đồng Tự Học Tiếng Anh',
-                detail: 'Nổi tiếng với phong cách chia sẻ gần gũi, tập trung vào phương pháp Immersion (đắm mình trong tiếng Anh qua video/podcast đời sống), luyện phản xạ tự nhiên và xây dựng thói quen tự học kỷ luật từ con số 0.'
-            },
-            {
-                tag: 'Cựu Giám Khảo IELTS Quốc Tế',
-                name: 'IELTS Simon & IELTS Liz',
-                detail: 'Hai tượng đài dạy IELTS miễn phí chuẩn mực nhất thế giới: tư duy viết bài mạch lạc, không nhồi nhét từ vựng hoa mỹ sáo rỗng mà đánh trúng 4 tiêu chí chấm điểm của Hội đồng thi.'
-            },
-            {
-                tag: 'YouTubers & Chuyên Gia Việt Nam',
-                name: 'Khánh Vy, IELTS Nguyễn Huyền, Ngọc Bách',
-                detail: 'Tham khảo kỹ thuật ghi chép từ vựng bằng Sơ đồ tư duy (Mindmap), luyện Shadowing theo người bản xứ và bộ từ vựng/collocations phân tích theo chủ đề thi thật.'
-            },
-            {
-                tag: 'Tổ Chức Đồng Sở Hữu IELTS',
-                name: 'British Council (từ 1993) & IDP IELTS',
-                detail: 'Nguồn tham khảo chuẩn xác nhất về Band Descriptors (tiêu chí chấm 0–9.0), cấu trúc phòng thi thật và kho tài liệu BBC Learning English / IELTS Prepare.'
-            },
-            {
-                tag: 'Trung Tâm Học Thuật Lâu Đời',
-                name: 'ACET (từ 1994), VUS (từ 1997), KTDC (từ 2009)',
-                detail: 'Nổi bật với lộ trình đào tạo tiếng Anh học thuật (Academic English) bài bản từ nền tảng cơ bản lên tư duy phản biện, giúp học viên vững gốc ngữ pháp và phát âm.'
-            },
-            {
-                tag: 'Hệ Thống Luyện Thi Chuyên Sâu',
-                name: 'ZIM Academy, The IELTS Workshop, DOL English',
-                detail: 'Tham khảo mô hình phân tầng lớp từ Foundation (mất gốc) lên 7.5–8.0+, cá nhân hóa lỗ hổng kiến thức và phương pháp tư duy tuyến tính Linearthinking.'
-            }
+            { tag: 'YouTuber Tự Học Thực Chiến', name: 'Gấu Forum & Cộng đồng Tự Học Tiếng Anh', detail: 'Nổi tiếng với phong cách chia sẻ gần gũi, tập trung vào phương pháp Immersion (đắm mình trong tiếng Anh qua video/podcast đời sống), luyện phản xạ tự nhiên và xây dựng thói quen tự học kỷ luật từ con số 0.' },
+            { tag: 'Cựu Giám Khảo IELTS Quốc Tế', name: 'IELTS Simon & IELTS Liz', detail: 'Hai tượng đài dạy IELTS miễn phí chuẩn mực nhất thế giới: tư duy viết bài mạch lạc, không nhồi nhét từ vựng hoa mỹ sáo rỗng mà đánh trúng 4 tiêu chí chấm điểm của Hội đồng thi.' },
+            { tag: 'YouTubers & Chuyên Gia Việt Nam', name: 'Khánh Vy, IELTS Nguyễn Huyền, Ngọc Bách', detail: 'Tham khảo kỹ thuật ghi chép từ vựng bằng Sơ đồ tư duy (Mindmap), luyện Shadowing theo người bản xứ và bộ từ vựng/collocations phân tích theo chủ đề thi thật.' },
+            { tag: 'Tổ Chức Đồng Sở Hữu IELTS', name: 'British Council (từ 1993) & IDP IELTS', detail: 'Nguồn tham khảo chuẩn xác nhất về Band Descriptors (tiêu chí chấm 0–9.0), cấu trúc phòng thi thật và kho tài liệu BBC Learning English / IELTS Prepare.' },
+            { tag: 'Trung Tâm Học Thuật Lâu Đời', name: 'ACET (từ 1994), VUS (từ 1997), KTDC (từ 2009)', detail: 'Nổi bật với lộ trình đào tạo tiếng Anh học thuật (Academic English) bài bản từ nền tảng cơ bản lên tư duy phản biện, giúp học viên vững gốc ngữ pháp và phát âm.' },
+            { tag: 'Hệ Thống Luyện Thi Chuyên Sâu', name: 'ZIM Academy, The IELTS Workshop, DOL English', detail: 'Tham khảo mô hình phân tầng lớp từ Foundation (mất gốc) lên 7.5–8.0+, cá nhân hóa lỗ hổng kiến thức và phương pháp tư duy tuyến tính Linearthinking.' }
         ];
 
         let QA_PROMPT_BANK = [
@@ -919,195 +763,35 @@
         let activeQaCategory = 'ALL';
 
         let VOCAB_DATABASE = [
-            {
-                word: 'acquire',
-                pos: 'v.',
-                ipa: '/əˈkwaɪər/',
-                level: 'Foundation',
-                meaning: 'Đạt được, tiếp thu (kiến thức, kỹ năng)',
-                collocation: 'acquire a language / acquire new skills',
-                example: 'Children acquire their mother tongue naturally without formal instruction.'
-            },
-            {
-                word: 'crucial',
-                pos: 'adj.',
-                ipa: '/ˈkruː.ʃəl/',
-                level: 'Foundation',
-                meaning: 'Quan trọng, cốt yếu',
-                collocation: 'play a crucial role in',
-                example: 'Daily practice plays a crucial role in mastering English pronunciation.'
-            },
-            {
-                word: 'consistent',
-                pos: 'adj.',
-                ipa: '/kənˈsɪs.tənt/',
-                level: 'Foundation',
-                meaning: 'Kiên trì, đều đặn, nhất quán',
-                collocation: 'consistent effort / remain consistent',
-                example: 'Consistent effort over six months can transform a beginner into a fluent speaker.'
-            },
-            {
-                word: 'obstacle',
-                pos: 'n.',
-                ipa: '/ˈɒb.stə.kəl/',
-                level: 'Foundation',
-                meaning: 'Trở ngại, rào cản',
-                collocation: 'overcome an obstacle',
-                example: 'Fear of making mistakes is the biggest obstacle when learning to speak English.'
-            },
-            {
-                word: 'alleviate',
-                pos: 'v.',
-                ipa: '/əˈliː.vi.eɪt/',
-                level: 'Band 6.5',
-                meaning: 'Làm giảm bớt, xoa dịu (vấn đề, gánh nặng)',
-                collocation: 'alleviate traffic congestion / poverty',
-                example: 'Investing in public transport can significantly alleviate urban traffic congestion.'
-            },
-            {
-                word: 'deteriorate',
-                pos: 'v.',
-                ipa: '/dɪˈtɪə.ri.ə.reɪt/',
-                level: 'Band 6.5',
-                meaning: 'Trở nên tồi tệ hơn, suy thoái',
-                collocation: 'deteriorate rapidly / air quality deteriorates',
-                example: 'Without strict regulations, air quality in major cities will continue to deteriorate.'
-            },
-            {
-                word: 'vulnerable',
-                pos: 'adj.',
-                ipa: '/ˈvʌl.nər.ə.bəl/',
-                level: 'Band 6.5',
-                meaning: 'Dễ bị tổn thương, dễ bị ảnh hưởng',
-                collocation: 'vulnerable to / vulnerable groups',
-                example: 'Young children are particularly vulnerable to the negative influence of social media.'
-            },
-            {
-                word: 'sustainable',
-                pos: 'adj.',
-                ipa: '/səˈsteɪ.nə.bəl/',
-                level: 'Band 6.5',
-                meaning: 'Bền vững, lâu dài',
-                collocation: 'sustainable development / energy',
-                example: 'Transitioning to renewable energy is vital for sustainable economic development.'
-            },
-            {
-                word: 'ubiquitous',
-                pos: 'adj.',
-                ipa: '/juːˈbɪk.wɪ.təs/',
-                level: 'Band 8.0',
-                meaning: 'Có mặt ở khắp mọi nơi, phổ biến rộng rãi',
-                collocation: 'become increasingly ubiquitous',
-                example: 'Smartphones have become ubiquitous in modern society, transforming how we communicate.'
-            },
-            {
-                word: 'indispensable',
-                pos: 'adj.',
-                ipa: '/ˌɪn.dɪˈspen.sə.bəl/',
-                level: 'Band 8.0',
-                meaning: 'Không thể thiếu được, tối cần thiết',
-                collocation: 'an indispensable part of',
-                example: 'Artificial intelligence is rapidly becoming an indispensable tool in personalized education.'
-            },
-            {
-                word: 'mitigate',
-                pos: 'v.',
-                ipa: '/ˈmɪt.ɪ.ɡeɪt/',
-                level: 'Band 8.0',
-                meaning: 'Giảm thiểu tác động tiêu cực',
-                collocation: 'mitigate the adverse effects of',
-                example: 'Governments must take immediate action to mitigate the adverse effects of climate change.'
-            },
-            {
-                word: 'conducive',
-                pos: 'adj.',
-                ipa: '/kənˈdjuː.sɪv/',
-                level: 'Band 8.0',
-                meaning: 'Có lợi, tạo điều kiện thuận lợi cho',
-                collocation: 'conducive to learning / productivity',
-                example: 'A quiet and well-lit study environment is highly conducive to deep concentration.'
-            },
-            {
-                word: 'proliferate',
-                pos: 'v.',
-                ipa: '/prəˈlɪf.ə.reɪt/',
-                level: 'Band 8.0',
-                meaning: 'Sinh sôi, phát triển nhanh chóng về số lượng',
-                collocation: 'online platforms have proliferated',
-                example: 'In recent years, online learning platforms have proliferated across the globe.'
-            },
-            {
-                word: 'exacerbate',
-                pos: 'v.',
-                ipa: '/ɪɡˈzæs.ə.beɪt/',
-                level: 'Band 8.0',
-                meaning: 'Làm trầm trọng thêm (tình huống xấu)',
-                collocation: 'exacerbate the problem / inequality',
-                example: 'Unplanned urbanization can exacerbate housing shortages and environmental pollution.'
-            }
+            { word: 'acquire', pos: 'v.', ipa: '/əˈkwaɪər/', level: 'Foundation', meaning: 'Đạt được, tiếp thu (kiến thức, kỹ năng)', collocation: 'acquire a language / acquire new skills', example: 'Children acquire their mother tongue naturally without formal instruction.' },
+            { word: 'crucial', pos: 'adj.', ipa: '/ˈkruː.ʃəl/', level: 'Foundation', meaning: 'Quan trọng, cốt yếu', collocation: 'play a crucial role in', example: 'Daily practice plays a crucial role in mastering English pronunciation.' },
+            { word: 'consistent', pos: 'adj.', ipa: '/kənˈsɪs.tənt/', level: 'Foundation', meaning: 'Kiên trì, đều đặn, nhất quán', collocation: 'consistent effort / remain consistent', example: 'Consistent effort over six months can transform a beginner into a fluent speaker.' },
+            { word: 'obstacle', pos: 'n.', ipa: '/ˈɒb.stə.kəl/', level: 'Foundation', meaning: 'Trở ngại, rào cản', collocation: 'overcome an obstacle', example: 'Fear of making mistakes is the biggest obstacle when learning to speak English.' },
+            { word: 'alleviate', pos: 'v.', ipa: '/əˈliː.vi.eɪt/', level: 'Band 6.5', meaning: 'Làm giảm bớt, xoa dịu (vấn đề, gánh nặng)', collocation: 'alleviate traffic congestion / poverty', example: 'Investing in public transport can significantly alleviate urban traffic congestion.' },
+            { word: 'deteriorate', pos: 'v.', ipa: '/dɪˈtɪə.ri.ə.reɪt/', level: 'Band 6.5', meaning: 'Trở nên tồi tệ hơn, suy thoái', collocation: 'deteriorate rapidly / air quality deteriorates', example: 'Without strict regulations, air quality in major cities will continue to deteriorate.' },
+            { word: 'vulnerable', pos: 'adj.', ipa: '/ˈvʌl.nər.ə.bəl/', level: 'Band 6.5', meaning: 'Dễ bị tổn thương, dễ bị ảnh hưởng', collocation: 'vulnerable to / vulnerable groups', example: 'Young children are particularly vulnerable to the negative influence of social media.' },
+            { word: 'sustainable', pos: 'adj.', ipa: '/səˈsteɪ.nə.bəl/', level: 'Band 6.5', meaning: 'Bền vững, lâu dài', collocation: 'sustainable development / energy', example: 'Transitioning to renewable energy is vital for sustainable economic development.' },
+            { word: 'ubiquitous', pos: 'adj.', ipa: '/juːˈbɪk.wɪ.təs/', level: 'Band 8.0', meaning: 'Có mặt ở khắp mọi nơi, phổ biến rộng rãi', collocation: 'become increasingly ubiquitous', example: 'Smartphones have become ubiquitous in modern society, transforming how we communicate.' },
+            { word: 'indispensable', pos: 'adj.', ipa: '/ˌɪn.dɪˈspen.sə.bəl/', level: 'Band 8.0', meaning: 'Không thể thiếu được, tối cần thiết', collocation: 'an indispensable part of', example: 'Artificial intelligence is rapidly becoming an indispensable tool in personalized education.' },
+            { word: 'mitigate', pos: 'v.', ipa: '/ˈmɪt.ɪ.ɡeɪt/', level: 'Band 8.0', meaning: 'Giảm thiểu tác động tiêu cực', collocation: 'mitigate the adverse effects of', example: 'Governments must take immediate action to mitigate the adverse effects of climate change.' },
+            { word: 'conducive', pos: 'adj.', ipa: '/kənˈdjuː.sɪv/', level: 'Band 8.0', meaning: 'Có lợi, tạo điều kiện thuận lợi cho', collocation: 'conducive to learning / productivity', example: 'A quiet and well-lit study environment is highly conducive to deep concentration.' },
+            { word: 'proliferate', pos: 'v.', ipa: '/prəˈlɪf.ə.reɪt/', level: 'Band 8.0', meaning: 'Sinh sôi, phát triển nhanh chóng về số lượng', collocation: 'online platforms have proliferated', example: 'In recent years, online learning platforms have proliferated across the globe.' },
+            { word: 'exacerbate', pos: 'v.', ipa: '/ɪɡˈzæs.ə.beɪt/', level: 'Band 8.0', meaning: 'Làm trầm trọng thêm (tình huống xấu)', collocation: 'exacerbate the problem / inequality', example: 'Unplanned urbanization can exacerbate housing shortages and environmental pollution.' }
         ];
 
         let LISTENING_EXERCISES = [
-            {
-                level: 'Foundation (Mất gốc)',
-                sentence: 'Consistent daily practice is the secret to speaking English with confidence.',
-                vi: 'Luyện tập đều đặn hàng ngày là bí quyết để nói tiếng Anh tự tin.'
-            },
-            {
-                level: 'Foundation (Đời sống)',
-                sentence: 'Could you tell me how to get to the nearest train station from here?',
-                vi: 'Bạn có thể chỉ cho tôi đường đến ga tàu gần nhất từ đây không?'
-            },
-            {
-                level: 'Foundation (Giao tiếp)',
-                sentence: 'I usually spend two hours every evening listening to English podcasts.',
-                vi: 'Tôi thường dành hai tiếng mỗi tối để nghe các chương trình podcast tiếng Anh.'
-            },
-            {
-                level: 'Band 5.5 - 6.0 (Education)',
-                sentence: 'Many university students prefer studying online because it offers greater flexibility.',
-                vi: 'Nhiều sinh viên đại học thích học trực tuyến vì nó mang lại sự linh hoạt cao hơn.'
-            },
-            {
-                level: 'Band 5.5 - 6.0 (Work)',
-                sentence: 'Effective communication skills are essential for career advancement in international companies.',
-                vi: 'Kỹ năng giao tiếp hiệu quả rất thiết yếu cho sự thăng tiến nghề nghiệp tại các công ty quốc tế.'
-            },
-            {
-                level: 'Band 6.5 - 7.0 (Environment)',
-                sentence: 'Renewable energy sources are essential for reducing global carbon emissions.',
-                vi: 'Các nguồn năng lượng tái tạo rất thiết yếu để giảm lượng khí thải carbon toàn cầu.'
-            },
-            {
-                level: 'Band 6.5 - 7.0 (Health)',
-                sentence: 'Regular physical exercise not only strengthens the body but also relieves mental stress.',
-                vi: 'Tập thể dục thường xuyên không chỉ tăng cường sức khỏe thể chất mà còn giải tỏa căng thẳng tinh thần.'
-            },
-            {
-                level: 'Band 6.5 - 7.0 (Society)',
-                sentence: 'Public libraries provide equal access to knowledge for people from all walks of life.',
-                vi: 'Thư viện công cộng mang lại quyền tiếp cận tri thức bình đẳng cho mọi tầng lớp trong xã hội.'
-            },
-            {
-                level: 'Band 7.5 - 8.0 (Technology)',
-                sentence: 'Technological advancements have fundamentally reshaped the contemporary labor market.',
-                vi: 'Những tiến bộ công nghệ đã định hình lại một cách căn bản thị trường lao động đương đại.'
-            },
-            {
-                level: 'Band 7.5 - 8.0 (Urbanization)',
-                sentence: 'Rapid urbanization often leads to severe traffic congestion and housing shortages.',
-                vi: 'Quá trình đô thị hóa nhanh chóng thường dẫn đến ùn tắc giao thông nghiêm trọng và thiếu hụt nhà ở.'
-            },
-            {
-                level: 'Band 8.0+ Academic',
-                sentence: 'Fostering critical thinking skills should be the paramount objective of higher education.',
-                vi: 'Nuôi dưỡng kỹ năng tư duy phản biện nên là mục tiêu tối thượng của giáo dục đại học.'
-            },
-            {
-                level: 'Band 8.0+ Academic',
-                sentence: 'International cooperation is indispensable to mitigating the adverse impacts of climate change.',
-                vi: 'Hợp tác quốc tế là yếu tố không thể thiếu để giảm thiểu các tác động tiêu cực của biến đổi khí hậu.'
-            }
+            { level: 'Foundation (Mất gốc)', sentence: 'Consistent daily practice is the secret to speaking English with confidence.', vi: 'Luyện tập đều đặn hàng ngày là bí quyết để nói tiếng Anh tự tin.' },
+            { level: 'Foundation (Đời sống)', sentence: 'Could you tell me how to get to the nearest train station from here?', vi: 'Bạn có thể chỉ cho tôi đường đến ga tàu gần nhất từ đây không?' },
+            { level: 'Foundation (Giao tiếp)', sentence: 'I usually spend two hours every evening listening to English podcasts.', vi: 'Tôi thường dành hai tiếng mỗi tối để nghe các chương trình podcast tiếng Anh.' },
+            { level: 'Band 5.5 - 6.0 (Education)', sentence: 'Many university students prefer studying online because it offers greater flexibility.', vi: 'Nhiều sinh viên đại học thích học trực tuyến vì nó mang lại sự linh hoạt cao hơn.' },
+            { level: 'Band 5.5 - 6.0 (Work)', sentence: 'Effective communication skills are essential for career advancement in international companies.', vi: 'Kỹ năng giao tiếp hiệu quả rất thiết yếu cho sự thăng tiến nghề nghiệp tại các công ty quốc tế.' },
+            { level: 'Band 6.5 - 7.0 (Environment)', sentence: 'Renewable energy sources are essential for reducing global carbon emissions.', vi: 'Các nguồn năng lượng tái tạo rất thiết yếu để giảm lượng khí thải carbon toàn cầu.' },
+            { level: 'Band 6.5 - 7.0 (Health)', sentence: 'Regular physical exercise not only strengthens the body but also relieves mental stress.', vi: 'Tập thể dục thường xuyên không chỉ tăng cường sức khỏe thể chất mà còn giải tỏa căng thẳng tinh thần.' },
+            { level: 'Band 6.5 - 7.0 (Society)', sentence: 'Public libraries provide equal access to knowledge for people from all walks of life.', vi: 'Thư viện công cộng mang lại quyền tiếp cận tri thức bình đẳng cho mọi tầng lớp trong xã hội.' },
+            { level: 'Band 7.5 - 8.0 (Technology)', sentence: 'Technological advancements have fundamentally reshaped the contemporary labor market.', vi: 'Những tiến bộ công nghệ đã định hình lại một cách căn bản thị trường lao động đương đại.' },
+            { level: 'Band 7.5 - 8.0 (Urbanization)', sentence: 'Rapid urbanization often leads to severe traffic congestion and housing shortages.', vi: 'Quá trình đô thị hóa nhanh chóng thường dẫn đến ùn tắc giao thông nghiêm trọng và thiếu hụt nhà ở.' },
+            { level: 'Band 8.0+ Academic', sentence: 'Fostering critical thinking skills should be the paramount objective of higher education.', vi: 'Nuôi dưỡng kỹ năng tư duy phản biện nên là mục tiêu tối thượng của giáo dục đại học.' },
+            { level: 'Band 8.0+ Academic', sentence: 'International cooperation is indispensable to mitigating the adverse impacts of climate change.', vi: 'Hợp tác quốc tế là yếu tố không thể thiếu để giảm thiểu các tác động tiêu cực của biến đổi khí hậu.' }
         ];
 
         let SPEAKING_QUESTION_BANK = [
@@ -1153,9 +837,9 @@
         ];
 
         // =========================================================================
-        // 2. APPLICATION STATE & CORE HELPERS
+        // 2. APPLICATION STATE & UNIVERSAL AI ADAPTER (OPENAI PROXY + GEMINI)
         // =========================================================================
-        const apiKey = ""; // Injected at runtime by Canvas
+        const apiKey = "";
         let activeVocabLevel = 'ALL';
         let currentTargetWord = VOCAB_DATABASE[0];
         let currentListeningIdx = 0;
@@ -1210,33 +894,161 @@
                 .replace(/\n/g, '<br>');
         }
 
-        async function fetchWithBackoff(url, options, maxRetries = 4) {
-            let finalUrl = url;
-            const customBaseUrl = localStorage.getItem('ielts_master_base_url');
-            if (customBaseUrl && customBaseUrl.trim()) {
-                const normalizedBase = customBaseUrl.trim().replace(/\/+$/, '');
-                if (/\/v1(beta)?$/i.test(normalizedBase)) {
-                    finalUrl = finalUrl.replace(/^https:\/\/generativelanguage\.googleapis\.com\/v1beta/i, normalizedBase);
-                } else {
-                    finalUrl = finalUrl.replace(/^https:\/\/generativelanguage\.googleapis\.com/i, normalizedBase);
+        function safeParseJsonArray(rawText) {
+            if (!rawText) return [];
+            let cleaned = rawText.trim()
+                .replace(/^```(?:json)?\s*/i, '')
+                .replace(/\s*```$/i, '')
+                .trim();
+            const start = cleaned.indexOf('[');
+            const end = cleaned.lastIndexOf(']');
+            if (start !== -1 && end !== -1 && end > start) {
+                cleaned = cleaned.slice(start, end + 1);
+            }
+            return JSON.parse(cleaned);
+        }
+
+        function getActiveApiConfig() {
+            const key = (localStorage.getItem('ielts_master_gemini_key') || apiKey || '').trim();
+            const baseUrl = (localStorage.getItem('ielts_master_base_url') || '').trim().replace(/\/+$/, '');
+            const model = (localStorage.getItem('ielts_master_model') || '').trim();
+            const protocolPref = localStorage.getItem('ielts_master_protocol') || 'auto';
+
+            let useOpenAI = false;
+            if (protocolPref === 'openai') {
+                useOpenAI = true;
+            } else if (protocolPref === 'gemini') {
+                useOpenAI = false;
+            } else {
+                // Auto-detect: key starts with sk- OR custom baseUrl isn't googleapis.com
+                if (key.startsWith('sk-') || (baseUrl && !baseUrl.includes('googleapis.com'))) {
+                    useOpenAI = true;
                 }
             }
 
-            const customKey = localStorage.getItem('ielts_master_gemini_key');
-            if (customKey && customKey.trim() && finalUrl.includes('key=')) {
-                finalUrl = finalUrl.replace(/key=[^&]*/, `key=${encodeURIComponent(customKey.trim())}`);
+            return {
+                key,
+                baseUrl,
+                model: model || (useOpenAI ? 'gpt-6.1-sol' : 'gemini-2.5-flash'),
+                useOpenAI
+            };
+        }
+
+        // Adapter: Chuyển đổi tự động giữa OpenAI Proxy (/v1/chat/completions) & Gemini Native
+        async function fetchWithBackoff(url, options, maxRetries = 2) {
+            const cfg = getActiveApiConfig();
+
+            // Nếu là OpenAI-compatible Proxy (như Cloudflare Worker của bạn)
+            if (cfg.useOpenAI) {
+                if (!cfg.baseUrl || !cfg.key) {
+                    throw new Error('Chưa nhập Base URL hoặc API Key trong mục "Cài đặt API".');
+                }
+                const geminiBody = JSON.parse(options.body || '{}');
+                const messages = [];
+
+                if (geminiBody.systemInstruction?.parts?.length) {
+                    const sysText = geminiBody.systemInstruction.parts.map(p => p.text || '').join('\n');
+                    if (sysText) messages.push({ role: 'system', content: sysText });
+                }
+
+                const wantJson = geminiBody.generationConfig?.responseMimeType === 'application/json';
+                if (wantJson) {
+                    messages.push({ role: 'system', content: 'Return ONLY a valid raw JSON array. No markdown code fences, no extra explanation.' });
+                }
+
+                (geminiBody.contents || []).forEach(c => {
+                    const role = c.role === 'model' ? 'assistant' : 'user';
+                    const parts = c.parts || [];
+                    const hasImage = parts.some(p => p.inlineData);
+
+                    if (!hasImage) {
+                        const text = parts.map(p => p.text || '').join('\n');
+                        messages.push({ role, content: text });
+                    } else {
+                        const contentArr = [];
+                        parts.forEach(p => {
+                            if (p.text) contentArr.push({ type: 'text', text: p.text });
+                            if (p.inlineData) {
+                                contentArr.push({
+                                    type: 'image_url',
+                                    image_url: { url: `data:${p.inlineData.mimeType};base64,${p.inlineData.data}` }
+                                });
+                            }
+                        });
+                        messages.push({ role, content: contentArr });
+                    }
+                });
+
+                const endpointBase = cfg.baseUrl.endsWith('/v1') ? cfg.baseUrl : `${cfg.baseUrl}/v1`;
+                const endpoint = `${endpointBase}/chat/completions`;
+
+                let delay = 800;
+                for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                    try {
+                        const res = await fetch(endpoint, {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${cfg.key}`
+                            },
+                            body: JSON.stringify({
+                                model: cfg.model,
+                                messages,
+                                stream: false
+                            })
+                        });
+
+                        if (!res.ok) {
+                            const errBody = await res.text();
+                            const errMsg = `HTTP ${res.status}: ${errBody.slice(0, 180)}`;
+                            // Không retry lỗi 4xx (sai key, sai model, sai quyền)
+                            if (res.status >= 400 && res.status < 500 && res.status !== 429) {
+                                throw new Error(errMsg);
+                            }
+                            throw new Error(errMsg);
+                        }
+
+                        const data = await res.json();
+                        const text = data.choices?.[0]?.message?.content || '';
+                        // Trả về định dạng giống Gemini để toàn bộ UI đọc mượt
+                        return {
+                            candidates: [{ content: { parts: [{ text }] } }]
+                        };
+                    } catch (err) {
+                        if (attempt === maxRetries || /HTTP 4(?!29)/.test(err.message)) throw err;
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        delay *= 2;
+                    }
+                }
             }
 
-            let delay = 1000;
+            // Chế độ Gemini Native
+            let finalUrl = url;
+            if (cfg.model && finalUrl.includes('/models/gemini-3-flash-preview')) {
+                finalUrl = finalUrl.replace('gemini-3-flash-preview', cfg.model);
+            }
+            if (cfg.baseUrl) {
+                if (/\/v1(beta)?$/i.test(cfg.baseUrl)) {
+                    finalUrl = finalUrl.replace(/^https:\/\/generativelanguage\.googleapis\.com\/v1beta/i, cfg.baseUrl);
+                } else {
+                    finalUrl = finalUrl.replace(/^https:\/\/generativelanguage\.googleapis\.com/i, cfg.baseUrl);
+                }
+            }
+            if (cfg.key && finalUrl.includes('key=')) {
+                finalUrl = finalUrl.replace(/key=[^&]*/, `key=${encodeURIComponent(cfg.key)}`);
+            }
+
+            let delay = 800;
             for (let attempt = 0; attempt <= maxRetries; attempt++) {
                 try {
                     const response = await fetch(finalUrl, options);
                     if (!response.ok) {
-                        throw new Error(`HTTP ${response.status}`);
+                        const errBody = await response.text();
+                        throw new Error(`HTTP ${response.status}: ${errBody.slice(0, 180)}`);
                     }
                     return await response.json();
                 } catch (err) {
-                    if (attempt === maxRetries) throw err;
+                    if (attempt === maxRetries || /HTTP 4(?!29)/.test(err.message)) throw err;
                     await new Promise(resolve => setTimeout(resolve, delay));
                     delay *= 2;
                 }
@@ -1248,11 +1060,8 @@
             if (!dot) return;
             const hasKey = Boolean((localStorage.getItem('ielts_master_gemini_key') || '').trim());
             const hasBase = Boolean((localStorage.getItem('ielts_master_base_url') || '').trim());
-            if (hasKey || hasBase) {
-                dot.classList.remove('hidden');
-            } else {
-                dot.classList.add('hidden');
-            }
+            if (hasKey || hasBase) dot.classList.remove('hidden');
+            else dot.classList.add('hidden');
         }
 
         function toggleApiKeyVisibility() {
@@ -1273,15 +1082,12 @@
             const modal = document.getElementById('apiSettingsModal');
             if (!modal) return;
             if (show) {
-                const savedKey = localStorage.getItem('ielts_master_gemini_key') || '';
-                const savedBase = localStorage.getItem('ielts_master_base_url') || '';
-                const keyInput = document.getElementById('customGeminiKeyInput');
-                const baseInput = document.getElementById('customBaseUrlInput');
-                if (keyInput) {
-                    keyInput.value = savedKey;
-                    keyInput.type = 'password';
-                }
-                if (baseInput) baseInput.value = savedBase;
+                document.getElementById('customGeminiKeyInput').value = localStorage.getItem('ielts_master_gemini_key') || '';
+                document.getElementById('customGeminiKeyInput').type = 'password';
+                document.getElementById('customBaseUrlInput').value = localStorage.getItem('ielts_master_base_url') || '';
+                document.getElementById('customModelInput').value = localStorage.getItem('ielts_master_model') || 'gpt-6.1-sol';
+                document.getElementById('apiProtocolSelect').value = localStorage.getItem('ielts_master_protocol') || 'auto';
+                document.getElementById('apiTestStatus').classList.add('hidden');
                 const icon = document.getElementById('apiKeyEyeIcon');
                 if (icon) icon.setAttribute('data-lucide', 'eye');
                 modal.classList.remove('hidden');
@@ -1291,44 +1097,83 @@
             }
         }
 
-        function saveApiSettings() {
+        function saveApiSettings(silent = false) {
             const keyVal = (document.getElementById('customGeminiKeyInput')?.value || '').trim();
             const baseVal = (document.getElementById('customBaseUrlInput')?.value || '').trim();
+            const modelVal = (document.getElementById('customModelInput')?.value || '').trim();
+            const protocolVal = document.getElementById('apiProtocolSelect')?.value || 'auto';
 
             if (baseVal && !/^https?:\/\/.+/i.test(baseVal)) {
-                showToast('Base URL không hợp lệ (cần bắt đầu bằng http:// hoặc https://).', 'error');
-                return;
+                showToast('Base URL phải bắt đầu bằng http:// hoặc https://', 'error');
+                return false;
             }
 
-            if (keyVal) {
-                localStorage.setItem('ielts_master_gemini_key', keyVal);
-            } else {
-                localStorage.removeItem('ielts_master_gemini_key');
-            }
+            if (keyVal) localStorage.setItem('ielts_master_gemini_key', keyVal);
+            else localStorage.removeItem('ielts_master_gemini_key');
 
-            if (baseVal) {
-                localStorage.setItem('ielts_master_base_url', baseVal.replace(/\/+$/, ''));
-            } else {
-                localStorage.removeItem('ielts_master_base_url');
-            }
+            if (baseVal) localStorage.setItem('ielts_master_base_url', baseVal.replace(/\/+$/, ''));
+            else localStorage.removeItem('ielts_master_base_url');
 
+            if (modelVal) localStorage.setItem('ielts_master_model', modelVal);
+            else localStorage.removeItem('ielts_master_model');
+
+            localStorage.setItem('ielts_master_protocol', protocolVal);
             updateApiStatusBadge();
-            toggleApiSettingsModal(false);
-            showToast('Đã lưu cấu hình API Key & Base URL!', 'success');
+            if (!silent) {
+                toggleApiSettingsModal(false);
+                showToast('Đã lưu cấu hình API thành công!', 'success');
+            }
+            return true;
+        }
+
+        async function testApiConnection() {
+            if (!saveApiSettings(true)) return;
+            const btn = document.getElementById('testApiBtn');
+            const statusBox = document.getElementById('apiTestStatus');
+            btn.disabled = true;
+            btn.textContent = 'Đang test...';
+            statusBox.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-slate-900 border border-white/10 text-slate-300';
+            statusBox.textContent = 'Đang gửi tín hiệu kiểm tra tới Gia sư AI...';
+            statusBox.classList.remove('hidden');
+
+            const t0 = Date.now();
+            try {
+                const res = await fetchWithBackoff(
+                    `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`,
+                    {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Reply with: OK' }] }] })
+                    },
+                    0
+                );
+                const reply = res?.candidates?.[0]?.content?.parts?.[0]?.text || 'OK';
+                const ms = Date.now() - t0;
+                statusBox.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-emerald-950/80 border border-emerald-500/40 text-emerald-300';
+                statusBox.textContent = `✓ Kết nối thành công (${ms} ms): "${reply.trim().slice(0, 60)}"`;
+            } catch (err) {
+                statusBox.className = 'p-2.5 rounded-xl text-[11px] font-mono bg-rose-950/80 border border-rose-500/40 text-rose-300';
+                statusBox.textContent = `✕ Lỗi: ${err.message}`;
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Test kết nối';
+            }
         }
 
         function resetApiSettings() {
             localStorage.removeItem('ielts_master_gemini_key');
             localStorage.removeItem('ielts_master_base_url');
-            const keyInput = document.getElementById('customGeminiKeyInput');
-            const baseInput = document.getElementById('customBaseUrlInput');
-            if (keyInput) keyInput.value = '';
-            if (baseInput) baseInput.value = '';
+            localStorage.removeItem('ielts_master_model');
+            localStorage.removeItem('ielts_master_protocol');
+            document.getElementById('customGeminiKeyInput').value = '';
+            document.getElementById('customBaseUrlInput').value = '';
+            document.getElementById('customModelInput').value = 'gpt-6.1-sol';
+            document.getElementById('apiProtocolSelect').value = 'auto';
+            document.getElementById('apiTestStatus').classList.add('hidden');
             updateApiStatusBadge();
             showToast('Đã khôi phục cấu hình API về mặc định.', 'info');
         }
 
-        // Main Tab Switcher
         function switchMainTab(tabId) {
             document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
             const panel = document.getElementById(`view-${tabId}`);
@@ -1355,9 +1200,7 @@
             grid.innerHTML = SIX_MONTH_ROADMAP.map(item => `
                 <div class="p-4 rounded-2xl bg-brand-950/90 border border-white/10 hover:border-blue-500/35 transition-all space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r ${item.color} text-white text-[11px] font-extrabold">
-                            ${item.month}
-                        </span>
+                        <span class="px-2.5 py-0.5 rounded-lg bg-gradient-to-r ${item.color} text-white text-[11px] font-extrabold">${item.month}</span>
                         <span class="font-mono text-[11px] font-bold text-emerald-400">${item.target}</span>
                     </div>
                     <h4 class="text-xs sm:text-sm font-bold text-white">${item.title}</h4>
@@ -1377,9 +1220,7 @@
 
             container.innerHTML = DAILY_TASKS.map(task => `
                 <button onclick="toggleDailyTask('${task.id}')" class="btn-tactile w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-3 ${
-                    task.done
-                        ? 'bg-emerald-950/40 border-emerald-500/35 text-emerald-100'
-                        : 'bg-brand-950/85 border-white/10 hover:border-white/20 text-slate-200'
+                    task.done ? 'bg-emerald-950/40 border-emerald-500/35 text-emerald-100' : 'bg-brand-950/85 border-white/10 hover:border-white/20 text-slate-200'
                 }">
                     <div class="w-5 h-5 rounded-lg mt-0.5 flex items-center justify-center shrink-0 border ${
                         task.done ? 'bg-emerald-500 border-emerald-400 text-slate-950' : 'border-slate-600'
@@ -1438,7 +1279,6 @@
                     </div>
                 `).join('');
             }
-
             const crePanel = document.getElementById('panel-method-creators');
             if (crePanel) {
                 crePanel.innerHTML = CREATORS_AND_CENTERS.map(c => `
@@ -1453,9 +1293,9 @@
 
         async function fetchDailyMaterials() {
             const level = document.getElementById('materialLevelSelect').value;
-            const query = `Tìm kiếm trên Internet các lộ trình và nguồn tài liệu học tiếng Anh & luyện thi IELTS miễn phí uy tín nhất (kết hợp phương pháp khoa học Spaced Repetition, Shadowing, Comprehensible Input và tham khảo phong cách tự học của các YouTuber như Gấu Forum, IELTS Simon, IELTS Liz, cùng giáo trình chuẩn của các trung tâm lâu đời như British Council, ACET, ZIM) phù hợp cho trình độ: ${level}.
+            const query = `Tìm các lộ trình và nguồn tài liệu học tiếng Anh & luyện thi IELTS miễn phí uy tín nhất (kết hợp Spaced Repetition, Shadowing, Comprehensible Input, tham khảo Gấu Forum, IELTS Simon, IELTS Liz, British Council, ACET, ZIM) phù hợp cho trình độ: ${level}.
 Hãy lập một "Giáo án & Lộ trình tự học thực chiến" bằng tiếng Việt gồm:
-1. Lộ trình & nguồn tài liệu video/audio/bài đọc thực tế miễn phí (nêu rõ tên kênh/chuyên mục).
+1. Lộ trình & nguồn tài liệu video/audio/bài đọc miễn phí (nêu rõ tên kênh/chuyên mục).
 2. 1 bài đọc học thuật ngắn (khoảng 110 từ tiếng Anh) kèm bản dịch tiếng Việt và 5 từ vựng/collocations Band 8.0 rút ra từ bài.
 3. 1 bài tập thực hành nhanh có đáp án giải thích.`;
             await runMaterialSearch(query);
@@ -1480,7 +1320,7 @@ Hãy lập một "Giáo án & Lộ trình tự học thực chiến" bằng ti�
             `;
 
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const payload = {
                     contents: [{ parts: [{ text: prompt }] }],
                     tools: [{ "google_search": {} }]
@@ -1508,7 +1348,7 @@ Hãy lập một "Giáo án & Lộ trình tự học thực chiến" bằng ti�
                     <div class="space-y-2 leading-relaxed">${formatMarkdown(rawText)}</div>
                     ${sources.length > 0 ? `
                         <div class="pt-3 border-t border-white/10 space-y-1.5">
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Nguồn tài liệu tham khảo từ Internet:</p>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Nguồn tài liệu tham khảo:</p>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                                 ${sources.map(s => `
                                     <a href="${s.uri}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-xs text-emerald-300 flex items-center justify-between gap-2 transition-colors">
@@ -1523,7 +1363,7 @@ Hãy lập một "Giáo án & Lộ trình tự học thực chiến" bằng ti�
                 safeRefreshIcons();
                 showToast('Đã tổng hợp lộ trình & tài liệu thực tế!', 'success');
             } catch (e) {
-                out.innerHTML = `<p class="text-xs text-rose-300">Không thể kết nối tìm kiếm tài liệu lúc này. Vui lòng thử lại sau.</p>`;
+                out.innerHTML = `<p class="text-xs text-rose-300">Lỗi kết nối: ${e.message}</p>`;
                 showToast('Lỗi tìm kiếm tài liệu.', 'error');
             } finally {
                 btn.disabled = false;
@@ -1579,7 +1419,7 @@ Trả về JSON thuần túy theo mảng:
   { "cat": "Grammar hoặc Pronunciation hoặc ReadingListening hoặc Band8", "label": "Emoji + Tiêu đề ngắn dưới 45 ký tự", "prompt": "Câu hỏi chi tiết để gửi cho gia sư AI" }
 ]`;
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const payload = {
                     contents: [{ parts: [{ text: prompt }] }],
                     generationConfig: { responseMimeType: "application/json" }
@@ -1589,7 +1429,7 @@ Trả về JSON thuần túy theo mảng:
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                const added = JSON.parse(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
+                const added = safeParseJsonArray(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
                 if (Array.isArray(added) && added.length > 0) {
                     QA_PROMPT_BANK = [...added, ...QA_PROMPT_BANK];
                     activeQaCategory = 'ALL';
@@ -1597,7 +1437,7 @@ Trả về JSON thuần túy theo mảng:
                     showToast(`Đã tạo thêm ${added.length} câu hỏi mới vào ngân hàng Hỏi Đáp!`, 'success');
                 }
             } catch (e) {
-                showToast('Không thể tạo thêm câu hỏi lúc này.', 'error');
+                showToast(`Lỗi tạo câu hỏi: ${e.message}`, 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tạo thêm câu hỏi`;
@@ -1631,7 +1471,6 @@ Trả về JSON thuần túy theo mảng:
             document.getElementById('qaImageInput').value = '';
         }
 
-        // Clipboard Paste Support (Ctrl+V screenshot directly into Q&A)
         window.addEventListener('paste', function(e) {
             const items = e.clipboardData?.items;
             if (!items) return;
@@ -1674,7 +1513,6 @@ Trả về JSON thuần túy theo mảng:
             const btn = document.getElementById('qaSendBtn');
             const userPrompt = text || 'Hãy đọc hình ảnh bài tập tiếng Anh này, dịch nghĩa, chọn đáp án đúng và giải thích chi tiết từng câu cho người mất gốc.';
 
-            // Render user bubble
             const imgPreviewHtml = pendingQaImageBase64
                 ? `<img src="data:${pendingQaImageMime};base64,${pendingQaImageBase64}" class="max-h-40 rounded-xl mb-2 border border-white/15">`
                 : '';
@@ -1717,7 +1555,7 @@ Trả về JSON thuần túy theo mảng:
             btn.disabled = true;
 
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const payload = {
                     contents: [{ role: 'user', parts }],
                     systemInstruction: {
@@ -1749,7 +1587,7 @@ Trả về JSON thuần túy theo mảng:
                 feed.scrollTop = feed.scrollHeight;
             } catch (e) {
                 const loadEl = document.getElementById(loadingId);
-                if (loadEl) loadEl.innerHTML = `<p class="text-xs text-rose-300">Lỗi kết nối Gia sư AI. Vui lòng thử lại.</p>`;
+                if (loadEl) loadEl.innerHTML = `<p class="text-xs text-rose-300">Lỗi kết nối Gia sư AI: ${e.message}</p>`;
             } finally {
                 btn.disabled = false;
             }
@@ -1762,9 +1600,7 @@ Trả về JSON thuần túy theo mảng:
             const binaryString = atob(base64);
             const len = binaryString.length;
             const bytes = new Uint8Array(len);
-            for (let i = 0; i < len; i++) {
-                bytes[i] = binaryString.charCodeAt(i);
-            }
+            for (let i = 0; i < len; i++) bytes[i] = binaryString.charCodeAt(i);
             return bytes.buffer;
         }
 
@@ -1777,11 +1613,8 @@ Trả về JSON thuần túy theo mảng:
             const view = new DataView(buffer);
 
             function writeString(offset, str) {
-                for (let i = 0; i < str.length; i++) {
-                    view.setUint8(offset + i, str.charCodeAt(i));
-                }
+                for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
             }
-
             writeString(0, 'RIFF');
             view.setUint32(4, 36 + dataSize, true);
             writeString(8, 'WAVE');
@@ -1796,9 +1629,18 @@ Trả về JSON thuần túy theo mảng:
             writeString(36, 'data');
             view.setUint32(40, dataSize, true);
 
-            const pcmBytes = new Uint8Array(pcm16.buffer);
-            new Uint8Array(buffer, 44).set(pcmBytes);
+            new Uint8Array(buffer, 44).set(new Uint8Array(pcm16.buffer));
             return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        function speakWithBrowserTTS(text, isSlow) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = 'en-GB';
+                utter.rate = isSlow ? 0.72 : 0.95;
+                window.speechSynthesis.speak(utter);
+            }
         }
 
         async function speakEnglishText(text, stylePrompt = 'Pronounce clearly in standard British English:', voiceName = 'Kore') {
@@ -1806,17 +1648,22 @@ Trả về JSON thuần túy theo mảng:
                 activeAudioPlayer.pause();
                 activeAudioPlayer = null;
             }
+            const cfg = getActiveApiConfig();
+            const isSlow = stylePrompt.includes('slowly');
+
+            // Dùng OpenAI Proxy -> phát ngay bằng giọng trình duyệt không bị trễ
+            if (cfg.useOpenAI) {
+                speakWithBrowserTTS(text, isSlow);
+                return;
+            }
+
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=$){apiKey}`;
                 const payload = {
                     contents: [{ parts: [{ text: `${stylePrompt} "${text}"` }] }],
                     generationConfig: {
                         responseModalities: ["AUDIO"],
-                        speechConfig: {
-                            voiceConfig: {
-                                prebuiltVoiceConfig: { voiceName }
-                            }
-                        }
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName } } }
                     },
                     model: "gemini-2.5-flash-preview-tts"
                 };
@@ -1825,7 +1672,7 @@ Trả về JSON thuần túy theo mảng:
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
-                });
+                }, 0);
 
                 const part = result?.candidates?.[0]?.content?.parts?.[0];
                 const audioData = part?.inlineData?.data;
@@ -1834,24 +1681,14 @@ Trả về JSON thuần túy theo mảng:
                 if (audioData && mimeType.startsWith('audio/')) {
                     const rateMatch = mimeType.match(/rate=(\d+)/);
                     const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
-                    const pcmBuffer = base64ToArrayBuffer(audioData);
-                    const pcm16 = new Int16Array(pcmBuffer);
-                    const wavBlob = pcmToWav(pcm16, sampleRate);
-                    const audioUrl = URL.createObjectURL(wavBlob);
-                    activeAudioPlayer = new Audio(audioUrl);
+                    const wavBlob = pcmToWav(new Int16Array(base64ToArrayBuffer(audioData)), sampleRate);
+                    activeAudioPlayer = new Audio(URL.createObjectURL(wavBlob));
                     activeAudioPlayer.play();
                     return;
                 }
-                throw new Error('Fallback to browser TTS');
+                speakWithBrowserTTS(text, isSlow);
             } catch (e) {
-                // Reliable browser SpeechSynthesis fallback
-                if ('speechSynthesis' in window) {
-                    window.speechSynthesis.cancel();
-                    const utter = new SpeechSynthesisUtterance(text);
-                    utter.lang = 'en-GB';
-                    utter.rate = stylePrompt.includes('slowly') ? 0.72 : 0.95;
-                    window.speechSynthesis.speak(utter);
-                }
+                speakWithBrowserTTS(text, isSlow);
             }
         }
 
@@ -1876,7 +1713,7 @@ Trả về JSON thuần túy theo mảng:
                 ? VOCAB_DATABASE
                 : VOCAB_DATABASE.filter(v => v.level === activeVocabLevel);
 
-            grid.innerHTML = list.map((item, idx) => {
+            grid.innerHTML = list.map(item => {
                 const badgeColor = item.level === 'Foundation'
                     ? 'bg-sky-500/20 text-sky-300'
                     : item.level === 'Band 6.5'
@@ -1957,7 +1794,7 @@ Trả về JSON thuần túy theo mảng sau:
   }
 ]`;
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const payload = {
                     contents: [{ parts: [{ text: prompt }] }],
                     generationConfig: { responseMimeType: "application/json" }
@@ -1967,7 +1804,7 @@ Trả về JSON thuần túy theo mảng sau:
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                const added = JSON.parse(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
+                const added = safeParseJsonArray(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
                 if (Array.isArray(added) && added.length > 0) {
                     VOCAB_DATABASE = [...added, ...VOCAB_DATABASE];
                     activeVocabLevel = 'ALL';
@@ -1976,7 +1813,7 @@ Trả về JSON thuần túy theo mảng sau:
                     showToast(`Đã tạo thêm ${added.length} từ vựng chủ đề "${topic}"!`, 'success');
                 }
             } catch (e) {
-                showToast('Không thể tạo từ vựng lúc này.', 'error');
+                showToast(`Lỗi tạo từ vựng: ${e.message}`, 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="sparkles" class="w-4 h-4"></i> AI Tạo thêm từ vựng 8.0`;
@@ -2010,7 +1847,7 @@ Trả về JSON thuần túy theo mảng sau:
                 box.innerHTML = `<p class="text-xs text-slate-300">Bạn vừa đọc: <strong class="text-white">"${spoken}"</strong> — AI đang chấm điểm âm vị IPA...</p>`;
 
                 try {
-                    const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                    const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                     const prompt = `Học viên đang luyện phát âm từ "${currentTargetWord.word}" (${currentTargetWord.ipa}). Hệ thống nhận diện giọng nói nghe được: "${spoken}" (độ tự tin ${confidence}%).
 Hãy chấm điểm phát âm trên thang 100%, phân tích âm tiết/trọng âm nào đã chuẩn và hướng dẫn khẩu hình bằng tiếng Việt ngắn gọn, khích lệ.`;
                     const result = await fetchWithBackoff(apiUrl, {
@@ -2027,7 +1864,7 @@ Hãy chấm điểm phát âm trên thang 100%, phân tích âm tiết/trọng �
                         <div class="leading-relaxed">${formatMarkdown(feedback)}</div>
                     `;
                 } catch (err) {
-                    box.innerHTML = `<p class="text-xs text-emerald-300">Bạn đã đọc: "${spoken}" (Độ chính xác nhận diện: ${confidence}%).</p>`;
+                    box.innerHTML = `<p class="text-xs text-emerald-300">Bạn đã đọc: "${spoken}" (Độ rõ: ${confidence}%). Lỗi gọi AI chấm chi tiết: ${err.message}</p>`;
                 }
             };
 
@@ -2099,9 +1936,7 @@ Hãy chấm điểm phát âm trên thang 100%, phân tích âm tiết/trọng �
             const cleanTarget = item.sentence.toLowerCase().replace(/[.,!?;:'"]/g, '').split(/\s+/);
             const cleanUser = userVal.toLowerCase().replace(/[.,!?;:'"]/g, '').split(/\s+/);
             let matched = 0;
-            cleanTarget.forEach((word, i) => {
-                if (cleanUser[i] === word) matched++;
-            });
+            cleanTarget.forEach((word, i) => { if (cleanUser[i] === word) matched++; });
             const score = Math.round((matched / cleanTarget.length) * 100);
 
             box.classList.remove('hidden');
@@ -2141,7 +1976,7 @@ Trả về JSON thuần túy theo mảng sau:
   }
 ]`;
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const payload = {
                     contents: [{ parts: [{ text: prompt }] }],
                     generationConfig: { responseMimeType: "application/json" }
@@ -2151,7 +1986,7 @@ Trả về JSON thuần túy theo mảng sau:
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                const added = JSON.parse(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
+                const added = safeParseJsonArray(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
                 if (Array.isArray(added) && added.length > 0) {
                     LISTENING_EXERCISES = [...added, ...LISTENING_EXERCISES];
                     currentListeningIdx = 0;
@@ -2160,7 +1995,7 @@ Trả về JSON thuần túy theo mảng sau:
                     showToast(`Đã tạo thêm ${added.length} bài nghe chép chính tả mới!`, 'success');
                 }
             } catch (e) {
-                showToast('Không thể tạo thêm bài nghe lúc này.', 'error');
+                showToast(`Lỗi tạo bài nghe: ${e.message}`, 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Tạo 5 câu mới`;
@@ -2168,7 +2003,6 @@ Trả về JSON thuần túy theo mảng sau:
             }
         }
 
-        // Human-AI Speaking Roleplay & Examiner Grader
         function getFilteredSpeakingQuestions() {
             const mode = document.getElementById('speakingModeSelect').value;
             return SPEAKING_QUESTION_BANK.filter(item => {
@@ -2212,9 +2046,7 @@ Trả về JSON thuần túy theo mảng sau:
         function selectSpeakingQuestionFromBank(idxStr) {
             const list = getFilteredSpeakingQuestions();
             const idx = parseInt(idxStr, 10);
-            if (list[idx]) {
-                startSpeakingWithQuestion(list[idx]);
-            }
+            if (list[idx]) startSpeakingWithQuestion(list[idx]);
         }
 
         function pickRandomSpeakingQuestion() {
@@ -2269,7 +2101,7 @@ Trả về JSON thuần túy theo mảng sau:
   }
 ]`;
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const payload = {
                     contents: [{ parts: [{ text: prompt }] }],
                     generationConfig: { responseMimeType: "application/json" }
@@ -2279,14 +2111,14 @@ Trả về JSON thuần túy theo mảng sau:
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload)
                 });
-                const added = JSON.parse(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
+                const added = safeParseJsonArray(result?.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
                 if (Array.isArray(added) && added.length > 0) {
                     SPEAKING_QUESTION_BANK = [...added, ...SPEAKING_QUESTION_BANK];
                     filterSpeakingQuestions();
                     showToast(`Đã bổ sung ${added.length} câu hỏi Speaking mới!`, 'success');
                 }
             } catch (e) {
-                showToast('Không thể tạo thêm câu hỏi Speaking lúc này.', 'error');
+                showToast(`Lỗi tạo câu hỏi Speaking: ${e.message}`, 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> +5 câu AI`;
@@ -2314,8 +2146,7 @@ Trả về JSON thuần túy theo mảng sau:
             showToast('Đang thu âm câu trả lời tiếng Anh của bạn...', 'info');
 
             speechRecognizer.onresult = function(event) {
-                const transcript = event.results[0][0].transcript;
-                document.getElementById('speakingTextInput').value = transcript;
+                document.getElementById('speakingTextInput').value = event.results[0][0].transcript;
                 submitSpeakingTurn();
             };
             speechRecognizer.onend = function() {
@@ -2370,12 +2201,12 @@ Câu trả lời của thí sinh: "${answer}"
 
 Hãy phản hồi bằng tiếng Việt kèm tiếng Anh chuẩn xác gồm 4 phần:
 1. **Ước lượng Band điểm Speaking (0–9.0)** theo 4 tiêu chí (Fluency & Coherence, Lexical Resource, Grammatical Range, Pronunciation).
-2. **Sửa lỗi ngữ pháp & từ vựng** trong câu trả lời của thí sinh (nếu còn đơn giản hoặc sai thì).
+2. **Sửa lỗi ngữ pháp & từ vựng** trong câu trả lời của thí sinh.
 3. **Câu trả lời mẫu nâng cấp chuẩn Band 8.0+ (Sample Answer)** tự nhiên, giàu Collocations.
 4. **1 Câu hỏi nối tiếp (Follow-up Question)** bằng tiếng Anh để tiếp tục hội thoại.`;
 
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const result = await fetchWithBackoff(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -2399,7 +2230,7 @@ Hãy phản hồi bằng tiếng Việt kèm tiếng Anh chuẩn xác gồm 4 ph
                 feed.scrollTop = feed.scrollHeight;
             } catch (e) {
                 const loadEl = document.getElementById(loadId);
-                if (loadEl) loadEl.innerHTML = `<p class="text-xs text-rose-300">Không thể chấm điểm lúc này. Vui lòng thử lại.</p>`;
+                if (loadEl) loadEl.innerHTML = `<p class="text-xs text-rose-300">Lỗi chấm điểm: ${e.message}</p>`;
             } finally {
                 btn.disabled = false;
             }
@@ -2417,13 +2248,8 @@ Hãy phản hồi bằng tiếng Việt kèm tiếng Anh chuẩn xác gồm 4 ph
                 ? WRITING_PROMPT_BANK
                 : WRITING_PROMPT_BANK.filter(w => w.type === type);
 
-            select.innerHTML = filtered.map((item, i) => `
-                <option value="${i}">${item.title}</option>
-            `).join('');
-
-            if (filtered[0]) {
-                document.getElementById('writingTopicInput').value = filtered[0].prompt;
-            }
+            select.innerHTML = filtered.map((item, i) => `<option value="${i}">${item.title}</option>`).join('');
+            if (filtered[0]) document.getElementById('writingTopicInput').value = filtered[0].prompt;
         }
 
         function selectWritingPreset(idxStr) {
@@ -2474,12 +2300,11 @@ Hãy phản hồi bằng tiếng Việt kèm tiếng Anh chuẩn xác gồm 4 ph
 Chỉ trả về duy nhất nội dung đề bài bằng tiếng Anh chuẩn xác, không giải thích thêm.`;
 
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-                const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const result = await fetchWithBackoff(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const newTopic = result?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
                 if (newTopic) {
@@ -2493,7 +2318,7 @@ Chỉ trả về duy nhất nội dung đề bài bằng tiếng Anh chuẩn xá
                     showToast('Đã tạo đề bài IELTS Writing mới toanh!', 'success');
                 }
             } catch (e) {
-                showToast('Không thể tạo đề mới lúc này.', 'error');
+                showToast(`Lỗi tạo đề: ${e.message}`, 'error');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Tạo đề Writing mới`;
@@ -2511,7 +2336,7 @@ Chỉ trả về duy nhất nội dung đề bài bằng tiếng Anh chuẩn xá
 
             const prompt = `Bạn là giáo viên luyện thi IELTS Writing 8.5. Học viên đang chuẩn bị viết đề bài sau:
 "${topic}"
-Hãy lập nhanh một **Dàn ý chi tiết (Outline) & Bộ từ vựng ăn điểm Band 8.0** bằng tiếng Việt kèm cụm từ tiếng Anh để giúp người mất gốc/trung cấp dễ dàng bắt tay vào viết bài:
+Hãy lập nhanh một **Dàn ý chi tiết (Outline) & Bộ từ vựng ăn điểm Band 8.0** bằng tiếng Việt kèm cụm từ tiếng Anh:
 1. Mở bài (Paraphrase đề + Thesis statement).
 2. Thân bài 1 (Luận điểm chính + Giải thích + Ví dụ).
 3. Thân bài 2 (Luận điểm 2 + Giải thích + Ví dụ).
@@ -2519,18 +2344,17 @@ Hãy lập nhanh một **Dàn ý chi tiết (Outline) & Bộ từ vựng ăn đi
 5. 8 Collocations & Từ vựng C1 đắt giá nhất cho đề này (kèm nghĩa tiếng Việt).`;
 
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-                const payload = { contents: [{ parts: [{ text: prompt }] }] };
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const result = await fetchWithBackoff(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
                 const guide = result?.candidates?.[0]?.content?.parts?.[0]?.text || "";
                 out.innerHTML = `<div class="space-y-2">${formatMarkdown(guide)}</div>`;
                 showToast('Đã tạo dàn ý chi tiết & từ vựng Band 8.0!', 'success');
             } catch (e) {
-                showToast('Không thể tạo dàn ý lúc này.', 'error');
+                out.innerHTML = `<p class="text-xs text-rose-300">Lỗi lập dàn ý: ${e.message}</p>`;
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Gợi ý dàn ý & Từ vựng 8.0`;
@@ -2578,7 +2402,7 @@ Hãy chấm điểm và chữa bài cực kỳ chi tiết bằng tiếng Việt 
             }
 
             try {
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+                const apiUrl = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=$){apiKey}`;
                 const result = await fetchWithBackoff(apiUrl, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -2588,7 +2412,7 @@ Hãy chấm điểm và chữa bài cực kỳ chi tiết bằng tiếng Việt 
                 out.innerHTML = `<div class="space-y-2 leading-relaxed">${formatMarkdown(report)}</div>`;
                 showToast('Đã hoàn thành báo cáo chấm điểm IELTS Writing!', 'success');
             } catch (e) {
-                out.innerHTML = `<p class="text-xs text-rose-300">Không thể chấm bài lúc này. Vui lòng thử lại.</p>`;
+                out.innerHTML = `<p class="text-xs text-rose-300">Lỗi chấm bài: ${e.message}</p>`;
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = `<i data-lucide="award" class="w-4 h-4"></i> Chấm Điểm Chi Tiết & Viết Lại Chuẩn Band 8.0+`;
