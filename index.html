@@ -12618,6 +12618,75 @@ Trả về JSON thuần: {"b55":"...","b70":"...","b80":"..."}`, ch => { acc += 
             };
         }
 
+    
+        // =========================================================================
+        // UPGRADE V7.4: IPHONE SAFARI ANTI-ROBOTIC VOICE ENGINE (BLACKLIST NOVELTY + KEEP NEURAL PITCH 1.0)
+        // =========================================================================
+        const IOS_ROBOT_BLACKLIST = /albert|bad news|bahh|bells|boing|bubbles|cellos|eddy|flo\b|fred|good news|grandma|grandpa|jester|junior|kathy|organ|ralph|reed|rocko|sandy|shelley|superstar|trinoids|whisper|wobble|zarvox/i;
+        const _isAppleIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        const _v73PickVoice = pickVoiceForRole;
+        pickVoiceForRole = function(role, accent) {
+            if (!('speechSynthesis' in window)) return null;
+            const acc = accent || currentAccent || 'UK';
+            // Respect explicit user custom voice choice first
+            const prefName = role === 'female' ? safeGet(VOICE_PREF_F_KEY, '') : (role === 'male' || role === 'male_deep') ? safeGet(VOICE_PREF_M_KEY, '') : '';
+            const allVoices = (window.speechSynthesis.getVoices() || []).filter(v => !_ttsBrokenVoices.has(v.name) && !IOS_ROBOT_BLACKLIST.test(v.name));
+            if (prefName) {
+                const hit = allVoices.find(v => v.name === prefName);
+                if (hit) return hit;
+            }
+            if (!allVoices.length) return _v73PickVoice(role, acc);
+
+            const langPrefix = acc === 'US' ? 'en-us' : 'en-gb';
+            let pool = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+            if (pool.length < 2) pool = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            if (!pool.length) return null;
+
+            const appleScore = n => {
+                if (/premium|enhanced|siri|online \(natural\)|neural/i.test(n)) return 6;
+                if (/google uk english|google us english/i.test(n)) return 5;
+                if (/serena|martha|stephanie|daniel|arthur|jamie|oliver|samantha|ava|zoe|allison|evan|nathan|alex|karen|moira/i.test(n)) return 4;
+                return 1;
+            };
+            const isF = n => /serena|martha|stephanie|kate|samantha|ava|zoe|allison|karen|moira|tessa|fiona|female|aria|sonia|libby|jenny/i.test(n);
+            const isM = n => /daniel|arthur|jamie|oliver|alex|evan|nathan|aaron|male|ryan|guy|george/i.test(n);
+
+            const sorted = [...pool].sort((a, b) => appleScore(b.name) - appleScore(a.name));
+            const fList = sorted.filter(v => isF(v.name));
+            const mList = sorted.filter(v => isM(v.name));
+
+            if (role === 'female') return fList[0] || sorted[0];
+            if (role === 'male_deep') return mList[1] || mList[0] || sorted[Math.min(1, sorted.length - 1)];
+            if (role === 'male') return mList[0] || sorted[Math.min(1, sorted.length - 1)];
+            return sorted[0];
+        };
+
+        // On iOS Safari, forcing pitch != 1.0 downgrades Apple Neural voices to the tinny robotic synth!
+        // Keep pitch = 1.0 on iOS and use natural pauses + gentle rate so Apple's neural intonation stays crisp.
+        const _v73AnalyzeProsody = _analyzeNativeProsody;
+        _analyzeNativeProsody = function(phrase, role, baseRate, basePitch) {
+            const res = _v73AnalyzeProsody(phrase, role, baseRate, basePitch);
+            if (_isAppleIOS) {
+                res.pitch = 1.0;
+                res.rate = Math.max(0.86, Math.min(1.08, res.rate));
+            }
+            return res;
+        };
+
+        // Also filter out novelty robotic voices from the Free Voice Picker dropdown
+        const _v73PopulatePickers = populateFreeVoicePickers;
+        populateFreeVoicePickers = function() {
+            _v73PopulatePickers();
+            ['freeFemaleVoiceSel', 'freeMaleVoiceSel'].forEach(id => {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                Array.from(sel.options).forEach(opt => {
+                    if (opt.value && IOS_ROBOT_BLACKLIST.test(opt.value)) opt.remove();
+                });
+            });
+        };
+
     </script>
 </body>
 </html>
