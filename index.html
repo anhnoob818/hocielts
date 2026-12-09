@@ -1071,6 +1071,37 @@ main, .app-main, .tab-panel {
   }
 }
 
+    
+/* === UPGRADE V7.5: COLLAPSIBLE CARDS IN TỔNG ĐÀN === */
+#view-roadmap .card.road-collapsible > .road-collapse-head {
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  padding-right: 28px;
+}
+#view-roadmap .card.road-collapsible > .road-collapse-head::after {
+  content: "▾";
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  color: var(--gold);
+  opacity: 0.85;
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+#view-roadmap .card.road-collapsible.road-collapsed > .road-collapse-head::after {
+  transform: translateY(-50%) rotate(-90deg);
+}
+#view-roadmap .card.road-collapsible.road-collapsed > :not(.road-collapse-head) {
+  display: none !important;
+}
+#view-roadmap .card.road-collapsible.road-collapsed {
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
     </style>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12686,6 +12717,178 @@ Trả về JSON thuần: {"b55":"...","b70":"...","b80":"..."}`, ch => { acc += 
                 });
             });
         };
+
+    
+        // =========================================================================
+        // UPGRADE V7.5: TRUE 0ms INSTANT IOS SPEAK (HUMAN NEURAL VOICE) + COLLAPSIBLE TỔNG ĐÀN
+        // =========================================================================
+
+        // (A) Override stopAllTts so we NEVER call synth.cancel() when idle (fixes 400-900ms iOS Safari delay!)
+        stopAllTts = function() {
+            _ttsSessionId++;
+            if (_ttsChunkTimer) { clearTimeout(_ttsChunkTimer); _ttsChunkTimer = null; }
+            if (_ttsWatchdogTimer) { clearTimeout(_ttsWatchdogTimer); _ttsWatchdogTimer = null; }
+            if (_ttsKeepAliveInt) { clearInterval(_ttsKeepAliveInt); _ttsKeepAliveInt = null; }
+            window._ttsActiveUtterance = null;
+            if ('speechSynthesis' in window) {
+                const s = window.speechSynthesis;
+                if (s.speaking || s.pending) {
+                    try { s.cancel(); } catch(e) {}
+                }
+            }
+        };
+
+        // On iOS Safari: strictly prefer Premium / Enhanced / Siri voices; NEVER force a robotic Compact voice!
+        const _v74PickVoice = pickVoiceForRole;
+        pickVoiceForRole = function(role, accent) {
+            if (!('speechSynthesis' in window)) return null;
+            const acc = accent || currentAccent || 'UK';
+            const prefName = role === 'female' ? safeGet(VOICE_PREF_F_KEY, '') : (role === 'male' || role === 'male_deep') ? safeGet(VOICE_PREF_M_KEY, '') : '';
+            const allVoices = (window.speechSynthesis.getVoices() || []).filter(v => !_ttsBrokenVoices.has(v.name) && !IOS_ROBOT_BLACKLIST.test(v.name));
+            if (prefName) {
+                const hit = allVoices.find(v => v.name === prefName);
+                if (hit) return hit;
+            }
+            if (_isAppleIOS) {
+                const langPrefix = acc === 'US' ? 'en-us' : 'en-gb';
+                const langPool = allVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith(langPrefix));
+                // Check for true Apple Premium / Enhanced / Siri voices first
+                const hiQual = langPool.filter(v => /premium|enhanced|siri/i.test((v.name || '') + ' ' + (v.voiceURI || '')));
+                if (hiQual.length) {
+                    const isF = n => /ava|zoe|allison|samantha|serena|martha|stephanie|kate|karen|moira|nicky|female/i.test(n);
+                    const isM = n => /evan|nathan|daniel|arthur|jamie|oliver|alex|aaron|male/i.test(n);
+                    const fHi = hiQual.filter(v => isF(v.name));
+                    const mHi = hiQual.filter(v => isM(v.name));
+                    if (role === 'female') return fHi[0] || hiQual[0];
+                    if (role === 'male' || role === 'male_deep') return mHi[0] || hiQual[Math.min(1, hiQual.length - 1)];
+                    return hiQual[0];
+                }
+                // If no Premium/Enhanced voice is installed yet, return null for primary role so iOS uses its
+                // best native system default voice (much more human than forced compact voices!)
+                if (role === 'female' || role === 'narrator') return null;
+                const decentM = langPool.find(v => /daniel|arthur|aaron|alex|evan|nathan/i.test(v.name));
+                return decentM || null;
+            }
+            return _v74PickVoice(role, acc);
+        };
+
+        // True 0ms iOS Instant Speak: NO sub-chunk splitting on iOS (Apple's full-sentence neural engine sounds way more human & has 0ms pause!)
+        const _v74SpeakExpressive = speakExpressiveChunks;
+        speakExpressiveChunks = function(rawLine, baseRate = 1.0, forcedAcc = null, onComplete = null, cancelFirst = true) {
+            if (!('speechSynthesis' in window)) { if (onComplete) onComplete(); return; }
+            if (!_isAppleIOS) {
+                return _v74SpeakExpressive(rawLine, baseRate, forcedAcc, onComplete, cancelFirst);
+            }
+            // Fast-path for iPhone Safari (0ms response, full-sentence Apple neural prosody)
+            const synth = window.speechSynthesis;
+            if (cancelFirst) {
+                stopAllTts();
+            } else {
+                if (_ttsChunkTimer) { clearTimeout(_ttsChunkTimer); _ttsChunkTimer = null; }
+                if (_ttsWatchdogTimer) { clearTimeout(_ttsWatchdogTimer); _ttsWatchdogTimer = null; }
+            }
+            const mySession = _ttsSessionId;
+            const acc = forcedAcc || currentAccent || 'UK';
+            const { role, text } = parseSpeakerAndText(rawLine);
+            const cleanText = (text || '').trim();
+            if (!cleanText) { if (onComplete) onComplete(); return; }
+
+            const u = new SpeechSynthesisUtterance(cleanText);
+            window._ttsActiveUtterance = u;
+            u.lang = acc === 'US' ? 'en-US' : 'en-GB';
+            const v = pickVoiceForRole(role, acc);
+            if (v) u.voice = v;
+            u.pitch = 1.0; // Never degrade Apple neural voice!
+            u.rate = Math.max(0.82, Math.min(1.18, baseRate * (role === 'narrator' ? 0.96 : 0.99)));
+
+            let done = false;
+            const finish = () => {
+                if (done || mySession !== _ttsSessionId) return;
+                done = true;
+                if (_ttsWatchdogTimer) { clearTimeout(_ttsWatchdogTimer); _ttsWatchdogTimer = null; }
+                if (onComplete) {
+                    _ttsChunkTimer = setTimeout(onComplete, 220);
+                }
+            };
+            u.onend = finish;
+            u.onerror = (ev) => {
+                if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
+                finish();
+            };
+            const maxMs = Math.max(8000, Math.round((cleanText.length * 135) / Math.max(0.75, u.rate)) + 3500);
+            _ttsWatchdogTimer = setTimeout(finish, maxMs);
+            try { synth.speak(u); } catch(e) { finish(); }
+        };
+
+        // (B) Collapsible Cards in Tổng Đàn (#view-roadmap) — Tap any card title to collapse/expand!
+        const ROAD_COLLAPSE_KEY = 'ielts_road_collapsed_v1';
+        function _getRoadCollapseMap() {
+            try { return JSON.parse(safeGet(ROAD_COLLAPSE_KEY, '{}') || '{}') || {}; } catch(e) { return {}; }
+        }
+        function _saveRoadCollapseMap(map) {
+            safeSet(ROAD_COLLAPSE_KEY, JSON.stringify(map));
+        }
+
+        function initRoadmapCollapsibleCards() {
+            const road = document.getElementById('view-roadmap');
+            if (!road) return;
+            const map = _getRoadCollapseMap();
+            const cards = road.querySelectorAll('.card');
+            cards.forEach((card, idx) => {
+                if (card.dataset.roadCollapseInit) return;
+                // Find the header/title element (first direct child)
+                const head = card.firstElementChild;
+                if (!head || card.children.length < 2) return;
+                const cid = card.id || ('road_card_' + idx);
+                card.dataset.roadCollapseId = cid;
+                card.dataset.roadCollapseInit = '1';
+                card.classList.add('road-collapsible');
+                head.classList.add('road-collapse-head');
+                head.title = 'Chạm vào tiêu đề để thu gọn / mở rộng';
+
+                if (map[cid]) card.classList.add('road-collapsed');
+
+                head.addEventListener('click', (e) => {
+                    // Don't collapse when tapping an interactive button/input/select inside the header
+                    if (e.target.closest('button, a, input, select, textarea, label')) return;
+                    const isCol = card.classList.toggle('road-collapsed');
+                    const cur = _getRoadCollapseMap();
+                    cur[cid] = isCol;
+                    _saveRoadCollapseMap(cur);
+                });
+            });
+
+            // Add a sleek "↕ Thu gọn / Mở hết" toggle bar at top of Tổng Đàn dashboard
+            const dash = document.getElementById('panel-road-dash') || road;
+            if (dash && !document.getElementById('roadCollapseAllBar')) {
+                const bar = document.createElement('div');
+                bar.id = 'roadCollapseAllBar';
+                bar.className = 'row-between';
+                bar.style.cssText = 'padding:0 2px;margin-bottom:-4px;';
+                bar.innerHTML = `
+                    <span class="muted-xs" style="font-size:11px;">💡 Chạm vào tiêu đề từng mục bên dưới để thu gọn</span>
+                    <button class="btn btn-xs" onclick="toggleAllRoadmapCards()">↕ Thu gọn / Mở hết</button>
+                `;
+                dash.prepend(bar);
+            }
+        }
+
+        function toggleAllRoadmapCards() {
+            const cards = Array.from(document.querySelectorAll('#view-roadmap .card.road-collapsible'));
+            if (!cards.length) return;
+            const anyOpen = cards.some(c => !c.classList.contains('road-collapsed'));
+            const map = _getRoadCollapseMap();
+            cards.forEach(c => {
+                c.classList.toggle('road-collapsed', anyOpen);
+                if (c.dataset.roadCollapseId) map[c.dataset.roadCollapseId] = anyOpen;
+            });
+            _saveRoadCollapseMap(map);
+            showToast(anyOpen ? 'Đã thu gọn tất cả các mục Tổng Đàn!' : 'Đã mở rộng tất cả các mục Tổng Đàn!', 'gold');
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(initRoadmapCollapsibleCards, 120);
+        });
 
     </script>
 </body>
