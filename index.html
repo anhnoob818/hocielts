@@ -939,6 +939,138 @@ ins.diff-ins {
   background: var(--surface-2); display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
 
+    
+/* === UPGRADE V7.2: IPHONE 15 PRO MAX (430x932pt • DYNAMIC ISLAND • 120Hz PROMOTION • 1-HAND ERGONOMICS) === */
+html, body {
+  overscroll-behavior-y: contain;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+button, a, input, select, textarea, .tap, .cbt-radio-opt, .ipa-tile, .colloc-chip {
+  touch-action: manipulation;
+}
+input, select, textarea {
+  font-size: 16px !important; /* Strict anti-zoom lock on iPhone Safari */
+}
+.topbar, header, .pro-cbt-header {
+  padding-top: max(12px, env(safe-area-inset-top)) !important;
+}
+#pro-ob-modal {
+  padding-top: max(14px, env(safe-area-inset-top)) !important;
+  padding-bottom: max(28px, env(safe-area-inset-bottom)) !important;
+}
+main, .app-main, .tab-panel {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* iPhone 15 Pro Max (<= 460px viewport width) Dedicated Layout */
+@media (max-width: 520px) {
+  body {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+  .btn:not(.btn-xs):not(.btn-icon) {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .cbt-radio-opt {
+    min-height: 44px;
+    padding: 10px 12px;
+  }
+  .cbt-num-pill {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
+  }
+  .yp-skill-tab {
+    min-height: 38px;
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+  /* Eliminate cramped nested double-scrollbars on iPhone in Placement Test */
+  #pro-ob-modal .wrt-eval-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+  #pro-ob-modal .wrt-eval-grid > .card-sub {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+  /* Turn YouPass CBT vertical left rail into a compact top horizontal bar on iPhone so passage gets 100% width */
+  .cbt-body-wrap {
+    flex-direction: column !important;
+  }
+  .cbt-tool-rail {
+    flex-direction: row !important;
+    width: 100% !important;
+    padding: 6px 8px !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--border) !important;
+    justify-content: space-around !important;
+    overflow-x: auto;
+  }
+  .cbt-rail-btn {
+    flex-direction: row !important;
+    gap: 5px !important;
+    padding: 6px 10px !important;
+    width: auto !important;
+    min-height: 36px;
+  }
+  .cbt-rail-btn br { display: none; }
+  .pro-cbt-split {
+    flex-direction: column !important;
+  }
+  .pro-cbt-pane {
+    width: 100% !important;
+    flex: 1 1 50% !important;
+  }
+  .cbt-gap-input {
+    width: min(210px, 82%) !important;
+    min-height: 40px;
+  }
+  /* Thumb-friendly 5-column IPA grid on 430px iPhone 15 Pro Max */
+  .ipa-grid {
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 6px !important;
+  }
+  .ipa-tile {
+    min-height: 52px;
+    padding: 8px 2px;
+  }
+  /* Prevent Floating Study Buddy & Music Dock from crowding bottom dock */
+  #persistentMediaDock {
+    left: 10px !important;
+    right: 68px !important;
+    width: auto !important;
+    max-width: calc(100vw - 78px) !important;
+    bottom: calc(80px + max(10px, env(safe-area-inset-bottom))) !important;
+  }
+  #pro-study-buddy {
+    right: 12px !important;
+    bottom: calc(80px + max(10px, env(safe-area-inset-bottom))) !important;
+    width: 48px !important;
+    height: 48px !important;
+  }
+  /* Compact grid-4 & dispatcher cards */
+  .dispatcher-mission {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+  .dispatcher-mission .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  /* Hide bottom dock cleanly while iOS virtual keyboard is open */
+  body.ios-kbd-open nav,
+  body.ios-kbd-open .bottom-nav,
+  body.ios-kbd-open #pro-study-buddy,
+  body.ios-kbd-open #persistentMediaDock {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateY(24px) !important;
+  }
+}
+
     </style>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1467,7 +1599,8 @@ ins.diff-ins {
             <div class="stack-sm">
                 <span class="label-xs">Chọn nhanh Model (tránh gõ sai)</span>
                 <div class="scroll-x">
-                    <button type="button" onclick="applyModelPreset('https://api.groq.com/openai/v1', 'llama-3.1-8b-instant')" class="btn btn-sm shrink-0">Groq 8B Nhanh</button>
+                    <button type="button" onclick="applyGeminiFreePreset()" class="btn btn-sm btn-jade shrink-0">🆓 Gemini 2.5 (Miễn phí)</button>
+                    <button type="button" onclick="applyModelPreset('https://api.groq.com/openai/v1', 'llama-3.1-8b-instant')" class="btn btn-sm shrink-0">🆓 Groq 8B Nhanh</button>
                     <button type="button" onclick="applyModelPreset('https://api.groq.com/openai/v1', 'qwen/qwen3-32b')" class="btn btn-sm shrink-0">Groq Qwen3 32B</button>
                     <button type="button" onclick="applyModelPreset('https://api.groq.com/openai/v1', 'meta-llama/llama-4-scout-17b-16e-instruct')" class="btn btn-sm shrink-0">Groq Đọc Ảnh</button>
                     <button type="button" onclick="applyModelPreset('https://my-ai-proxy.anhnoob818.workers.dev/v1', 'gpt-6.1-sol')" class="btn btn-sm shrink-0">Worker Proxy</button>
@@ -1489,6 +1622,33 @@ ins.diff-ins {
                     <button type="button" onclick="toggleApiKeyVisibility()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;">
                         <i data-lucide="eye" style="width:16px;height:16px;"></i>
                     </button>
+                </div>
+                <div class="card-sub stack-sm" style="padding:10px;border-color:rgba(34,197,139,0.35);margin-top:4px;">
+                    <div style="font-size:12px;font-weight:800;color:var(--jade);">🆓 100% API Key Miễn Phí (0đ • Không cần thẻ ngân hàng)</div>
+                    <div class="row" style="gap:6px;flex-wrap:wrap;">
+                        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="btn btn-xs btn-jade">🔑 Lấy Gemini Key Miễn Phí (AIza...)</a>
+                        <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="btn btn-xs btn-gold">⚡ Lấy Groq Key Miễn Phí (gsk_...)</a>
+                    </div>
+                    <div class="muted-xs" style="font-size:11px;">• <strong>Gemini Free (AIza...):</strong> Mở khóa cả AI chấm bài + <strong>Tải Audio Phòng Thu 1 File (giọng diễn viên thật)</strong>.<br>• <strong>Groq Free (gsk_...):</strong> Tốc độ siêu nhanh cho Gia sư, Writing Diff & Speaking.</div>
+                </div>
+
+                <div class="card-sub stack-sm" style="padding:10px;border-color:rgba(223,177,75,0.35);margin-top:4px;">
+                    <div class="row-between">
+                        <span style="font-size:12px;font-weight:800;color:var(--gold);">🎙️ Chọn Giọng Đọc Tự Nhiên Miễn Phí (0 cần API Key)</span>
+                        <button type="button" class="btn btn-xs" onclick="populateFreeVoicePickers()">↻ Nạp giọng</button>
+                    </div>
+                    <div class="grid-2" style="gap:6px;">
+                        <div>
+                            <label class="label-xs">Giọng Nữ (Jenny / Maya)</label>
+                            <select id="freeFemaleVoiceSel" onchange="saveCustomVoicePrefs()"></select>
+                        </div>
+                        <div>
+                            <label class="label-xs">Giọng Nam (Agent / Ben)</label>
+                            <select id="freeMaleVoiceSel" onchange="saveCustomVoicePrefs()"></select>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-xs btn-gold" onclick="testCustomVoiceDialogue()">🔊 Nghe thử hội thoại 2 giọng bản xứ</button>
+                    <div class="muted-xs" style="font-size:11px;">💡 <strong>Mẹo hay nhất (0đ):</strong> Mở app trên <strong>Microsoft Edge</strong> để có sẵn miễn phí 10+ giọng <em>Online (Natural)</em> như <strong>Sonia, Ryan, Libby, Aria</strong> nghe tự nhiên như người thật!</div>
                 </div>
 
                 <label class="label-xs">Model ID</label>
@@ -10170,19 +10330,18 @@ Return ONLY valid raw JSON (no markdown asterisks):
             if (pool.length < 2) pool = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
             if (!pool.length) return null;
 
-            // Prefer LOCAL voices first to avoid Chrome cloud-voice 10-12 line silent quota hangs!
-            const localPool = pool.filter(v => v.localService);
-            const activePool = localPool.length >= 2 ? localPool : (localPool.length === 1 && role === 'narrator' ? localPool : pool);
-
-            const isFemaleName = n => /female|samantha|victoria|karen|moira|serena|martha|kate|tessa|fiona|susan|zira|hazel|aria|jenny|libby|sonia|ava|allison|google uk english female/i.test(n);
+            // Restore natural Google / Neural / Enhanced voices FIRST (zero-freeze engine handles stability!)
+            const isFemaleName = n => /female|samantha|victoria|karen|moira|serena|martha|kate|tessa|fiona|susan|zira|hazel|aria|jenny|libby|sonia|ava|allison|google uk english female|google us english/i.test(n);
             const isMaleName   = n => /male|daniel|alex|arthur|oliver|george|david|mark|ryan|guy|thomas|aaron|fred|james|richard|google uk english male/i.test(n);
-            const isHighQual   = n => /natural|neural|enhanced|premium|samantha|daniel|martha|serena|aria|jenny|ryan|libby|sonia|george|hazel|zira|david/i.test(n);
+            const voiceScore   = n => {
+                if (/online \(natural\)|neural|enhanced|premium/i.test(n)) return 5;
+                if (/google uk english|google us english/i.test(n)) return 4;
+                if (/samantha|daniel|martha|serena|arthur|karen|moira|aria|sonia|libby|ryan|jenny/i.test(n)) return 3;
+                if (/zira|david|mark|george|hazel|susan/i.test(n)) return 1;
+                return 2;
+            };
 
-            const sorted = [...activePool].sort((a, b) => {
-                const locDiff = (b.localService ? 2 : 0) - (a.localService ? 2 : 0);
-                const qualDiff = (isHighQual(b.name) ? 1 : 0) - (isHighQual(a.name) ? 1 : 0);
-                return (locDiff + qualDiff);
-            });
+            const sorted = [...pool].sort((a, b) => voiceScore(b.name) - voiceScore(a.name));
             const females = sorted.filter(v => isFemaleName(v.name));
             const males   = sorted.filter(v => isMaleName(v.name));
 
@@ -10207,7 +10366,52 @@ Return ONLY valid raw JSON (no markdown asterisks):
             return { speaker: m[1].trim(), role, text: m[2].trim() };
         }
 
-        // Split into natural prosodic chunks with session token, GC guard, local-voice priority & watchdog recovery
+        // Meaning-Driven Native Conversational Prosody Engine (intonation, stress, breath pauses & speaker turn-taking)
+        let _lastSpokenSpeaker = '';
+
+        function _analyzeNativeProsody(phrase, role, baseRate, basePitch) {
+            const p = phrase.trim();
+            const low = p.toLowerCase();
+            let pitch = basePitch;
+            let rate = baseRate;
+            let pauseAfter = 160;
+
+            const isYesNoQ = p.endsWith('?') && /^(do|does|did|is|are|was|were|can|could|would|will|have|has|should|may|might)\b/i.test(p);
+            const isWhQ = p.endsWith('?') && !isYesNoQ;
+            const isExcl = p.endsWith('!') || /^(oh|hi|hello|great|lovely|brilliant|wonderful|sure|of course|thanks|thank you|right|absolutely)\b/i.test(p);
+            const isContrastOrThink = /^(actually|well|sorry|wait|hmm|um|however|though|on the other hand|to be honest|actually,|well,|sorry,)\b/i.test(p);
+            const hasKeyNumbers = /\b(\d{2,}|£\d|\$\d|\d+(?:th|st|nd|rd)\b|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i.test(low);
+
+            if (isYesNoQ) {
+                pitch += 0.08; rate *= 1.03; pauseAfter = 280;
+            } else if (isWhQ) {
+                pitch += 0.04; rate *= 1.01; pauseAfter = 260;
+            } else if (isExcl) {
+                pitch += 0.06; rate *= 1.04; pauseAfter = 210;
+            } else if (isContrastOrThink) {
+                pitch -= 0.04; rate *= 0.94; pauseAfter = 240;
+            } else if (hasKeyNumbers) {
+                // Slightly slower, crisp articulation on IELTS numbers/dates/prices
+                rate *= 0.93; pauseAfter = 220;
+            } else if (p.endsWith('.')) {
+                // Natural gentle falling cadence at end of statements
+                pitch -= 0.02; pauseAfter = 200;
+            } else {
+                // Mid-sentence breath pause at comma / dash
+                pauseAfter = 110;
+            }
+
+            if (role === 'narrator') {
+                rate *= 0.96;
+                pauseAfter += 40;
+            }
+            return {
+                pitch: Math.max(0.78, Math.min(1.28, pitch)),
+                rate: Math.max(0.75, Math.min(1.32, rate)),
+                pauseAfter
+            };
+        }
+
         function speakExpressiveChunks(rawLine, baseRate = 1.0, forcedAcc = null, onComplete = null, cancelFirst = true) {
             if (!('speechSynthesis' in window)) { if (onComplete) onComplete(); return; }
             const synth = window.speechSynthesis;
@@ -10221,16 +10425,24 @@ Return ONLY valid raw JSON (no markdown asterisks):
             try { synth.resume(); } catch(e) {}
 
             const acc = forcedAcc || currentAccent || 'UK';
-            const { role, text } = parseSpeakerAndText(rawLine);
-            const basePitch = role === 'female' ? 1.13 : role === 'male_deep' ? 0.85 : role === 'male' ? 0.92 : 1.0;
-            const roleRate  = role === 'narrator' ? baseRate * 0.96 : role === 'female' ? baseRate * 1.02 : baseRate * 0.99;
+            const { speaker, role, text } = parseSpeakerAndText(rawLine);
+            const speakerChanged = _lastSpokenSpeaker && _lastSpokenSpeaker !== speaker;
+            _lastSpokenSpeaker = speaker;
 
-            // Keep chunks medium-length (not too tiny, not >180 chars) so prosody flows smoothly without flooding synth
+            const basePitch = role === 'female' ? 1.04 : role === 'male_deep' ? 0.90 : role === 'male' ? 0.95 : 1.0;
+            const roleRate  = role === 'narrator' ? baseRate * 0.95 : role === 'female' ? baseRate * 1.01 : baseRate * 0.98;
+
+            // Split ONLY at natural conversational breath boundaries (sentences, em-dashes, or discourse markers)
             const rawChunks = text.split(/(?<=[.!?;—])\s+/).map(c => c.trim()).filter(Boolean);
             const chunks = [];
             for (const rc of rawChunks) {
-                if (rc.length > 165) {
-                    rc.split(/(?<=,)\s+(?=.{22,})/).forEach(sub => { if (sub.trim()) chunks.push(sub.trim()); });
+                // Split after natural conversational openers ("Well,", "Actually,", "Oh,", "Sorry,") so there's a real human breath
+                const disc = rc.match(/^((?:Well|Actually|Oh|Sorry|Right|Sure|Hmm|Honestly|Interestingly|However|Wait),\s+)(.{14,})$/i);
+                if (disc) {
+                    chunks.push(disc[1].trim());
+                    chunks.push(disc[2].trim());
+                } else if (rc.length > 155) {
+                    rc.split(/(?<=,)\s+(?=.{24,})/).forEach(sub => { if (sub.trim()) chunks.push(sub.trim()); });
                 } else {
                     chunks.push(rc);
                 }
@@ -10247,15 +10459,14 @@ Return ONLY valid raw JSON (no markdown asterisks):
                 }
                 const phrase = chunks[idx];
                 const voice = retryWithFallback ? null : pickVoiceForRole(role, acc);
+                const prosody = _analyzeNativeProsody(phrase, role, roleRate, basePitch);
+
                 const u = new SpeechSynthesisUtterance(phrase);
                 window._ttsActiveUtterance = u; // Prevent GC mid-speech!
                 u.lang = acc === 'US' ? 'en-US' : 'en-GB';
                 if (voice) u.voice = voice;
-
-                const isQ = phrase.endsWith('?');
-                const isEx = phrase.endsWith('!');
-                u.pitch = Math.max(0.75, Math.min(1.38, basePitch + (isQ ? 0.09 : isEx ? 0.05 : (idx % 2 === 0 ? -0.02 : 0.02))));
-                u.rate  = Math.max(0.72, Math.min(1.38, roleRate + (isQ ? 0.02 : 0)));
+                u.pitch = prosody.pitch;
+                u.rate  = prosody.rate;
 
                 let finished = false;
                 const finishChunk = () => {
@@ -10263,7 +10474,7 @@ Return ONLY valid raw JSON (no markdown asterisks):
                     finished = true;
                     if (_ttsWatchdogTimer) { clearTimeout(_ttsWatchdogTimer); _ttsWatchdogTimer = null; }
                     idx++;
-                    const pauseMs = phrase.endsWith('.') || phrase.endsWith('?') || phrase.endsWith('!') ? 150 : 75;
+                    const pauseMs = idx >= chunks.length ? 300 : prosody.pauseAfter;
                     _ttsChunkTimer = setTimeout(() => speakNext(false), pauseMs);
                 };
 
@@ -10283,7 +10494,6 @@ Return ONLY valid raw JSON (no markdown asterisks):
                     finishChunk();
                 };
 
-                // Watchdog: recover automatically if browser TTS ever hangs silently without firing onend
                 const maxMs = Math.max(7500, Math.round((phrase.length * 145) / Math.max(0.7, u.rate)) + 3000);
                 _ttsWatchdogTimer = setTimeout(() => {
                     if (finished || mySession !== _ttsSessionId) return;
@@ -10295,7 +10505,13 @@ Return ONLY valid raw JSON (no markdown asterisks):
                 _ensureTtsKeepAlive();
                 try { synth.speak(u); } catch(e) { finishChunk(); }
             };
-            speakNext(false);
+
+            // Add a natural 180ms conversational beat when a different speaker replies
+            if (!cancelFirst && speakerChanged) {
+                _ttsChunkTimer = setTimeout(() => speakNext(false), 180);
+            } else {
+                speakNext(false);
+            }
         }
 
         // Override speakSentenceNative, cbtV2SpeakCurrentLine & obFullSpeakCurrentLine to use Expressive Multi-Speaker Engine!
@@ -12169,6 +12385,238 @@ Trả về JSON thuần: {"b55":"...","b70":"...","b80":"..."}`, ch => { acc += 
             renderIpa44Grid();
             initGrammarLadder();
         });
+
+    
+        // =========================================================================
+        // UPGRADE V7.1: 100% FREE API KEY PRESET + ZERO-KEY NATURAL VOICE PICKER
+        // =========================================================================
+        const VOICE_PREF_F_KEY = 'ielts_custom_voice_female_v1';
+        const VOICE_PREF_M_KEY = 'ielts_custom_voice_male_v1';
+
+        function applyGeminiFreePreset() {
+            const p = document.getElementById('apiProtocolSelect');
+            const b = document.getElementById('customBaseUrlInput');
+            const m = document.getElementById('customModelInput');
+            if (p) p.value = 'gemini';
+            if (b) b.value = '';
+            if (m) m.value = 'gemini-2.5-flash';
+            showToast('Đã chọn cấu hình Google Gemini 2.5 Flash MIỄN PHÍ! Dán key AIza... từ Google AI Studio vào ô API Key.', 'jade');
+        }
+
+        function populateFreeVoicePickers() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = (window.speechSynthesis.getVoices() || []).filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+            const scoreV = n => {
+                if (/online \(natural\)|neural|enhanced|premium/i.test(n)) return 5;
+                if (/google uk english|google us english/i.test(n)) return 4;
+                if (/samantha|daniel|martha|serena|arthur|aria|sonia|libby|ryan|jenny/i.test(n)) return 3;
+                return 1;
+            };
+            const sorted = [...voices].sort((a, b) => scoreV(b.name) - scoreV(a.name));
+            const savedF = safeGet(VOICE_PREF_F_KEY, '');
+            const savedM = safeGet(VOICE_PREF_M_KEY, '');
+
+            const fillSel = (id, saved) => {
+                const sel = document.getElementById(id);
+                if (!sel) return;
+                sel.innerHTML = `<option value="">✨ Tự động chọn giọng tự nhiên nhất</option>` +
+                    sorted.map(v => {
+                        const star = scoreV(v.name) >= 4 ? '⭐ ' : '';
+                        return `<option value="${escapeHtml(v.name)}" ${v.name === saved ? 'selected' : ''}>${star}${escapeHtml(v.name)} (${v.lang})</option>`;
+                    }).join('');
+            };
+            fillSel('freeFemaleVoiceSel', savedF);
+            fillSel('freeMaleVoiceSel', savedM);
+        }
+
+        function saveCustomVoicePrefs() {
+            const f = document.getElementById('freeFemaleVoiceSel')?.value || '';
+            const m = document.getElementById('freeMaleVoiceSel')?.value || '';
+            safeSet(VOICE_PREF_F_KEY, f);
+            safeSet(VOICE_PREF_M_KEY, m);
+            showToast('Đã lưu cặp giọng đọc miễn phí của bạn!', 'jade');
+        }
+
+        function testCustomVoiceDialogue() {
+            speakExpressiveChunks("Agent: Good morning! Are you looking for student accommodation near campus?", 1.0, currentAccent, () => {
+                speakExpressiveChunks("Jenny: Oh, yes please! Actually, I'd love somewhere quiet, maybe from the 15th of June.", 1.0, currentAccent, null, false);
+            }, true);
+        }
+
+        // Hook user's chosen Free Voices into pickVoiceForRole
+        const _v70PickVoiceForRole = pickVoiceForRole;
+        pickVoiceForRole = function(role, accent) {
+            if ('speechSynthesis' in window) {
+                const voices = window.speechSynthesis.getVoices() || [];
+                const prefName = role === 'female' ? safeGet(VOICE_PREF_F_KEY, '') : (role === 'male' || role === 'male_deep') ? safeGet(VOICE_PREF_M_KEY, '') : '';
+                if (prefName) {
+                    const hit = voices.find(v => v.name === prefName && !_ttsBrokenVoices.has(v.name));
+                    if (hit) return hit;
+                }
+            }
+            return _v70PickVoiceForRole(role, accent);
+        };
+
+        // Guard synthesizeFullSectionTrack if user currently saved a Groq (gsk_) key
+        const _v70SynthFull = synthesizeFullSectionTrack;
+        synthesizeFullSectionTrack = async function(cacheKey, label, lines, accent = 'UK') {
+            const userKey = (safeGet('ielts_master_gemini_key', '') || apiKey || '').trim();
+            if (userKey && !userKey.startsWith('AIza')) {
+                showToast('Key hiện tại là Groq/OpenAI (không có TTS). Để tải Audio 1 File miễn phí, dán Gemini Key miễn phí (AIza...) từ Google AI Studio, hoặc nghe ngay bằng giọng miễn phí có sẵn!', 'gold');
+                return null;
+            }
+            return _v70SynthFull(cacheKey, label, lines, accent);
+        };
+
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.onvoiceschanged = populateFreeVoicePickers;
+        }
+        window.addEventListener('load', () => { setTimeout(populateFreeVoicePickers, 400); });
+
+    
+        // =========================================================================
+        // UPGRADE V7.2: IPHONE 15 PRO MAX VISUALVIEWPORT KEYBOARD & HAPTIC POLISH
+        // =========================================================================
+        (function initIPhone15ProMaxUX() {
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || window.innerWidth <= 520;
+            if (!isMobile) return;
+            if (window.visualViewport) {
+                const baseH = window.innerHeight;
+                const onVpResize = () => {
+                    const kbdOpen = (baseH - window.visualViewport.height) > 140;
+                    document.body.classList.toggle('ios-kbd-open', kbdOpen);
+                };
+                window.visualViewport.addEventListener('resize', onVpResize);
+            }
+            document.addEventListener('focusin', (e) => {
+                if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+                    setTimeout(() => {
+                        try { e.target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(_) {}
+                    }, 260);
+                }
+            });
+        })();
+
+    
+        // =========================================================================
+        // UPGRADE V7.3: ZERO-LAG 0ms TAP-TO-SPEAK & INSTANT IOS VOICE CACHE
+        // =========================================================================
+        let _instantVoiceCache = {};
+        let _ttsWarmedUp = false;
+
+        function refreshInstantVoiceCache() {
+            if (!('speechSynthesis' in window)) return;
+            const acc = currentAccent || 'UK';
+            _instantVoiceCache = {
+                acc,
+                female: _v70PickVoiceForRole ? pickVoiceForRole('female', acc) : null,
+                male: _v70PickVoiceForRole ? pickVoiceForRole('male', acc) : null,
+                male_deep: _v70PickVoiceForRole ? pickVoiceForRole('male_deep', acc) : null,
+                narrator: _v70PickVoiceForRole ? pickVoiceForRole('narrator', acc) : null
+            };
+        }
+
+        // Warm up iOS Safari Speech daemon silently on the very first touch so every tap speaks at 0ms!
+        function _warmUpTtsOnFirstTouch() {
+            if (_ttsWarmedUp || !('speechSynthesis' in window)) return;
+            _ttsWarmedUp = true;
+            try {
+                window.speechSynthesis.getVoices();
+                refreshInstantVoiceCache();
+                const silentU = new SpeechSynthesisUtterance(' ');
+                silentU.volume = 0;
+                silentU.rate = 2.0;
+                window.speechSynthesis.speak(silentU);
+            } catch (e) {}
+        }
+        window.addEventListener('touchstart', _warmUpTtsOnFirstTouch, { once: true, passive: true });
+        window.addEventListener('pointerdown', _warmUpTtsOnFirstTouch, { once: true, passive: true });
+        window.addEventListener('load', () => { setTimeout(refreshInstantVoiceCache, 250); });
+
+        // O(1) instant voice lookup (0ms, zero regex sorting on click!)
+        const _v72PickVoice = pickVoiceForRole;
+        pickVoiceForRole = function(role, accent) {
+            const acc = accent || currentAccent || 'UK';
+            if (_instantVoiceCache.acc === acc && _instantVoiceCache[role] && !_ttsBrokenVoices.has(_instantVoiceCache[role].name)) {
+                return _instantVoiceCache[role];
+            }
+            const v = _v72PickVoice(role, acc);
+            _instantVoiceCache.acc = acc;
+            _instantVoiceCache[role] = v;
+            return v;
+        };
+
+        // Invalidate cache when user changes accent or custom voice preferences
+        const _v72SaveVoicePrefs = saveCustomVoicePrefs;
+        saveCustomVoicePrefs = function() {
+            _v72SaveVoicePrefs();
+            _instantVoiceCache = {};
+            refreshInstantVoiceCache();
+        };
+
+        // Speak FIRST (0ms inside user tap gesture), defer heavy DOM re-render to next animation frame!
+        cbtV2SpeakCurrentLine = function(cancelFirst = true) {
+            if (!cbtV2 || !cbtV2.playing || cbtV2.skill !== 'listening') return;
+            const part = cbtV2.parts[cbtV2.partIdx];
+            if (cbtV2.audioLineIdx >= part.lines.length) {
+                cbtV2.playing = false;
+                stopAllTts();
+                cbtV2UpdateAudioUi();
+                showToast(`Đã phát xong ${part.label}!`, 'jade');
+                return;
+            }
+            // 0ms synchronous speak BEFORE DOM updates!
+            speakExpressiveChunks(part.lines[cbtV2.audioLineIdx], cbtV2.speed, currentAccent, () => {
+                if (cbtV2 && cbtV2.playing) {
+                    cbtV2.audioLineIdx++;
+                    cbtV2SpeakCurrentLine(false);
+                }
+            }, cancelFirst);
+            requestAnimationFrame(() => {
+                cbtV2UpdateAudioUi();
+                if (cbtV2 && cbtV2.uiStyle === 'pro') cbtV2Render();
+            });
+        };
+
+        obFullToggleAudio = function() {
+            obFull.lPlaying = !obFull.lPlaying;
+            if (!obFull.lPlaying) {
+                stopAllTts();
+                proRenderOb();
+            } else {
+                const sec = FULL_LISTENING_TEST.sections[obFull.lSecIdx];
+                if (sec && obFull.lLineIdx >= sec.lines.length) obFull.lLineIdx = 0;
+                // Speak IMMEDIATELY at 0ms inside click event, then update UI in next frame!
+                obFullSpeakCurrentLine(true);
+                requestAnimationFrame(() => proRenderOb());
+            }
+        };
+
+        obFullSkipIntro = function() {
+            const sec = FULL_LISTENING_TEST.sections[obFull.lSecIdx];
+            obFull.lLineIdx = sec ? (sec.introLines || 1) : 0;
+            obFull.lPlaying = true;
+            obFullSpeakCurrentLine(true);
+            requestAnimationFrame(() => proRenderOb());
+        };
+
+        obFullStepAudio = function(delta) {
+            const sec = FULL_LISTENING_TEST.sections[obFull.lSecIdx];
+            if (!sec) return;
+            obFull.lLineIdx = Math.max(0, Math.min(sec.lines.length - 1, obFull.lLineIdx + delta));
+            obFull.lPlaying = true;
+            obFullSpeakCurrentLine(true);
+            requestAnimationFrame(() => proRenderOb());
+        };
+
+        // Instant haptic + 0ms Mic feedback when tapping Speaking Mic
+        const _v72ObToggleMic = typeof obToggleSpeakingMic === 'function' ? obToggleSpeakingMic : null;
+        if (_v72ObToggleMic) {
+            obToggleSpeakingMic = function(partKey) {
+                if (navigator.vibrate) try { navigator.vibrate(15); } catch(e) {}
+                _v72ObToggleMic(partKey);
+            };
+        }
 
     </script>
 </body>
