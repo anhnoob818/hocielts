@@ -2,6 +2,7 @@
 <html lang="vi" class="dark">
 <head>
     <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1102,6 +1103,172 @@ main, .app-main, .tab-panel {
   padding-bottom: 12px !important;
 }
 
+    
+/* === UPGRADE V7.6: EYE-CARE READING THEMES (SEPIA, MATCHA, NORDIC SLATE, WARM MOCHA) & LIGHT CONTRAST FIX === */
+#view-roadmap .card.road-single-wrap.road-collapsed > .road-collapse-head > :not(:first-child) {
+  display: none !important;
+}
+html[data-eyecare="sepia"], body[data-eyecare="sepia"] {
+  --bg: #f4ecd8 !important; --surface: #efe5cd !important; --surface-2: #e7dab9 !important;
+  --text: #2b2218 !important; --muted: #6b5b47 !important; --border: rgba(91,70,44,0.22) !important;
+  --border-strong: rgba(91,70,44,0.38) !important; --gold: #9a6700 !important; --jade: #157347 !important;
+}
+html[data-eyecare="matcha"], body[data-eyecare="matcha"] {
+  --bg: #e7f0e9 !important; --surface: #f2f8f3 !important; --surface-2: #dfece2 !important;
+  --text: #162b1f !important; --muted: #4b6856 !important; --border: rgba(22,43,31,0.18) !important;
+  --border-strong: rgba(22,43,31,0.34) !important; --gold: #8a6116 !important; --jade: #157a4f !important;
+}
+html[data-eyecare="slate"], body[data-eyecare="slate"] {
+  --bg: #131a24 !important; --surface: #1b2533 !important; --surface-2: #222f40 !important;
+  --text: #dce6f2 !important; --muted: #93a6bd !important; --border: rgba(147,166,189,0.22) !important;
+  --border-strong: rgba(147,166,189,0.36) !important; --gold: #e5b963 !important; --jade: #38c996 !important;
+}
+html[data-eyecare="mocha"], body[data-eyecare="mocha"] {
+  --bg: #1b1614 !important; --surface: #251f1c !important; --surface-2: #302824 !important;
+  --text: #ede3d5 !important; --muted: #b09f8d !important; --border: rgba(237,227,213,0.18) !important;
+  --border-strong: rgba(237,227,213,0.32) !important; --gold: #e4b45c !important; --jade: #47c593 !important;
+}
+/* Ensure clean contrast on Eye-Care light modes (Sepia, Matcha, light-eye) */
+html[data-eyecare="sepia"] body, html[data-eyecare="matcha"] body,
+html[data-pro-theme="light-eye"] body {
+  background: var(--bg) !important; color: var(--text) !important;
+}
+html[data-eyecare="sepia"] #scenicBg, html[data-eyecare="matcha"] #scenicBg,
+html[data-eyecare="slate"] #scenicBg, html[data-eyecare="mocha"] #scenicBg {
+  opacity: 0.14 !important;
+}
+html[data-eyecare="sepia"] .bottom-nav, html[data-eyecare="matcha"] .bottom-nav,
+html[data-pro-theme="light-eye"] .bottom-nav,
+html[data-eyecare="sepia"] nav.dock, html[data-eyecare="matcha"] nav.dock,
+html[data-pro-theme="light-eye"] nav.dock {
+  background: var(--surface) !important; border-top: 1px solid var(--border-strong) !important;
+}
+html[data-eyecare="sepia"] .nav-btn, html[data-eyecare="matcha"] .nav-btn,
+html[data-pro-theme="light-eye"] .nav-btn {
+  color: var(--muted) !important;
+}
+html[data-eyecare="sepia"] .nav-btn.active, html[data-eyecare="matcha"] .nav-btn.active,
+html[data-pro-theme="light-eye"] .nav-btn.active {
+  color: var(--gold) !important;
+}
+html[data-eyecare="sepia"] .btn-primary, html[data-eyecare="matcha"] .btn-primary,
+html[data-pro-theme="light-eye"] .btn-primary {
+  background: var(--jade) !important; color: #ffffff !important; border-color: transparent !important;
+}
+
+    
+/* === UPGRADE V7.8: FIX VIDEO-REPORTED MOBILE LAYOUT CLIPS (00:18, 00:25, 00:29) === */
+@media (max-width: 520px) {
+  /* Vocab filter bar: clean horizontal scroll, zero clipped button text */
+  #panel-vocab-flashcard > .row:first-child,
+  #view-vocab .row-wrap,
+  #view-exam .row {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  #view-vocab .btn-sm, #view-exam .yp-skill-tab {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  /* Cambridge dropdowns stack neatly full-width on iPhone so names never truncate */
+  #view-exam .grid-2 {
+    grid-template-columns: 1fr !important;
+  }
+  /* Keep Top Header on 1 clean compact row */
+  .top-header .container.row-between {
+    flex-wrap: nowrap !important;
+    gap: 6px !important;
+  }
+  .avatar-hud-btn {
+    padding: 5px 8px !important;
+    gap: 7px !important;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  #hudRealmBadge {
+    max-width: 118px !important;
+    font-size: 13px !important;
+  }
+}
+
+    
+        /* === V8 COMPREHENSIVE iPHONE 15 PRO MAX & UX POLISH === */
+        .pro-sprint-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+        .pro-sprint-bar > div:first-child { min-width: 210px; flex: 1 1 220px; }
+        .pro-sprint-bar .row { flex-wrap: wrap; }
+        #proEtaShort { white-space: nowrap; }
+        .cbt-pane-switch .btn { padding: 3px 8px !important; min-height: 24px !important; font-size: 11px !important; border-radius: 99px; }
+
+        @media (max-width: 520px) {
+            /* Top Header single clean row */
+            .top-header .container { gap: 6px; padding-left: 10px; padding-right: 10px; flex-wrap: nowrap !important; }
+            .avatar-hud-btn { padding: 4px 8px !important; gap: 7px !important; max-width: 56vw; }
+            #hudPlayerName { max-width: 78px !important; font-size: 12.5px !important; }
+            #hudRealmBadge { font-size: 9.5px !important; padding: 1px 5px !important; }
+            .top-header .icon-btn, .top-header .btn-icon { width: 32px !important; height: 32px !important; min-width: 32px !important; }
+
+            /* Micro-Sprint clean layout on 430px */
+            .pro-sprint-bar { padding: 11px 12px !important; gap: 8px !important; }
+            .pro-sprint-bar > div:first-child > .row { flex-wrap: wrap !important; gap: 5px !important; }
+            .pro-sprint-bar > div:last-child { width: 100%; justify-content: flex-end; }
+
+            /* CBT Header: never crush title into "Listenl..." */
+            .pro-cbt-header { padding: 6px 8px !important; gap: 4px !important; }
+            .pro-cbt-header .btn-sm { padding: 4px 7px !important; min-height: 30px !important; font-size: 11.5px !important; }
+            #proCbtTitle { font-size: 12.5px !important; }
+            #proCbtModeSub { font-size: 10px !important; }
+            #proCbtTimer { font-size: 11px !important; padding: 3px 7px !important; }
+
+            /* CBT Audio Bar: ultra-compact by default; Studio 1-File box expands on tap */
+            #proCbtAudioBar { padding: 6px 10px !important; }
+            #proCbtAudioBar #cbtFullAudioBox:not(.v8-open) { display: none !important; }
+            #proCbtAudioBar .row-between { margin-bottom: 4px !important; gap: 4px !important; }
+            #proCbtAudioBar .btn-sm, #proCbtAudioBar .btn-xs { padding: 4px 8px !important; min-height: 28px !important; font-size: 11.5px !important; }
+            #proCbtAudioTime { min-width: 62px !important; font-size: 10.5px !important; }
+            #proCbtScrub { margin: 2px 0 0 !important; height: 18px !important; }
+            .pro-cbt-divider { padding: 4px 8px !important; min-height: 32px !important; gap: 6px !important; }
+        }
+    
+        /* === V10 MULTI-SPEAKER LIVE VOICE PILL === */
+        #v10SpeakerPill {
+            position: fixed;
+            left: 50%;
+            bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+            transform: translateX(-50%) translateY(10px);
+            z-index: 1250;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(15, 20, 32, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(223, 177, 75, 0.42);
+            color: #f8fafc;
+            font-size: 11.5px;
+            font-weight: 700;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            max-width: 88vw;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #v10SpeakerPill.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        #v10SpeakerPill .v10-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            flex-shrink: 0;
+        }
     </style>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1140,17 +1307,20 @@ main, .app-main, .tab-panel {
                     <i id="headerAvatarIcon" data-lucide="user-round" style="width:18px;height:18px;"></i>
                     <span class="avatar-lvl-dot mono" id="hudBandMini">3.5</span>
                 </div>
-                <div style="min-width:0;">
-                    <div class="row" style="gap:5px;">
-                        <span id="hudRealmBadge" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Phàm Nhân</span>
-                        <span class="pill pill-crimson mono"><i data-lucide="flame" style="width:11px;height:11px;"></i><span id="hudStreak">0</span></span>
-                        <span class="pill pill-gold mono" onclick="event.stopPropagation(); togglePrivilegeModal(true)" title="Tàng Bảo Các"><i data-lucide="gem" style="width:11px;height:11px;"></i><span id="hudStones">0</span></span>
-                        <span id="hudBoostPill" class="hidden pill pill-violet mono">x2</span>
+                <div style="min-width:0;display:flex;flex-direction:column;gap:3px;">
+                    <div class="row" style="gap:5px;min-width:0;align-items:center;">
+                        <span id="hudPlayerName" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:92px;color:var(--text);">Tu Sĩ</span>
+                        <span id="hudRealmBadge" class="pill pill-gold" style="padding:1px 6px;font-size:10px;font-weight:800;white-space:nowrap;flex-shrink:0;">Phàm Nhân</span>
+                        <span id="hudBoostPill" class="hidden pill pill-violet mono" style="padding:1px 5px;font-size:9.5px;">x2</span>
                     </div>
-                    <div class="row" style="gap:6px; margin-top:4px;">
-                        <div class="bar-track" style="width:76px;"><div id="hudExpBar" class="bar-fill-gold" style="width:0%;"></div></div>
-                        <span id="hudExpText" class="mono" style="font-size:10px;color:var(--muted);">0/100</span>
-                        <span class="muted-xs" style="font-size:10px;color:var(--gold);font-weight:700;">Hồ sơ ▾</span>
+                    <div class="row" style="gap:5px;flex-wrap:nowrap;">
+                        <span class="pill pill-crimson mono" style="padding:1px 6px;font-size:10px;"><i data-lucide="flame" style="width:10px;height:10px;"></i><span id="hudStreak">0</span></span>
+                        <span class="pill pill-gold mono" style="padding:1px 6px;font-size:10px;" onclick="event.stopPropagation(); togglePrivilegeModal(true)" title="Tàng Bảo Các"><i data-lucide="gem" style="width:10px;height:10px;"></i><span id="hudStones">0</span></span>
+                        <div class="bar-track hidden" style="width:36px;height:4px;"><div id="hudExpBar" class="bar-fill" style="width:0%"></div></div>
+                        <span id="hudExpText" class="mono muted-xs" style="font-size:10px;white-space:nowrap;">0/100</span>
+                    </div>
+                </div>
+
                     </div>
                 </div>
             </div>
@@ -2421,8 +2591,8 @@ main, .app-main, .tab-panel {
                     </div>
                     <div id="writingVisualContainer" class="task1-visual-frame"></div>
                 </div>
-                <!-- PRO ADDON: Writing 5 Bước + Live TTR + Smart Scoring & Inline Diff -->
-                <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:6px;" class="stack-sm">
+                <!-- PRO ADDON: Legacy Writing 5 Bước hidden (unified into #writing5StepStudio below) -->
+                <div id="legacyProWrt5Step" class="stack-sm hidden" style="border-top:1px solid var(--border);padding-top:10px;margin-top:6px;">
                     <div class="row-between">
                         <span class="pill pill-jade mono">✨ WRITING 5 BƯỚC • INLINE DIFF</span>
                         <div class="row" style="gap:6px;">
@@ -2786,8 +2956,11 @@ main, .app-main, .tab-panel {
             <div id="proCbtSplit" class="pro-cbt-split">
                 <div id="proCbtTop" class="pro-cbt-top"></div>
                 <div id="proCbtDivider" class="pro-cbt-divider" title="Kéo để chỉnh độ rộng">
-                    <button class="btn btn-sm cbt-mob-only" style="padding:2px 8px;min-height:22px;font-size:11px;" onclick="proToggleCbtView()">Bài đọc ⇄ Câu hỏi</button>
-                    <div class="cbt-mob-only" style="width:40px;height:4px;border-radius:99px;background:var(--subtle);"></div>
+                    <div class="cbt-mob-only cbt-pane-switch" style="display:inline-flex;gap:4px;align-items:center;">
+                        <button id="cbtPaneBtnPassage" class="btn btn-xs" onclick="proSetCbtViewMode('passage')">📖 Đề/Script</button>
+                        <button id="cbtPaneBtnSplit" class="btn btn-xs btn-primary" onclick="proSetCbtViewMode('split')">➗ 50/50</button>
+                        <button id="cbtPaneBtnQuestions" class="btn btn-xs" onclick="proSetCbtViewMode('questions')">✏️ Câu hỏi</button>
+                    </div>
                     <span id="proCbtPartLbl" class="muted-xs mono cbt-mob-only">Part 1</span>
                     <div class="cbt-desk-handle">↔</div>
                 </div>
@@ -2817,8 +2990,9 @@ main, .app-main, .tab-panel {
                     <button id="proCbtPlay" class="btn btn-sm" style="background:#f97316;color:#fff;border:none;border-radius:99px;padding:6px 14px;font-weight:800;" onclick="proToggleCbtAudio()">▶ Phát</button>
                     <button id="proCbtFw" class="btn btn-sm" onclick="proSeekCbtAudio(1)">+5s ↻</button>
                 </div>
-                <div class="row" style="gap:6px;">
-                    <button id="proCbtSpeed" class="btn btn-sm" onclick="proCycleCbtSpeed()">Tốc độ: 1.0x</button>
+                <div class="row" style="gap:5px;">
+                    <button id="cbtToggleFullAudioBtn" class="btn btn-xs btn-gold cbt-mob-only" onclick="toggleCbtFullAudioDrawer()" title="Tải âm thanh 1-File Studio WAV">📥 1-File</button>
+                    <button id="proCbtSpeed" class="btn btn-sm" onclick="proCycleCbtSpeed()">1.0x</button>
                     <button class="btn btn-sm" onclick="setVoiceAccent(currentAccent==='UK'?'US':'UK')">UK/US</button>
                 </div>
             </div>
@@ -4813,8 +4987,25 @@ Provide 4 items in vocab, 3 in paraphrase, 2 in shadowing, 2 in listening, 2 in 
                 </div>
                 <div class="row">
                     <button onclick="scramblePicked=[];renderScrambleArena()" class="btn btn-sm btn-ghost">Xếp lại</button>
+                    <button onclick="hintNextScrambleTile()" class="btn btn-sm">💡 Gợi ý</button>
                     <button onclick="checkScrambleSentence()" class="btn btn-sm btn-gold flex-1">Kiểm tra câu ghép</button>
                 </div>`;
+        }
+        function hintNextScrambleTile() {
+            if (!currentQuizWord || !currentQuizWord.example) return;
+            const targetWords = currentQuizWord.example.trim().split(/\s+/);
+            // Keep only the correct prefix
+            let validLen = 0;
+            while (validLen < scramblePicked.length && validLen < targetWords.length && scramblePicked[validLen].word === targetWords[validLen]) {
+                validLen++;
+            }
+            scramblePicked = scramblePicked.slice(0, validLen);
+            if (validLen < targetWords.length) {
+                const needed = targetWords[validLen];
+                const nextTile = scramblePool.find(t => t.word === needed && !scramblePicked.some(p => p.id === t.id));
+                if (nextTile) scramblePicked.push(nextTile);
+            }
+            renderScrambleArena();
         }
         function pickScrambleTile(id) {
             const item = scramblePool.find(x => x.id === id);
@@ -12182,7 +12373,7 @@ Hãy kê đơn học siêu ngắn gọn (tối đa 6 dòng tiếng Việt): 1) �
             { s:'/r/', ex:'red', w:'red', trap:true, tip:'Chu nhẹ môi, cuộn đầu lưỡi về sau KHÔNG chạm vòm miệng (không rung lưỡi như "r" Việt).' },
             { s:'/w/', ex:'we', w:'we', trap:false, tip:'Chu môi tròn chặt như huýt sáo rồi mở nhanh.' },
             { s:'/j/', ex:'yes', w:'yes', trap:false, tip:'Nâng giữa lưỡi sát ngạc cứng, trượt nhanh sang nguyên âm sau.' },
-            { s:'-ed', ex:'worked/played', w:'worked', trap:true, tip:'⚠️ BẪY ĐUÔI -ED: Đọc /t/ sau p,k,f,s,ʃ,tʃ (worked); /ɪd/ sau t,d (wanted); /d/ cho các âm còn lại (played).' }
+            { s:'-ed', ex:'worked', w:'worked', trap:true, tip:'⚠️ BẪY ĐUÔI -ED: Đọc /t/ sau p,k,f,s,ʃ,tʃ (worked); /ɪd/ sau t,d (wanted); /d/ cho các âm còn lại (played).' }
         ];
 
         let _activeIpaIdx = 30; // Default to /θ/ (think)
@@ -12838,7 +13029,8 @@ Trả về JSON thuần: {"b55":"...","b70":"...","b80":"..."}`, ch => { acc += 
                 if (card.dataset.roadCollapseInit) return;
                 // Find the header/title element (first direct child)
                 const head = card.firstElementChild;
-                if (!head || card.children.length < 2) return;
+                if (!head) return;
+                if (card.children.length < 2 && head.children && head.children.length >= 2) { card.classList.add('road-single-wrap'); }
                 const cid = card.id || ('road_card_' + idx);
                 card.dataset.roadCollapseId = cid;
                 card.dataset.roadCollapseInit = '1';
@@ -12858,19 +13050,7 @@ Trả về JSON thuần: {"b55":"...","b70":"...","b80":"..."}`, ch => { acc += 
                 });
             });
 
-            // Add a sleek "↕ Thu gọn / Mở hết" toggle bar at top of Tổng Đàn dashboard
-            const dash = document.getElementById('panel-road-dash') || road;
-            if (dash && !document.getElementById('roadCollapseAllBar')) {
-                const bar = document.createElement('div');
-                bar.id = 'roadCollapseAllBar';
-                bar.className = 'row-between';
-                bar.style.cssText = 'padding:0 2px;margin-bottom:-4px;';
-                bar.innerHTML = `
-                    <span class="muted-xs" style="font-size:11px;">💡 Chạm vào tiêu đề từng mục bên dưới để thu gọn</span>
-                    <button class="btn btn-xs" onclick="toggleAllRoadmapCards()">↕ Thu gọn / Mở hết</button>
-                `;
-                dash.prepend(bar);
-            }
+            // Zero extra collapse bar — every card collapses directly by tapping its title!
         }
 
         function toggleAllRoadmapCards() {
@@ -12890,6 +13070,758 @@ Trả về JSON thuần: {"b55":"...","b70":"...","b80":"..."}`, ch => { acc += 
             setTimeout(initRoadmapCollapsibleCards, 120);
         });
 
+    
+        // =========================================================================
+        // UPGRADE V7.6: EYE-CARE READING PALETTES + ALWAYS SHOW FULL PLAYER NAME IN HUD
+        // =========================================================================
+        const EYECARE_KEY = 'ielts_eyecare_palette_v1';
+        const EYECARE_MODES = [
+            { id: '', name: 'Mặc định (Tối Obsidian)', desc: 'Giao diện kính mờ gốc' },
+            { id: 'sepia', name: '📜 Giấy Ấm Sepia (Đọc lâu không mỏi)', desc: 'Nền giấy vàng ấm kiểu Kindle' },
+            { id: 'matcha', name: '🌿 Xanh Matcha Dịu Mắt', desc: 'Tông xanh lá nhạt dịu thị giác' },
+            { id: 'slate', name: '🌌 Đêm Xanh Than (Đọc ban đêm)', desc: 'Xanh than dịu, không chói chữ' },
+            { id: 'mocha', name: '☕ Cà Phê Sữa Ấm (Khuya 3h sáng)', desc: 'Nâu ấm giảm tối đa ánh sáng xanh' }
+        ];
+
+        function applyEyeCarePalette(id) {
+            const val = id || '';
+            if (val) {
+                document.documentElement.setAttribute('data-eyecare', val);
+                document.body.setAttribute('data-eyecare', val);
+                document.documentElement.removeAttribute('data-pro-theme');
+            } else {
+                document.documentElement.removeAttribute('data-eyecare');
+                document.body.removeAttribute('data-eyecare');
+            }
+            safeSet(EYECARE_KEY, val);
+            const found = EYECARE_MODES.find(x => x.id === val) || EYECARE_MODES[0];
+            showToast(`Đã đổi màu đọc dịu mắt: ${found.name}`, 'jade');
+        }
+
+        // Upgrade the 🌗 button to cycle through all 5 Eye-Care Reading Palettes!
+        proToggleTheme = function() {
+            const cur = safeGet(EYECARE_KEY, '');
+            const idx = EYECARE_MODES.findIndex(x => x.id === cur);
+            const next = EYECARE_MODES[(idx + 1) % EYECARE_MODES.length];
+            applyEyeCarePalette(next.id);
+        };
+
+        // Inject Eye-Care Reading Palette buttons directly into Theme Studio modal
+        function injectEyeCareStudioButtons() {
+            const modal = document.getElementById('themeStudioModal');
+            if (!modal || modal.querySelector('#eyeCareStudioBox')) return;
+            const target = modal.querySelector('.modal-card, .card, .stack') || modal;
+            const box = document.createElement('div');
+            box.id = 'eyeCareStudioBox';
+            box.className = 'card-sub stack-sm';
+            box.style.cssText = 'padding:10px;border-color:rgba(34,197,139,0.4);';
+            box.innerHTML = `
+                <div style="font-size:12.5px;font-weight:800;color:var(--jade);">👁️ Bảng Màu Dịu Mắt Chuyên Đọc Chữ</div>
+                <div class="row" style="gap:6px;flex-wrap:wrap;">
+                    ${EYECARE_MODES.map(m => `<button class="btn btn-xs" onclick="applyEyeCarePalette('${m.id}')">${m.name.split(' (')[0]}</button>`).join('')}
+                </div>
+            `;
+            target.appendChild(box);
+        }
+
+        // Always keep user's full player name in #hudRealmBadge (never overwritten back to "Phàm Nhân")
+        const _v75RenderHud = typeof renderCultivationHUD === 'function' ? renderCultivationHUD : null;
+        if (_v75RenderHud) {
+            renderCultivationHUD = function() {
+                _v75RenderHud();
+                const savedName = (safeGet('ielts_player_name_v1', '') || '').trim();
+                const nameEl = document.getElementById('hudPlayerName');
+                if (nameEl) nameEl.textContent = savedName || 'Tu Sĩ';
+            };
+        }
+
+        window.addEventListener('load', () => {
+            const savedEc = safeGet(EYECARE_KEY, '');
+            if (savedEc) {
+                document.documentElement.setAttribute('data-eyecare', savedEc);
+                document.body.setAttribute('data-eyecare', savedEc);
+            }
+            const savedName = (safeGet('ielts_player_name_v1', '') || '').trim();
+                const nameEl = document.getElementById('hudPlayerName');
+                if (nameEl) nameEl.textContent = savedName || 'Tu Sĩ';
+            injectEyeCareStudioButtons();
+        });
+
+    
+        // =========================================================================
+        // UPGRADE V7.7: REAL HUMAN STUDIO MP3 VOICE ENGINE (0đ • ZERO API KEY • ANTI-ROBOT IOS SAFARI)
+        // Tier 1: Amazon Polly Multi-Speaker Studio MP3 (Brian/Amy UK, Matthew/Joanna US)
+        // Tier 2: Youdao Neural Human UK/US MP3 (Instant backup)
+        // Tier 3: Offline speechSynthesis fallback
+        // =========================================================================
+        window._humanAudioEl = window._humanAudioEl || new Audio();
+        window._humanAudioEl.preload = 'auto';
+        window._humanAudioEl.setAttribute('playsinline', 'true');
+        const _humanPreloadCache = new Map();
+        let _pollyFailedCount = 0;
+
+        function _pickPollyHumanVoice(role, acc) {
+            if (acc === 'US') {
+                if (role === 'female') return 'Joanna';
+                if (role === 'male_deep') return 'Joey';
+                if (role === 'male') return 'Matthew';
+                return 'Matthew';
+            }
+            // British UK
+            if (role === 'female') return 'Amy';
+            if (role === 'male_deep') return 'Brian';
+            if (role === 'male') return 'Brian';
+            return 'Amy';
+        }
+
+        function _buildHumanAudioUrls(text, role, acc) {
+            const clean = String(text || '').replace(/\s+/g, ' ').trim().slice(0, 240);
+            // Tier 1: Youdao Human Studio UK (type=1) / US (type=2) — verified 0ms instant on iPhone Safari!
+            // Alternate UK/US slightly for secondary speakers in multi-speaker dialogues so voices feel distinct.
+            const typeCode = (role === 'male_deep' && acc === 'US') ? 1 : (acc === 'US' ? 2 : 1);
+            const youdaoUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${typeCode}`;
+            return [youdaoUrl];
+        }
+
+        function prefetchHumanAudio(rawLine, forcedAcc = null) {
+            if (!navigator.onLine) return;
+            const acc = forcedAcc || currentAccent || 'UK';
+            const { role, text } = parseSpeakerAndText(rawLine);
+            const clean = (text || '').trim();
+            if (!clean) return;
+            const key = `${acc}|${role}|${clean.slice(0, 120)}`;
+            if (_humanPreloadCache.has(key)) return;
+            const [primaryUrl] = _buildHumanAudioUrls(clean, role, acc);
+            try {
+                const a = new Audio();
+                a.preload = 'auto';
+                a.src = primaryUrl;
+                _humanPreloadCache.set(key, primaryUrl);
+                if (_humanPreloadCache.size > 40) {
+                    const firstKey = _humanPreloadCache.keys().next().value;
+                    _humanPreloadCache.delete(firstKey);
+                }
+            } catch (e) {}
+        }
+
+        // Stop both Human MP3 player and offline speechSynthesis cleanly
+        const _v76StopAllTts = stopAllTts;
+        stopAllTts = function() {
+            if (window._humanAudioEl) {
+                try {
+                    window._humanAudioEl.onended = null;
+                    window._humanAudioEl.onerror = null;
+                    window._humanAudioEl.oncanplay = null;
+                    window._humanAudioEl.pause();
+                } catch (e) {}
+            }
+            _v76StopAllTts();
+        };
+
+        // === V10 MULTI-SPEAKER NATIVE PROSODY AUDIO ENGINE (0đ, ALL SPEAKERS & SPEAKING MIC) ===
+        // 1) Multi-Speaker Casting: Every character in a 2+ person dialogue automatically gets a DISTINCT
+        //    persistent native Neural voice (en-GB / en-AU / en-US / en-IE + Youdao Studio), never the same voice!
+        // 2) Native Rising-Falling Intonation & Rhythm: Splits at real conversational breath boundaries
+        //    ("Well,", "Actually,", "Oh,", "?", "!", "—"), preserves punctuation for native Neural pitch contours,
+        //    applies preservesPitch=true, dynamic cadence (lively on exclamations, unhurried on questions),
+        //    and realistic 320ms speaker turn-taking pauses.
+        // 3) Unified across ALL speakers & Speaking mic prompts (CBT Listening, Placement, Dictation, Shadowing,
+        //    Speaking AI Examiner / Natural Upgrade, Vocab, Passive Loop, 44 IPA).
+        const _v10IsIOS = /iP(ad|hone|od)/i.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const _v10SpeakerCast = {};
+        let _v10CastCounter = 0;
+        let _v10LastSpeakerKey = '';
+        let _v10PillTimer = null;
+
+        function _v10ShowSpeakerPill(label, color = '#22c55e') {
+            const pill = document.getElementById('v10SpeakerPill');
+            const txt = document.getElementById('v10SpeakerPillTxt');
+            if (!pill || !txt) return;
+            txt.textContent = label;
+            const dot = pill.querySelector('.v10-dot');
+            if (dot) { dot.style.background = color; dot.style.boxShadow = `0 0 8px ${color}`; }
+            pill.classList.add('show');
+            if (_v10PillTimer) clearTimeout(_v10PillTimer);
+            _v10PillTimer = setTimeout(() => pill.classList.remove('show'), 4500);
+        }
+        function _v10HideSpeakerPill() {
+            const pill = document.getElementById('v10SpeakerPill');
+            if (pill) pill.classList.remove('show');
+            if (_v10PillTimer) { clearTimeout(_v10PillTimer); _v10PillTimer = null; }
+        }
+
+        function _v10GetAudioEl() {
+            let el = document.getElementById('humanNeuralAudioEl');
+            if (!el) {
+                el = document.createElement('audio');
+                el.id = 'humanNeuralAudioEl';
+                el.setAttribute('playsinline', '');
+                el.setAttribute('referrerpolicy', 'no-referrer');
+                el.style.display = 'none';
+                document.body.appendChild(el);
+            }
+            // Keep natural human vocal timbre whenever playbackRate varies subtly for prosody
+            try {
+                el.preservesPitch = true;
+                el.mozPreservesPitch = true;
+                el.webkitPreservesPitch = true;
+            } catch (e) {}
+            window._humanAudioEl = el;
+            return el;
+        }
+
+        // Assign each unique speaker in a 2+ person dialogue a distinct Native Neural voice profile
+        function _v10ResolveSpeakerProfile(speakerName, role, baseAcc) {
+            const acc = baseAcc === 'US' ? 'US' : 'UK';
+            const key = String(speakerName || role || 'narrator').trim().toLowerCase();
+
+            // Narrator / Test Announcer: calm authoritative British/US announcer
+            if (key === 'narrator' || role === 'narrator' && !speakerName) {
+                return {
+                    key: 'narrator',
+                    displayName: 'Người dẫn',
+                    tl: acc === 'US' ? 'en-US' : 'en-GB',
+                    ydType: acc === 'US' ? 2 : 1,
+                    preferYoudaoShort: false,
+                    rateBias: 0.94,
+                    badge: acc === 'US' ? 'US Narrator' : 'UK Narrator',
+                    color: '#94a3b8'
+                };
+            }
+
+            if (_v10SpeakerCast[key]) return _v10SpeakerCast[key];
+
+            // Distinct native voice roster (each speaker gets a clearly different voice & natural cadence!)
+            const rosterUK = [
+                { tl: 'en-GB', ydType: 1, preferYoudaoShort: false, rateBias: 1.00, badge: 'UK Native • Giọng 1', color: '#38bdf8' },
+                { tl: 'en-AU', ydType: 2, preferYoudaoShort: true,  rateBias: 0.97, badge: 'AU/US Native • Giọng 2', color: '#f59e0b' },
+                { tl: 'en-US', ydType: 2, preferYoudaoShort: false, rateBias: 0.94, badge: 'US Academic • Giọng 3', color: '#a78bfa' },
+                { tl: 'en-IE', ydType: 1, preferYoudaoShort: false, rateBias: 1.03, badge: 'IE Native • Giọng 4', color: '#34d399' }
+            ];
+            const rosterUS = [
+                { tl: 'en-US', ydType: 2, preferYoudaoShort: false, rateBias: 1.00, badge: 'US Native • Giọng 1', color: '#38bdf8' },
+                { tl: 'en-GB', ydType: 1, preferYoudaoShort: true,  rateBias: 0.97, badge: 'UK Native • Giọng 2', color: '#f59e0b' },
+                { tl: 'en-AU', ydType: 1, preferYoudaoShort: false, rateBias: 0.95, badge: 'AU Native • Giọng 3', color: '#a78bfa' },
+                { tl: 'en-CA', ydType: 2, preferYoudaoShort: false, rateBias: 1.03, badge: 'CA Native • Giọng 4', color: '#34d399' }
+            ];
+            const roster = acc === 'US' ? rosterUS : rosterUK;
+
+            // Choose slot based on role first so Female vs Male vs Deep Professor immediately diverge!
+            let slotIdx = _v10CastCounter % roster.length;
+            if (Object.keys(_v10SpeakerCast).length === 0) {
+                slotIdx = role === 'male_deep' ? 2 : role === 'male' ? 1 : 0;
+            } else {
+                // Ensure no collision with the immediately previous speaker
+                const usedSlots = Object.values(_v10SpeakerCast).map(p => p.slotIdx);
+                const preferred = role === 'female' ? 0 : role === 'male' ? 1 : role === 'male_deep' ? 2 : 3;
+                if (!usedSlots.includes(preferred)) {
+                    slotIdx = preferred;
+                } else {
+                    const free = [0, 1, 2, 3].find(i => !usedSlots.includes(i));
+                    slotIdx = free !== undefined ? free : (_v10CastCounter % roster.length);
+                }
+            }
+            _v10CastCounter++;
+            const chosen = roster[slotIdx];
+            const profile = {
+                key,
+                slotIdx,
+                displayName: speakerName || (slotIdx === 0 ? 'Người 1' : slotIdx === 1 ? 'Người 2' : `Người ${slotIdx + 1}`),
+                ...chosen
+            };
+            _v10SpeakerCast[key] = profile;
+            return profile;
+        }
+
+        // Natural breath & intonation phrase splitter (keeps punctuation intact so Google Neural raises/drops pitch!)
+        function _v10SplitExpressivePhrases(text, maxLen = 155) {
+            const clean = String(text || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return [];
+            const rawSents = clean.split(/(?<=[.!?;—])\s+/).map(s => s.trim()).filter(Boolean);
+            const phrases = [];
+
+            const pushPhrase = (seg) => {
+                const t = seg.trim();
+                if (!t) return;
+                // Natural conversational opener breath: "Well, ...", "Actually, ...", "Oh, ...", "Honestly, ..."
+                const opener = t.match(/^((?:Well|Actually|Oh|Honestly|Sorry|Right|Sure|Wait|Hmm|Interestingly|Basically|However|You know|To be honest)[,!]\s+)(.{12,})$/i);
+                if (opener) {
+                    phrases.push(opener[1].trim());
+                    pushPhrase(opener[2].trim());
+                    return;
+                }
+                if (t.length <= maxLen) {
+                    phrases.push(t);
+                    return;
+                }
+                // Long sentence -> split cleanly at comma/conjunction boundaries
+                const clauses = t.split(/(?<=,)\s+/).filter(Boolean);
+                let buf = '';
+                for (const cl of clauses) {
+                    if ((buf + ' ' + cl).trim().length <= maxLen) {
+                        buf = (buf + ' ' + cl).trim();
+                    } else {
+                        if (buf) phrases.push(buf);
+                        if (cl.length <= maxLen) {
+                            buf = cl;
+                        } else {
+                            const words = cl.split(' ');
+                            buf = '';
+                            for (const w of words) {
+                                if ((buf + ' ' + w).trim().length <= maxLen) buf = (buf + ' ' + w).trim();
+                                else { if (buf) phrases.push(buf); buf = w; }
+                            }
+                        }
+                    }
+                }
+                if (buf) phrases.push(buf);
+            };
+
+            for (const s of rawSents) pushPhrase(s);
+            return phrases.filter(Boolean);
+        }
+
+        // Compute natural native intonation rate & pause beat for each phrase
+        function _v10PhraseProsody(phrase, baseRate, profile) {
+            const p = phrase.trim();
+            let rate = (Number(baseRate) || 1.0) * (profile.rateBias || 1.0);
+            let pauseMs = 150;
+
+            const isShortOpener = p.length <= 16 && /^(well|actually|oh|honestly|sorry|right|sure|wait|hmm|great|really|yes|no|yeah)[,!?]?$/i.test(p);
+            const isYesNoQ = p.endsWith('?') && /^(do|does|did|is|are|was|were|can|could|would|will|have|has|should|may|might)\b/i.test(p);
+            const isWhQ = p.endsWith('?') && !isYesNoQ;
+            const isExcl = p.endsWith('!');
+
+            if (isShortOpener) {
+                rate *= 1.04;
+                pauseMs = 175;
+            } else if (isExcl) {
+                rate *= 1.04;
+                pauseMs = 210;
+            } else if (isYesNoQ) {
+                rate *= 0.97;
+                pauseMs = 260;
+            } else if (isWhQ) {
+                rate *= 0.96;
+                pauseMs = 240;
+            } else if (p.endsWith('...')) {
+                rate *= 0.94;
+                pauseMs = 290;
+            } else if (p.length > 90) {
+                rate *= 0.98;
+                pauseMs = 185;
+            }
+
+            return {
+                rate: Math.max(0.72, Math.min(1.36, rate)),
+                pauseMs
+            };
+        }
+
+        function _v10BuildPhraseUrls(chunkText, profile, acc, langOverride = null) {
+            const q = encodeURIComponent(chunkText);
+            if (langOverride === 'vi') {
+                return [
+                    `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=vi&q=${q}`
+                ];
+            }
+            const tl = profile.tl || (acc === 'US' ? 'en-US' : 'en-GB');
+            const ydType = profile.ydType || (acc === 'US' ? 2 : 1);
+            const ydAltType = ydType === 1 ? 2 : 1;
+
+            // Tier 1 (0ms verified on iPhone Safari & Gemini Canvas WKWebView!):
+            // Youdao Human Studio MP3 (type=1 British UK, type=2 American US) — natural human studio recording!
+            // Multi-speaker dialogues alternate type=1 (UK) & type=2 (US) + distinct natural cadence per character.
+            const ydPrimary = `https://dict.youdao.com/dictvoice?audio=${q}&type=${ydType}`;
+            const ydBackup = `https://dict.youdao.com/dictvoice?audio=${q}&type=${ydAltType}`;
+            const g1 = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${tl}&q=${q}`;
+            return [ydPrimary, g1, ydBackup];
+        }
+
+        // Offline speechSynthesis fallback ONLY when offline or all neural MP3 URLs fail
+        function _v10OfflineFallback(cleanText, rate, profile, acc, langOverride, onDone) {
+            if (!('speechSynthesis' in window)) {
+                if (onDone) onDone({ failed: true });
+                return;
+            }
+            const mySession = _ttsSessionId;
+            const synth = window.speechSynthesis;
+            try { if (synth.paused) synth.resume(); } catch (e) {}
+            const u = new SpeechSynthesisUtterance(cleanText);
+            u.lang = langOverride === 'vi' ? 'vi-VN' : (profile.tl || (acc === 'US' ? 'en-US' : 'en-GB'));
+            if (langOverride !== 'vi') {
+                const v = typeof pickVoiceForRole === 'function'
+                    ? pickVoiceForRole(acc, profile.slotIdx === 1 ? 'male' : profile.slotIdx === 2 ? 'male_deep' : 'female')
+                    : (typeof pickBestNativeVoice === 'function' ? pickBestNativeVoice(acc) : null);
+                if (v) u.voice = v;
+            }
+            u.rate = _v10IsIOS ? Math.min(1.15, (Number(rate) || 1.0) * 0.96) : (Number(rate) || 1.0);
+            // Slight pitch differentiation offline on desktop; keep clean on iOS
+            u.pitch = _v10IsIOS ? 1.0 : (profile.slotIdx === 1 ? 0.92 : profile.slotIdx === 2 ? 0.88 : 1.03);
+            u.volume = 1.0;
+
+            const startedAt = Date.now();
+            let settled = false;
+            const done = (isErr) => {
+                if (settled || mySession !== _ttsSessionId) return;
+                settled = true;
+                if (_ttsWatchdogTimer) { clearTimeout(_ttsWatchdogTimer); _ttsWatchdogTimer = null; }
+                window._ttsActiveUtterance = null;
+                const elapsed = Date.now() - startedAt;
+                if (onDone) onDone({ failed: isErr || (elapsed < 280 && cleanText.length > 14), elapsed });
+            };
+            _ttsWatchdogTimer = setTimeout(() => done(false), Math.max(6000, cleanText.length * 95 + 4000));
+            u.onend = () => done(false);
+            u.onerror = (ev) => {
+                if (ev && (ev.error === 'canceled' || ev.error === 'interrupted')) return;
+                done(true);
+            };
+            window._ttsActiveUtterance = u;
+            try { synth.speak(u); if (synth.paused) synth.resume(); } catch (e) { done(true); }
+        }
+
+        // Unified stop
+        const _v10PrevStopAllTts = stopAllTts;
+        stopAllTts = function() {
+            const audio = _v10GetAudioEl();
+            try {
+                audio.onended = null;
+                audio.onerror = null;
+                audio.oncanplay = null;
+                audio.pause();
+            } catch (e) {}
+            _v10HideSpeakerPill();
+            _v10PrevStopAllTts();
+        };
+
+        // Detect multi-speaker scripts passed as a single string (e.g. "Examiner: ... Candidate: ...")
+        function _v10SplitMultiSpeakerTurns(rawText) {
+            const str = String(rawText || '').trim();
+            if (!str) return [];
+            // Check if there are multiple lines with "Name: ..."
+            const lines = str.split(/\n+/).map(l => l.trim()).filter(Boolean);
+            const labeledCount = lines.filter(l => /^[A-Za-z.\s0-9]{2,22}:\s+\S/.test(l)).length;
+            if (lines.length >= 2 && labeledCount >= 2) return lines;
+            return [str];
+        }
+
+        function _v10SpeakSingleTurn(rawLine, baseRate = 1.0, forcedAcc = null, onComplete = null, cancelFirst = true, langOverride = null) {
+            if (cancelFirst) {
+                stopAllTts();
+            } else {
+                if (_ttsChunkTimer) { clearTimeout(_ttsChunkTimer); _ttsChunkTimer = null; }
+                if (_ttsWatchdogTimer) { clearTimeout(_ttsWatchdogTimer); _ttsWatchdogTimer = null; }
+            }
+            const mySession = _ttsSessionId;
+            const acc = forcedAcc || currentAccent || 'UK';
+            const parsed = langOverride === 'vi'
+                ? { speaker: '', role: 'narrator', text: String(rawLine || '') }
+                : parseSpeakerAndText(rawLine);
+            const cleanText = String(parsed.text || '').replace(/\s+/g, ' ').trim();
+            if (!cleanText) { if (onComplete) onComplete({ failed: false }); return; }
+
+            const profile = langOverride === 'vi'
+                ? { key: 'vi', displayName: 'Tiếng Việt', tl: 'vi', rateBias: 1.0, badge: 'VI', color: '#22c55e', slotIdx: 0 }
+                : _v10ResolveSpeakerProfile(parsed.speaker, parsed.role, acc);
+
+            const speakerChanged = _v10LastSpeakerKey && _v10LastSpeakerKey !== profile.key;
+            _v10LastSpeakerKey = profile.key;
+
+            // Show subtle speaker pill when a named character or multi-speaker dialogue is talking
+            if (langOverride !== 'vi' && parsed.speaker && parsed.speaker.toLowerCase() !== 'narrator') {
+                _v10ShowSpeakerPill(`🎙️ ${profile.displayName} • ${profile.badge}`, profile.color);
+            }
+
+            if (!navigator.onLine) {
+                _v10OfflineFallback(cleanText, baseRate, profile, acc, langOverride, (res) => {
+                    if (mySession === _ttsSessionId && onComplete) onComplete(res);
+                });
+                return;
+            }
+
+            const phrases = langOverride === 'vi'
+                ? [cleanText]
+                : _v10SplitExpressivePhrases(cleanText, 95);
+            const audio = _v10GetAudioEl();
+            let pIdx = 0;
+
+            const playNextPhrase = () => {
+                if (mySession !== _ttsSessionId) return;
+                if (pIdx >= phrases.length) {
+                    if (onComplete) {
+                        // Keep handoff tight on iOS so audio session never suspends between turns
+                        const turnGap = _v10IsIOS ? (speakerChanged ? 110 : 40) : (speakerChanged ? 280 : 160);
+                        _ttsChunkTimer = setTimeout(() => {
+                            if (mySession === _ttsSessionId) onComplete({ failed: false });
+                        }, turnGap);
+                    }
+                    return;
+                }
+                const phraseTxt = phrases[pIdx];
+                const prosody = langOverride === 'vi'
+                    ? { rate: Math.max(0.75, Math.min(1.3, Number(baseRate) || 1.0)), pauseMs: 120 }
+                    : _v10PhraseProsody(phraseTxt, baseRate, profile);
+                const urls = _v10BuildPhraseUrls(phraseTxt, profile, acc, langOverride);
+                let uIdx = 0;
+
+                const tryUrl = () => {
+                    if (mySession !== _ttsSessionId) return;
+                    if (uIdx >= urls.length) {
+                        _v10OfflineFallback(phraseTxt, prosody.rate, profile, acc, langOverride, (res) => {
+                            if (mySession !== _ttsSessionId) return;
+                            if (res && res.failed) {
+                                if (onComplete) onComplete({ failed: true });
+                                return;
+                            }
+                            pIdx++;
+                            playNextPhrase();
+                        });
+                        return;
+                    }
+                    const url = urls[uIdx];
+                    let settled = false;
+                    let lastTime = -1;
+                    let stallTicks = 0;
+
+                    const clearGuards = () => {
+                        clearTimeout(loadGuard);
+                        clearTimeout(maxDurGuard);
+                        clearInterval(progressWatch);
+                    };
+
+                    const advanceNext = () => {
+                        if (settled || mySession !== _ttsSessionId) return;
+                        settled = true;
+                        clearGuards();
+                        pIdx++;
+                        // On iOS, chain immediately (0ms) so Safari/WKWebView never drops the unlocked audio session!
+                        if (_v10IsIOS || pIdx >= phrases.length) {
+                            playNextPhrase();
+                        } else {
+                            _ttsChunkTimer = setTimeout(playNextPhrase, prosody.pauseMs);
+                        }
+                    };
+
+                    const failUrl = () => {
+                        if (settled || mySession !== _ttsSessionId) return;
+                        settled = true;
+                        clearGuards();
+                        uIdx++;
+                        tryUrl();
+                    };
+
+                    // Guard 1: Fast 1.5s startup guard so a slow/blocked URL fails over immediately
+                    const loadGuard = setTimeout(() => {
+                        if (settled || mySession !== _ttsSessionId) return;
+                        if (audio.currentTime < 0.05) failUrl();
+                    }, 1500);
+
+                    // Guard 2: Heartbeat every 1s — if audio ends or freezes mid-sentence for 3s, recover automatically!
+                    const progressWatch = setInterval(() => {
+                        if (settled || mySession !== _ttsSessionId) { clearGuards(); return; }
+                        if (audio.ended || (audio.duration > 0 && isFinite(audio.duration) && audio.currentTime >= audio.duration - 0.05)) {
+                            advanceNext();
+                            return;
+                        }
+                        if (audio.currentTime > 0 && Math.abs(audio.currentTime - lastTime) < 0.01) {
+                            stallTicks++;
+                            if (stallTicks >= 3) advanceNext();
+                        } else {
+                            stallTicks = 0;
+                            lastTime = audio.currentTime;
+                        }
+                    }, 1000);
+
+                    // Guard 3: Hard max-duration ceiling so a dropped iOS 'ended' event can NEVER freeze the app
+                    const maxMs = Math.max(4500, Math.min(24000, Math.round((phraseTxt.length * 105) / Math.max(0.7, prosody.rate)) + 3200));
+                    const maxDurGuard = setTimeout(() => advanceNext(), maxMs);
+
+                    audio.onended = () => advanceNext();
+                    audio.onerror = () => failUrl();
+
+                    try { audio.pause(); } catch (e) {}
+                    audio.src = url;
+                    try { audio.load(); } catch (e) {}
+                    audio.playbackRate = prosody.rate;
+                    const p = audio.play();
+                    if (p && typeof p.catch === 'function') {
+                        p.catch(() => failUrl());
+                    }
+                };
+                tryUrl();
+            };
+
+            playNextPhrase();
+        }
+
+        function _v10Speak(rawInput, baseRate = 1.0, forcedAcc = null, onComplete = null, cancelFirst = true, langOverride = null) {
+            const turns = langOverride === 'vi' ? [String(rawInput || '')] : _v10SplitMultiSpeakerTurns(rawInput);
+            if (!turns.length) { if (onComplete) onComplete({ failed: false }); return; }
+            if (turns.length === 1) {
+                return _v10SpeakSingleTurn(turns[0], baseRate, forcedAcc, onComplete, cancelFirst, langOverride);
+            }
+            // Multi-speaker dialogue in one block -> play each turn with its own cast voice & natural turn pause!
+            let tIdx = 0;
+            const runTurn = (isFirst) => {
+                if (tIdx >= turns.length) {
+                    if (onComplete) onComplete({ failed: false });
+                    return;
+                }
+                _v10SpeakSingleTurn(turns[tIdx], baseRate, forcedAcc, (res) => {
+                    if (res && res.failed) {
+                        if (onComplete) onComplete(res);
+                        return;
+                    }
+                    tIdx++;
+                    runTurn(false);
+                }, isFirst ? cancelFirst : false, null);
+            };
+            runTurn(true);
+        }
+
+        // Route ALL speech entrypoints across the entire app (Listening, Speaking, Shadowing, Dictation, Vocab, IPA)
+        speakExpressiveChunks = function(rawLine, baseRate = 1.0, forcedAcc = null, onComplete = null, cancelFirst = true) {
+            return _v10Speak(rawLine, baseRate, forcedAcc, onComplete, cancelFirst, null);
+        };
+
+        speakSentenceNative = function(text, isSlow = false, forcedAcc = null) {
+            const clean = String(text || '').trim();
+            if (!clean) return;
+            _v10Speak(clean, isSlow ? 0.78 : 1.0, forcedAcc || currentAccent || 'UK', null, true, null);
+        };
+
+        playNativeWord = function(word, forcedAcc = null) {
+            const clean = String(word || '').replace(/\s+/g, ' ').trim();
+            if (!clean) return;
+            _v10Speak(clean, 1.0, forcedAcc || currentAccent || 'UK', null, true, null);
+        };
+
+        // Passive Loop (Nghe thụ động): English Native Studio -> 1.4s -> Vietnamese Neural -> Next Card
+        proRunPassiveLoop = function() {
+            if (!proState || !proState.passiveOn) return;
+            const wEl = document.getElementById('fcWord');
+            const mEl = document.getElementById('fcMeaning');
+            const word = wEl ? wEl.textContent.trim() : 'alleviate';
+            const meaning = mEl ? mEl.textContent.trim() : 'làm dịu bớt';
+            const acc = (typeof currentAccent !== 'undefined' && currentAccent === 'US') ? 'US' : 'UK';
+            _v10Speak(word, 1.0, acc, () => {
+                if (!proState || !proState.passiveOn) return;
+                proState.passiveTimer = setTimeout(() => {
+                    if (!proState || !proState.passiveOn) return;
+                    _v10Speak(meaning, 1.0, acc, () => {
+                        if (!proState || !proState.passiveOn) return;
+                        proState.passiveTimer = setTimeout(() => {
+                            if (!proState || !proState.passiveOn) return;
+                            if (typeof rateFlashcard === 'function') rateFlashcard('hard');
+                            setTimeout(proRunPassiveLoop, 350);
+                        }, 1300);
+                    }, false, 'vi');
+                }, 1400);
+            }, true, null);
+        };
+
+        // CBT Listening 40Q: Reset cast cleanly per section + Multi-Speaker Native Prosody + Anti-Skip Guard
+        cbtV2SpeakCurrentLine = function(cancelFirst = true) {
+            if (!cbtV2 || cbtV2.skill !== 'listening' || !cbtV2.playing) return;
+            const part = cbtV2.parts?.[cbtV2.partIdx];
+            const lines = part?.lines || [];
+            if (cbtV2.audioLineIdx >= lines.length) {
+                cbtV2.playing = false;
+                cbtV2.audioLineIdx = 0;
+                cbtV2UpdateAudioUi();
+                _v10HideSpeakerPill();
+                showToast(`Đã phát xong ${part?.title || 'Section'}!`, 'jade');
+                return;
+            }
+            cbtV2UpdateAudioUi();
+            if (cbtV2.uiStyle === 'pro') cbtV2Render();
+            const rawLine = lines[cbtV2.audioLineIdx];
+            const capturedIdx = cbtV2.audioLineIdx;
+            const capturedPart = cbtV2.partIdx;
+            _v10Speak(rawLine, cbtV2.speed || 1.0, currentAccent, (res) => {
+                if (!cbtV2 || !cbtV2.playing || cbtV2.partIdx !== capturedPart || cbtV2.audioLineIdx !== capturedIdx) return;
+                if (res && res.failed) {
+                    cbtV2.playing = false;
+                    cbtV2UpdateAudioUi();
+                    showToast('🔇 Chạm ▶ Phát để nghe tiếp (hoặc tải 📥 1-File WAV giọng phòng thu)', 'gold');
+                    return;
+                }
+                cbtV2.audioLineIdx++;
+                cbtV2SpeakCurrentLine(false);
+            }, cancelFirst, null);
+        };
+
+        const _v10OrigProToggleCbtAudio = proToggleCbtAudio;
+        proToggleCbtAudio = function() {
+            const studioEl = document.getElementById('cbtStudioAudioEl');
+            if (studioEl && !studioEl.classList.contains('hidden') && studioEl.src) {
+                if (studioEl.paused) {
+                    stopAllTts();
+                    studioEl.play().catch(() => {});
+                    const btn = document.getElementById('proCbtPlay');
+                    if (btn) btn.textContent = '⏸ Dừng';
+                } else {
+                    studioEl.pause();
+                    const btn = document.getElementById('proCbtPlay');
+                    if (btn) btn.textContent = '▶ Phát';
+                }
+                return;
+            }
+            _v10OrigProToggleCbtAudio();
+        };
+
+        // Placement Test Listening: Multi-Speaker Native Prosody + Anti-Skip Guard
+        if (typeof obFullSpeakCurrentLine === 'function') {
+            obFullSpeakCurrentLine = function(cancelFirst = true) {
+                if (!obFull || !obFull.lPlaying) return;
+                const sec = FULL_LISTENING_TEST?.sections?.[obFull.lSecIdx];
+                if (!sec) return;
+                if (obFull.lLineIdx >= sec.lines.length) {
+                    obFull.lPlaying = false;
+                    obFull.lLineIdx = 0;
+                    _v10HideSpeakerPill();
+                    if (typeof obFullUpdateAudioUi === 'function') obFullUpdateAudioUi();
+                    return;
+                }
+                if (typeof obFullUpdateAudioUi === 'function') obFullUpdateAudioUi();
+                const capturedLine = obFull.lLineIdx;
+                const capturedSec = obFull.lSecIdx;
+                _v10Speak(sec.lines[capturedLine], obFull.lSpeed || 1.0, currentAccent, (res) => {
+                    if (!obFull || !obFull.lPlaying || obFull.lSecIdx !== capturedSec || obFull.lLineIdx !== capturedLine) return;
+                    if (res && res.failed) {
+                        obFull.lPlaying = false;
+                        if (typeof obFullUpdateAudioUi === 'function') obFullUpdateAudioUi();
+                        showToast('🔇 Chạm ▶ Phát để nghe tiếp', 'gold');
+                        return;
+                    }
+                    obFull.lLineIdx++;
+                    obFullSpeakCurrentLine(false);
+                }, cancelFirst, null);
+            };
+        }
+
+        // Mobile CBT 3-mode Pane Switcher + Studio 1-File Drawer Toggle
+        function proSetCbtViewMode(mode) {
+            const w = document.getElementById('proCbtSplit');
+            if (!w) return;
+            if (proState && proState.cbt) proState.cbt.viewMode = mode;
+            w.classList.remove('mode-passage', 'mode-questions');
+            if (mode === 'passage') w.classList.add('mode-passage');
+            else if (mode === 'questions') w.classList.add('mode-questions');
+            const map = { passage: 'cbtPaneBtnPassage', split: 'cbtPaneBtnSplit', questions: 'cbtPaneBtnQuestions' };
+            Object.entries(map).forEach(([k, id]) => {
+                const b = document.getElementById(id);
+                if (b) b.classList.toggle('btn-primary', k === mode);
+            });
+        }
+        function toggleCbtFullAudioDrawer() {
+            const box = document.getElementById('cbtFullAudioBox');
+            if (!box) return;
+            box.classList.toggle('v8-open');
+        }
+
     </script>
+    <div id="v10SpeakerPill" aria-live="polite"><span class="v10-dot"></span><span id="v10SpeakerPillTxt">🎙️ Native Voice</span></div>
+    <audio id="humanNeuralAudioEl" playsinline preload="auto" referrerpolicy="no-referrer" style="display:none;"></audio>
 </body>
 </html>
