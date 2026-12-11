@@ -8,9 +8,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="IELTS Tu Tiên">
+    <meta name="apple-mobile-web-app-title" content="Liên Quân Mobile">
+    <meta name="application-name" content="Liên Quân Mobile">
     <meta id="v11ThemeColorMeta" name="theme-color" content="#09090B">
-    <title>IELTS 8.0 • Obsidian Forge Pro</title>
+    <title>Liên Quân Mobile</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+    <link rel="shortcut icon" href="./favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -4074,8 +4079,8 @@ body.v27-frosted-off .bottom-nav {
    V29: COMPLETE iPHONE 15 PRO MAX DYNAMIC ISLAND (PORTRAIT + LANDSCAPE)
         + ANTI-OVERFLOW POLISH + iOS LIVE STUDY ACTIVITY CAPSULE
    ========================================================================= */
-html, body {
-    overflow-x: clip !important;
+body {
+    overflow-x: hidden;
 }
 #pro-cbt-room {
     height: 100dvh !important;
@@ -12337,7 +12342,7 @@ Hãy trả lời sắc bén bằng tiếng Việt:
                                 <strong>Bài viết của bạn (${part.label})</strong>
                                 <span id="cbtWrtWc" class="pill ${wc >= targetW ? 'pill-jade' : 'pill-gold'} mono">${wc} / ${targetW} từ</span>
                             </div>
-                            <textarea id="cbtWrtArea" style="flex:1;min-height:260px;line-height:1.7;padding:12px;" placeholder="Viết bài IELTS ${part.label} tại đây..." oninput="cbtV2OnEssayInput('${part.id}', this.value, ${targetW})">${escapeHtml(txt)}</textarea>
+                            <textarea id="cbtWrtArea" inputmode="text" enterkeyhint="enter" autocomplete="off" autocorrect="off" autocapitalize="sentences" spellcheck="false" tabindex="0" style="flex:1;min-height:260px;line-height:1.7;padding:12px;font-size:16px;-webkit-user-select:text;user-select:text;touch-action:auto;" placeholder="Viết bài IELTS ${part.label} tại đây..." oninput="cbtV2OnEssayInput('${part.id}', this.value, ${targetW})">${escapeHtml(txt)}</textarea>
                             <div class="muted-xs">Bấm <strong>Hoàn thành</strong> ở góc dưới để chấm chi tiết 4 tiêu chí TA / CC / LR / GR & xem bài mẫu Band 8.0.</div>
                         </div>`;
                 }
@@ -17158,10 +17163,10 @@ Trả về JSON thuần: {"b55":"...","b70":"...","b80":"..."}`, ch => { acc = c
                 window.visualViewport.addEventListener('resize', onVpResize);
             }
             document.addEventListener('focusin', (e) => {
-                if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) {
+                if (e.target && /^(INPUT|SELECT)$/.test(e.target.tagName) && e.target.id !== 'cbtWrtArea') {
                     setTimeout(() => {
-                        try { e.target.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch(_) {}
-                    }, 260);
+                        try { e.target.scrollIntoView({ behavior: 'auto', block: 'nearest' }); } catch(_) {}
+                    }, 320);
                 }
             });
         })();
@@ -24606,15 +24611,35 @@ Hãy viết ngắn gọn bằng tiếng Việt (Markdown, không dùng <br>):
 })();
 </script>
 
-<!-- ================= V30 TURBO 120HZ ENGINE + INSTANT TAP + 20 PRO FEATURES ================= -->
-<style id="v30TurboStyle">
-/* 1. INSTANT TAP ENGINE: eliminate 300ms delay, double-tap zoom, and tap swallowing on iOS Safari */
-button, a, [role="button"], [onclick], .btn, .nav-btn, .seg-btn, .yp-skill-tab, .cbt-radio-opt,
-.cbt-num-pill, .avatar-hud-btn, .v16-cmd-item, .v30-tab-btn, .v30-chip, .v30-btn, input, select, textarea {
+<!-- ================= V31 IOS KEYBOARD FIX + TURBO 120HZ + 70 EXCLUSIVE FEATURES ================= -->
+<style id="v31TurboStyle">
+/* 1. iOS NATIVE KEYBOARD GUARANTEE (Fixes Writing CBT & all textareas/inputs on iPhone Safari) */
+input, textarea, select, [contenteditable="true"] {
+    touch-action: auto !important;
+    -webkit-user-select: text !important;
+    user-select: text !important;
+    -webkit-touch-callout: default !important;
+    pointer-events: auto !important;
+    cursor: text !important;
+}
+textarea, input[type="text"], input[type="search"], input[type="email"], input[type="number"], input:not([type]) {
+    font-size: max(16px, 1em) !important;
+}
+#cbtWrtArea {
+    font-size: 16px !important;
+    touch-action: pan-y !important;
+    -webkit-overflow-scrolling: touch !important;
+    position: relative;
+    z-index: 5;
+}
+
+/* 2. INSTANT TAP ENGINE FOR BUTTONS ONLY (Never touches input/textarea!) */
+button, a, [role="button"], .btn, .nav-btn, .seg-btn, .yp-skill-tab, .cbt-radio-opt,
+.cbt-num-pill, .avatar-hud-btn, .v16-cmd-item, .v31-tab-btn, .v31-chip, .v31-btn {
     touch-action: manipulation !important;
     -webkit-tap-highlight-color: transparent !important;
 }
-button, .btn, .nav-btn, .seg-btn, .v30-tab-btn, .v30-btn, .v30-chip {
+button, .btn, .nav-btn, .seg-btn, .v31-tab-btn, .v31-btn, .v31-chip {
     cursor: pointer;
     user-select: none;
     -webkit-user-select: none;
@@ -24623,26 +24648,24 @@ body.v30-instant-tap button:active,
 body.v30-instant-tap .btn:active,
 body.v30-instant-tap .nav-btn:active,
 body.v30-instant-tap .seg-btn:active,
-body.v30-instant-tap .v30-btn:active,
-body.v30-instant-tap .v30-chip:active {
+body.v30-instant-tap .v31-btn:active,
+body.v30-instant-tap .v31-chip:active {
     transform: scale(0.965) !important;
     opacity: 0.88 !important;
     transition: transform 0.06s ease-out, opacity 0.06s ease-out !important;
 }
-
-/* Disable sticky :hover traps on iPhone / touchscreens */
 @media (hover: none) and (pointer: coarse) {
     .btn:hover, .card:hover, .nav-btn:hover, .seg-btn:hover, .v16-cmd-item:hover {
         transform: none !important;
     }
 }
 
-/* 2. TURBO 120HZ GPU VRAM PROTECTION (prevents iOS WebKit Jetsam crash from stacked backdrop-filters) */
+/* 3. TURBO 120HZ GPU VRAM PROTECTION */
 body.v30-turbo-ios .card,
 body.v30-turbo-ios .fc-face,
 body.v30-turbo-ios .pro-cbt-q-card,
 body.v30-turbo-ios .list-item,
-body.v30-turbo-ios .v30-card {
+body.v30-turbo-ios .v31-card {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     background: color-mix(in srgb, var(--surface) 88%, transparent) !important;
@@ -24661,20 +24684,19 @@ body.v30-turbo-ios #proCbtAudioBar {
     -webkit-backdrop-filter: blur(12px) saturate(160%) !important;
 }
 body.v30-turbo-ios .game-ripple { display: none !important; }
-body.v30-turbo-ios * {
-    scroll-behavior: auto;
+
+/* 4. BLUE LIGHT NIGHT FILTER OVERLAY (Feature #9) */
+#v31BlueLightMask {
+    position: fixed; inset: 0; z-index: 99990;
+    pointer-events: none;
+    background: rgba(255, 162, 40, 0);
+    transition: background 0.2s ease;
 }
 
-/* 3. READING FOCUS RULER (Feature #4) */
+/* 5. READING FOCUS RULER (Feature #4) */
 #v30ReadingRuler {
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: 42vh;
-    height: 44px;
-    z-index: 9500;
-    pointer-events: none;
-    display: none;
+    position: fixed; left: 0; right: 0; top: 42vh; height: 44px; z-index: 9500;
+    pointer-events: none; display: none;
     border-top: 2px solid color-mix(in srgb, var(--gold, #F59E0B) 75%, transparent);
     border-bottom: 2px solid color-mix(in srgb, var(--gold, #F59E0B) 75%, transparent);
     background: color-mix(in srgb, var(--gold, #F59E0B) 11%, transparent);
@@ -24682,264 +24704,216 @@ body.v30-turbo-ios * {
 }
 #v30ReadingRuler.active { display: block; }
 #v30RulerHandle {
-    position: absolute;
-    right: max(12px, env(safe-area-inset-right, 12px));
-    top: 50%;
-    transform: translateY(-50%);
-    pointer-events: auto;
-    touch-action: none !important;
-    background: var(--gold, #F59E0B);
-    color: #111;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 5px 10px;
-    border-radius: 999px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.35);
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    position: absolute; right: max(12px, env(safe-area-inset-right, 12px)); top: 50%; transform: translateY(-50%);
+    pointer-events: auto; touch-action: none !important;
+    background: var(--gold, #F59E0B); color: #111; font-size: 11px; font-weight: 800;
+    padding: 5px 10px; border-radius: 999px; box-shadow: 0 3px 12px rgba(0,0,0,0.35);
+    display: flex; align-items: center; gap: 6px;
 }
 
-/* 4. V30 PRO LAB LAUNCHER BANNER ON HOME */
-#v30HomeLauncher {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 0 0 12px 0;
-    padding: 11px 14px;
-    border-radius: 16px;
-    border: 1px solid color-mix(in srgb, var(--gold, #F59E0B) 40%, var(--border, rgba(255,255,255,0.14)));
-    background: linear-gradient(135deg, color-mix(in srgb, var(--surface) 90%, #6366F1 10%), color-mix(in srgb, var(--surface) 92%, #F59E0B 8%));
-    cursor: pointer;
+/* 6. FLOATING ACADEMIC SYMBOL BAR (Feature #10) */
+#v31SymbolBar {
+    position: fixed; left: 50%; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    z-index: 9600; display: none; gap: 5px; padding: 6px 8px; border-radius: 999px;
+    background: color-mix(in srgb, var(--surface, #151824) 94%, #000 6%);
+    border: 1px solid color-mix(in srgb, var(--gold, #F59E0B) 45%, transparent);
+    box-shadow: 0 6px 22px rgba(0,0,0,0.35);
+    max-width: 94vw; overflow-x: auto;
 }
-#v30HomeLauncher .v30-hl-left { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-#v30HomeLauncher .v30-hl-title { font-size: 13.5px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
-#v30HomeLauncher .v30-hl-sub { font-size: 11.5px; color: var(--text-dim, #9CA3AF); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#v30HomeLauncher .v30-hl-cta {
-    flex-shrink: 0;
-    padding: 7px 12px;
-    border-radius: 999px;
-    background: var(--gold, #F59E0B);
-    color: #09090B;
-    font-weight: 800;
-    font-size: 12px;
-    border: none;
-}
+#v31SymbolBar.open { display: flex; }
 
-/* 5. V30 PRO LAB MODAL (20 FEATURES HUB) */
-#v30LabBackdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 10040;
-    background: rgba(0, 0, 0, 0.58);
-    display: none;
-    align-items: flex-end;
+/* 7. COMPACT HEADER LAB BUTTON (Replaces Tổng Đàn banner!) */
+#v31HeaderLabBtn {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
     justify-content: center;
+    gap: 3px;
+    padding: 0 8px !important;
+    height: 32px !important;
+    min-width: 34px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    border: 1px solid color-mix(in srgb, var(--gold, #F59E0B) 48%, transparent) !important;
+    background: color-mix(in srgb, var(--gold, #F59E0B) 16%, var(--surface)) !important;
+    color: var(--text) !important;
+    flex-shrink: 0;
+}
+
+/* 8. V31 PRO LAB 70 MODAL */
+#v31LabBackdrop {
+    position: fixed; inset: 0; z-index: 10050;
+    background: rgba(0, 0, 0, 0.6);
+    display: none; align-items: flex-end; justify-content: center;
     padding: env(safe-area-inset-top, 10px) env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px);
 }
-#v30LabBackdrop.open { display: flex; }
-#v30LabSheet {
-    width: 100%;
-    max-width: 780px;
-    height: min(90dvh, 840px);
-    background: var(--bg, #0B0D14);
-    color: var(--text, #F3F4F6);
+#v31LabBackdrop.open { display: flex; }
+#v31LabSheet {
+    width: 100%; max-width: 820px; height: min(92dvh, 880px);
+    background: var(--bg, #0B0D14); color: var(--text, #F3F4F6);
     border-radius: 24px 24px 0 0;
     border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    display: flex; flex-direction: column; overflow: hidden;
     box-shadow: 0 -10px 40px rgba(0,0,0,0.45);
 }
-.v30-lab-head {
-    padding: 12px 16px 10px;
+.v31-lab-head {
+    padding: 12px 14px 8px;
     border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
 }
-.v30-lab-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
-.v30-lab-sub { font-size: 11px; color: var(--text-dim, #9CA3AF); }
-.v30-lab-close {
+.v31-lab-title { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+.v31-lab-sub { font-size: 11px; color: var(--text-dim, #9CA3AF); }
+.v31-lab-close {
     width: 34px; height: 34px; border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
     background: color-mix(in srgb, var(--surface) 85%, transparent);
     color: var(--text); font-size: 16px; font-weight: 700;
-    display: inline-flex; align-items: center; justify-content: center;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
-.v30-lab-tabs {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
-    padding: 8px 12px;
-    border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
-    flex-shrink: 0;
+.v31-search-bar {
+    padding: 8px 12px 4px; flex-shrink: 0;
 }
-.v30-tab-btn {
-    padding: 8px 6px;
-    border-radius: 12px;
-    border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
-    background: color-mix(in srgb, var(--surface) 75%, transparent);
-    color: var(--text-dim, #9CA3AF);
-    font-size: 11.5px;
-    font-weight: 700;
-    text-align: center;
+.v31-lab-tabs {
+    display: flex; gap: 6px; padding: 6px 12px 8px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); flex-shrink: 0;
 }
-.v30-tab-btn.active {
-    background: var(--gold, #F59E0B);
-    color: #09090B;
-    border-color: transparent;
+.v31-lab-tabs::-webkit-scrollbar { display: none; }
+.v31-tab-btn {
+    padding: 7px 11px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    color: var(--text-dim, #9CA3AF); font-size: 12px; font-weight: 700;
 }
-.v30-lab-body {
-    flex: 1;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-    padding: 12px 14px calc(24px + env(safe-area-inset-bottom, 12px));
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+.v31-tab-btn.active {
+    background: var(--gold, #F59E0B); color: #09090B; border-color: transparent;
 }
-.v30-card {
-    border-radius: 16px;
-    padding: 13px 14px;
+.v31-lab-body {
+    flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: 12px 12px calc(26px + env(safe-area-inset-bottom, 12px));
+    display: flex; flex-direction: column; gap: 11px;
+}
+.v31-card {
+    border-radius: 16px; padding: 12px 13px;
     border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
     background: color-mix(in srgb, var(--surface, #151824) 90%, transparent);
 }
-.v30-card-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
+.v31-card-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px;
 }
-.v30-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
-.v30-badge {
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 999px;
+.v31-card-title { font-size: 13.5px; font-weight: 800; color: var(--text); flex: 1; }
+.v31-pin-btn {
+    background: none; border: none; font-size: 15px; padding: 2px 5px; opacity: 0.65;
+}
+.v31-pin-btn.pinned { opacity: 1; transform: scale(1.1); }
+.v31-badge {
+    font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
     background: color-mix(in srgb, var(--gold, #F59E0B) 18%, transparent);
-    color: var(--gold, #F59E0B);
-    flex-shrink: 0;
+    color: var(--gold, #F59E0B); flex-shrink: 0;
 }
-.v30-desc { font-size: 12px; color: var(--text-dim, #9CA3AF); line-height: 1.45; margin-bottom: 10px; }
-.v30-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
-.v30-btn {
-    padding: 8px 12px;
-    border-radius: 11px;
+.v31-desc { font-size: 12px; color: var(--text-dim, #9CA3AF); line-height: 1.45; margin-bottom: 8px; }
+.v31-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.v31-btn {
+    padding: 7px 11px; border-radius: 11px;
     border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
     background: color-mix(in srgb, var(--surface) 95%, var(--text) 5%);
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 700;
-    min-height: 36px;
+    color: var(--text); font-size: 12px; font-weight: 700; min-height: 35px;
 }
-.v30-btn.primary {
-    background: var(--gold, #F59E0B);
-    color: #09090B;
-    border-color: transparent;
-}
-.v30-btn.on {
-    background: #10B981;
-    color: #06281E;
-    border-color: transparent;
-}
-.v30-chip {
-    padding: 6px 10px;
-    border-radius: 999px;
+.v31-btn.primary { background: var(--gold, #F59E0B); color: #09090B; border-color: transparent; }
+.v31-btn.on { background: #10B981; color: #06281E; border-color: transparent; }
+.v31-chip {
+    padding: 5px 10px; border-radius: 999px;
     border: 1px solid color-mix(in srgb, var(--text) 15%, transparent);
     background: color-mix(in srgb, var(--surface) 80%, transparent);
-    color: var(--text);
-    font-size: 11.5px;
-    font-weight: 600;
+    color: var(--text); font-size: 11.5px; font-weight: 600;
 }
-.v30-chip.active {
-    background: var(--gold, #F59E0B);
-    color: #09090B;
-    border-color: transparent;
-}
-.v30-input, .v30-textarea, .v30-select {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 9px 11px;
-    border-radius: 11px;
+.v31-chip.active { background: var(--gold, #F59E0B); color: #09090B; border-color: transparent; }
+.v31-input, .v31-textarea, .v31-select {
+    width: 100%; box-sizing: border-box; padding: 8px 11px; border-radius: 11px;
     border: 1px solid color-mix(in srgb, var(--text) 18%, transparent);
     background: color-mix(in srgb, var(--bg) 88%, transparent);
-    color: var(--text);
-    font-size: 13px;
-    font-family: inherit;
-    user-select: text !important;
-    -webkit-user-select: text !important;
+    color: var(--text); font-family: inherit;
 }
-.v30-out {
-    margin-top: 9px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--bg) 70%, transparent);
+.v31-out {
+    margin-top: 8px; padding: 9px 11px; border-radius: 11px;
+    background: color-mix(in srgb, var(--bg) 72%, transparent);
     border: 1px dashed color-mix(in srgb, var(--text) 16%, transparent);
-    font-size: 12.5px;
-    line-height: 1.55;
-    color: var(--text);
-    white-space: pre-wrap;
-    word-break: break-word;
+    font-size: 12.5px; line-height: 1.55; color: var(--text);
+    white-space: pre-wrap; word-break: break-word;
 }
-.v30-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-@media (max-width: 480px) {
-    .v30-lab-tabs { gap: 4px; padding: 7px 8px; }
-    .v30-tab-btn { font-size: 10.5px; padding: 7px 3px; }
+.v31-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.v31-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.v31-breath-orb {
+    width: 68px; height: 68px; border-radius: 999px; margin: 4px auto;
+    background: radial-gradient(circle, #38BDF8, #6366F1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 800; color: #fff;
+    transition: transform 3.8s ease-in-out;
 }
 </style>
 
+<div id="v31BlueLightMask" aria-hidden="true"></div>
 <div id="v30ReadingRuler" aria-hidden="true">
     <div id="v30RulerHandle">📏 Kéo dòng <span id="v30RulerClose" style="margin-left:4px;opacity:0.85;">✕</span></div>
 </div>
+<div id="v31SymbolBar" aria-label="Bàn phím nhanh học thuật">
+    <button type="button" class="v31-chip" data-sym=" — ">—</button>
+    <button type="button" class="v31-chip" data-sym="However, ">However,</button>
+    <button type="button" class="v31-chip" data-sym="Furthermore, ">Furthermore,</button>
+    <button type="button" class="v31-chip" data-sym="Consequently, ">Consequently,</button>
+    <button type="button" class="v31-chip" data-sym="Nevertheless, ">Nevertheless,</button>
+    <button type="button" class="v31-chip" data-sym="£">£</button>
+    <button type="button" class="v31-chip" data-sym="%">%</button>
+    <button type="button" class="v31-chip" id="v31SymClose">✕</button>
+</div>
 
-<div id="v30LabBackdrop" role="dialog" aria-modal="true" aria-label="Phòng Lab 20 Tính Năng Pro">
-    <div id="v30LabSheet">
-        <div class="v30-lab-head">
+<div id="v31LabBackdrop" role="dialog" aria-modal="true" aria-label="Phòng Lab 70 Tính Năng Độc Quyền">
+    <div id="v31LabSheet">
+        <div class="v31-lab-head">
             <div>
-                <div class="v30-lab-title">🚀 Phòng Lab 20 Tính Năng Pro</div>
-                <div class="v30-lab-sub">Turbo 120Hz • Instant Tap • 15 Công Cụ IELTS 8.0 Offline</div>
+                <div class="v31-lab-title">🚀 Phòng Lab 70 Tính Năng Độc Quyền</div>
+                <div class="v31-lab-sub">Turbo 120Hz • 50 Tính Năng Mới + 20 Công Cụ Tối Ưu • 100% Offline</div>
             </div>
-            <button type="button" class="v30-lab-close" id="v30LabCloseBtn" aria-label="Đóng">✕</button>
+            <button type="button" class="v31-lab-close" id="v31LabCloseBtn" aria-label="Đóng">✕</button>
         </div>
-        <div class="v30-lab-tabs" id="v30LabTabs">
-            <button type="button" class="v30-tab-btn active" data-v30tab="engine">⚡ 1-5 Mượt</button>
-            <button type="button" class="v30-tab-btn" data-v30tab="writing">✍️ 6-10 Viết</button>
-            <button type="button" class="v30-tab-btn" data-v30tab="readlist">📖 11-15 Đọc/Nghe</button>
-            <button type="button" class="v30-tab-btn" data-v30tab="speakvocab">🎤 16-20 Nói/Từ</button>
+        <div class="v31-search-bar">
+            <input type="search" id="v31LabSearch" class="v31-input" placeholder="🔍 Tìm nhanh trong 70 tính năng (VD: game, viết, nghe, thở, pin)...">
         </div>
-        <div class="v30-lab-body" id="v30LabBody"></div>
+        <div class="v31-lab-tabs" id="v31LabTabs">
+            <button type="button" class="v31-tab-btn" data-cat="pinned">⭐ Ghim</button>
+            <button type="button" class="v31-tab-btn active" data-cat="engine">⚡ Mượt & iOS (10)</button>
+            <button type="button" class="v31-tab-btn" data-cat="writing">✍️ Writing (12)</button>
+            <button type="button" class="v31-tab-btn" data-cat="reading">📖 Reading (10)</button>
+            <button type="button" class="v31-tab-btn" data-cat="listening">🎧 Listening (8)</button>
+            <button type="button" class="v31-tab-btn" data-cat="speaking">🎤 Speaking (10)</button>
+            <button type="button" class="v31-tab-btn" data-cat="games">🎮 Mini-Games (10)</button>
+            <button type="button" class="v31-tab-btn" data-cat="exclusive">🌟 Độc Quyền (10)</button>
+        </div>
+        <div class="v31-lab-body" id="v31LabBody"></div>
     </div>
 </div>
 
-<script id="v30LabScript">
+<script id="v31LabScript">
 (function() {
     'use strict';
-    const lsGet = (k, def) => { try { const v = localStorage.getItem(k); return v === null ? def : v; } catch(e) { return def; } };
+    const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch(e) { return d; } };
     const lsSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch(e) {} };
-    const toast = (msg, type) => {
-        try { if (typeof showToast === 'function') { showToast(msg, type || 'gold'); return; } } catch(e) {}
-    };
+    const toast = (m, t) => { try { if (typeof showToast === 'function') showToast(m, t || 'gold'); } catch(e) {} };
     const copyText = (txt) => {
         try {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(txt).then(() => toast('Đã sao chép!', 'gold')).catch(() => fallbackCopy(txt));
+                navigator.clipboard.writeText(txt).then(() => toast('Đã sao chép!', 'gold')).catch(() => fbCopy(txt));
                 return;
             }
         } catch(e) {}
-        fallbackCopy(txt);
+        fbCopy(txt);
     };
-    const fallbackCopy = (txt) => {
+    const fbCopy = (txt) => {
         try {
             const ta = document.createElement('textarea');
-            ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
-            document.body.appendChild(ta); ta.select();
-            document.execCommand('copy'); ta.remove();
+            ta.value = txt; ta.style.cssText = 'position:fixed;opacity:0;top:0;';
+            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
             toast('Đã sao chép!', 'gold');
         } catch(e) {}
     };
@@ -24964,729 +24938,638 @@ body.v30-turbo-ios * {
         } catch(e) {}
     };
 
-    // ================= ENGINE STATE (Features 1-5) =================
-    const isTouchOrIOS = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '') || ('ontouchstart' in window);
-    let turboOn = lsGet('v30_turbo_ios', isTouchOrIOS ? '1' : '1') === '1';
+    // ================= iOS KEYBOARD FOCUS RESCUE =================
+    // Ensures tapping ANY textarea or text input on iOS Safari ALWAYS activates keyboard synchronously
+    let lastFocusedField = null;
+    document.addEventListener('touchend', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest('textarea, input[type="text"], input[type="search"], input[type="email"], input[type="number"], input:not([type])') : null;
+        if (!el || el.disabled || el.readOnly) return;
+        lastFocusedField = el;
+        if (document.activeElement !== el) {
+            try { el.focus({ preventScroll: false }); } catch(_) { try { el.focus(); } catch(__) {} }
+        }
+    }, { passive: true });
+    document.addEventListener('focusin', (e) => {
+        if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) lastFocusedField = e.target;
+    });
+
+    // ================= ENGINE STATE =================
+    let turboOn = lsGet('v30_turbo_ios', '1') === '1';
     let instantTapOn = lsGet('v30_instant_tap', '1') === '1';
     let eye20On = lsGet('v30_eye20', '0') === '1';
-    let eye20Sec = 1200;
-    let eye20Timer = null;
-    let rulerOn = false;
-    let caughtErrors = 0;
+    let clickSfxOn = lsGet('v31_click_sfx', '0') === '1';
+    let blueLvl = Number(lsGet('v31_blue_lvl', '0')) || 0;
+    let eye20Sec = 1200, eye20Timer = null, rulerOn = false, caughtErrors = 0;
+    let pins = [];
+    try { pins = JSON.parse(lsGet('v31_pins', '[]')) || []; } catch(e) { pins = []; }
+    const savePins = () => lsSet('v31_pins', JSON.stringify(pins));
 
-    function applyEngineFlags() {
+    let sfxCtx = null;
+    function playMechClick() {
+        if (!clickSfxOn) return;
+        try {
+            if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (sfxCtx.state === 'suspended') sfxCtx.resume();
+            const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(680, sfxCtx.currentTime);
+            o.frequency.exponentialRampToValueAtTime(190, sfxCtx.currentTime + 0.025);
+            g.gain.setValueAtTime(0.06, sfxCtx.currentTime);
+            g.gain.exponentialRampToValueAtTime(0.001, sfxCtx.currentTime + 0.028);
+            o.connect(g); g.connect(sfxCtx.destination);
+            o.start(); o.stop(sfxCtx.currentTime + 0.03);
+        } catch(e) {}
+    }
+    document.addEventListener('pointerdown', (e) => {
+        if (clickSfxOn && e.target && e.target.closest && e.target.closest('button, .btn, .v31-btn, .v31-chip')) playMechClick();
+    }, { passive: true });
+
+    function applyFlags() {
         document.body.classList.toggle('v30-turbo-ios', turboOn);
         document.body.classList.toggle('v30-instant-tap', instantTapOn);
+        const mask = document.getElementById('v31BlueLightMask');
+        if (mask) mask.style.background = `rgba(255, 162, 40, ${(blueLvl / 100 * 0.36).toFixed(3)})`;
     }
-    applyEngineFlags();
+    applyFlags();
 
-    // Feature #3: Global Crash Guard (prevents unhandled JS errors from freezing UI)
     window.addEventListener('error', (ev) => {
         caughtErrors++;
-        if (ev && ev.preventDefault && /ResizeObserver|Script error|null/i.test(String(ev.message || ''))) {
-            ev.preventDefault();
-        }
+        if (ev && ev.preventDefault && /ResizeObserver|Script error|null/i.test(String(ev.message || ''))) ev.preventDefault();
     });
-    window.addEventListener('unhandledrejection', (ev) => {
-        caughtErrors++;
-        try { ev.preventDefault(); } catch(e) {}
-    });
+    window.addEventListener('unhandledrejection', (ev) => { caughtErrors++; try { ev.preventDefault(); } catch(e) {} });
 
-    // Feature #4: Draggable Reading Focus Ruler
+    // Ruler drag
     const rulerEl = document.getElementById('v30ReadingRuler');
     const rulerHandle = document.getElementById('v30RulerHandle');
     const rulerClose = document.getElementById('v30RulerClose');
     if (rulerHandle && rulerEl) {
-        let dragging = false;
-        const moveTo = (y) => {
-            const clamped = Math.max(64, Math.min(window.innerHeight - 80, y - 22));
-            rulerEl.style.top = clamped + 'px';
-        };
+        let dr = false;
         rulerHandle.addEventListener('pointerdown', (e) => {
-            if (e.target === rulerClose) { toggleRuler(false); return; }
-            dragging = true;
-            try { rulerHandle.setPointerCapture(e.pointerId); } catch(err) {}
+            if (e.target === rulerClose) { rulerOn = false; rulerEl.classList.remove('active'); return; }
+            dr = true; try { rulerHandle.setPointerCapture(e.pointerId); } catch(_) {}
         });
-        rulerHandle.addEventListener('pointermove', (e) => { if (dragging) moveTo(e.clientY); });
-        rulerHandle.addEventListener('pointerup', () => { dragging = false; });
-        rulerHandle.addEventListener('pointercancel', () => { dragging = false; });
-    }
-    function toggleRuler(force) {
-        rulerOn = (typeof force === 'boolean') ? force : !rulerOn;
-        if (rulerEl) rulerEl.classList.toggle('active', rulerOn);
-        toast(rulerOn ? '📏 Đã bật Thước Dẫn Dòng — kéo nút vàng để di chuyển' : 'Đã tắt Thước Dẫn Dòng');
+        rulerHandle.addEventListener('pointermove', (e) => {
+            if (dr) rulerEl.style.top = Math.max(64, Math.min(window.innerHeight - 80, e.clientY - 22)) + 'px';
+        });
+        rulerHandle.addEventListener('pointerup', () => dr = false);
+        rulerHandle.addEventListener('pointercancel', () => dr = false);
     }
 
-    // Feature #5: 20-20-20 Eye Guard Timer
-    function syncEye20Timer() {
+    // Symbol bar
+    const symBar = document.getElementById('v31SymbolBar');
+    if (symBar) {
+        symBar.addEventListener('click', (e) => {
+            if (e.target.id === 'v31SymClose') { symBar.classList.remove('open'); return; }
+            const b = e.target.closest('[data-sym]'); if (!b) return;
+            const txt = b.dataset.sym;
+            if (lastFocusedField && document.body.contains(lastFocusedField)) {
+                const start = lastFocusedField.selectionStart ?? lastFocusedField.value.length;
+                const end = lastFocusedField.selectionEnd ?? lastFocusedField.value.length;
+                const v = lastFocusedField.value || '';
+                lastFocusedField.value = v.slice(0, start) + txt + v.slice(end);
+                lastFocusedField.dispatchEvent(new Event('input', { bubbles: true }));
+                try { lastFocusedField.focus(); } catch(_) {}
+                toast('Đã chèn: ' + txt.trim());
+            } else {
+                copyText(txt.trim());
+            }
+        });
+    }
+
+    function syncEye20() {
         if (eye20Timer) { clearInterval(eye20Timer); eye20Timer = null; }
         if (!eye20On) return;
         eye20Timer = setInterval(() => {
             eye20Sec--;
-            if (eye20Sec <= 0) {
-                eye20Sec = 1200;
-                toast('👁️ Quy tắc 20-20-20: Hãy nhìn xa 6m trong 20 giây để bảo vệ mắt!', 'gold');
-            }
-            const lbl = document.getElementById('v30EyeCountdown');
-            if (lbl) lbl.textContent = Math.floor(eye20Sec / 60) + 'p ' + String(eye20Sec % 60).padStart(2, '0') + 's';
+            if (eye20Sec <= 0) { eye20Sec = 1200; toast('👁️ 20-20-20: Nhìn xa 6m trong 20 giây nhé!', 'gold'); }
+            const el = document.getElementById('v31EyeCd');
+            if (el) el.textContent = Math.floor(eye20Sec/60)+'p '+String(eye20Sec%60).padStart(2,'0')+'s';
         }, 1000);
     }
-    if (eye20On) syncEye20Timer();
+    if (eye20On) syncEye20();
 
-    // Feature #3: Clean RAM & Stuck Audio/Speech
-    window.v30CleanMemory = function() {
-        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(e) {}
-        try { document.querySelectorAll('.game-ripple').forEach(el => el.remove()); } catch(e) {}
-        caughtErrors = 0;
-        toast('🛡️ Đã giải phóng audio & bộ nhớ đệm DOM thành công!', 'gold');
-        if (currentTab === 'engine') renderTab('engine');
-    };
+    // Ambient Noise Synth (Feature #64)
+    let ambCtx = null, ambNode = null, ambGain = null, ambType = 'off';
+    function setAmbientNoise(type, vol) {
+        try {
+            if (ambNode) { ambNode.disconnect(); ambNode = null; }
+            ambType = type;
+            if (type === 'off') return;
+            if (!ambCtx) ambCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (ambCtx.state === 'suspended') ambCtx.resume();
+            const bufSz = 2 * ambCtx.sampleRate;
+            const buf = ambCtx.createBuffer(1, bufSz, ambCtx.sampleRate);
+            const out = buf.getChannelData(0);
+            let last = 0;
+            for (let i = 0; i < bufSz; i++) {
+                const w = Math.random() * 2 - 1;
+                if (type === 'brown') { out[i] = (last + 0.02 * w) / 1.02; last = out[i]; out[i] *= 3.2; }
+                else if (type === 'rain') { out[i] = (last + 0.08 * w) / 1.08; last = out[i]; out[i] *= 1.8; }
+                else { out[i] = w * 0.25; }
+            }
+            const src = ambCtx.createBufferSource(); src.buffer = buf; src.loop = true;
+            ambGain = ambCtx.createGain(); ambGain.gain.value = (vol ?? 0.25);
+            src.connect(ambGain); ambGain.connect(ambCtx.destination); src.start();
+            ambNode = src;
+        } catch(e) {}
+    }
 
-    // ================= DATA FOR FEATURES 6-20 =================
+    // Active timers inside modal (auto-cleaned on close/tab switch)
+    let modalTimers = [];
+    const addModalTimer = (id) => { modalTimers.push(id); return id; };
+    const clearModalTimers = () => { modalTimers.forEach(id => clearInterval(id)); modalTimers = []; };
+
+    // ================= 70 FEATURES REGISTRY =================
     const LINKERS = {
-        'Tương phản': ['Nevertheless (B8)', 'Notwithstanding this (B8.5)', 'Conversely (B8)', 'By contrast (B7.5)', 'Albeit + adj/phrase (B8.5)', 'Whereas (B7.5)'],
-        'Nguyên nhân': ['Consequently (B7.5)', 'Hence (B8)', 'Thereby + V-ing (B8.5)', 'Stemming from (B8)', 'Owing to the fact that (B7.5)', 'As a corollary (B8.5)'],
-        'Bổ sung': ['Furthermore (B7.5)', 'Moreover (B7.5)', 'In addition to this (B7)', 'Equally important (B8)', 'Compounding this issue (B8.5)', 'Not only... but also (B7.5)'],
-        'Nhượng bộ': ['Admittedly (B8)', 'Granted that (B8)', 'While it is undeniable that (B8)', 'Be that as it may (B8.5)', 'Even though (B7)', 'Despite the merits of (B8)'],
-        'Ví dụ': ['A prime example of this is (B8)', 'To illustrate this point (B7.5)', 'This is exemplified by (B8.5)', 'Notably (B8)', 'Specifically (B7.5)', 'Case in point (B8)'],
-        'Kết luận': ['In conclusion (B7)', 'All things considered (B8)', 'On balance (B8.5)', 'Ultimately (B8)', 'To recapitulate (B8.5)', 'Taking everything into account (B8)']
+        'Tương phản': ['Nevertheless', 'Notwithstanding this', 'Conversely', 'By contrast', 'Albeit', 'Whereas'],
+        'Nguyên nhân': ['Consequently', 'Hence', 'Thereby + V-ing', 'Stemming from', 'Owing to the fact that', 'As a corollary'],
+        'Bổ sung': ['Furthermore', 'Moreover', 'Equally important', 'Compounding this issue', 'In addition to this'],
+        'Nhượng bộ': ['Admittedly', 'Granted that', 'While it is undeniable that', 'Be that as it may', 'Despite the merits of'],
+        'Ví dụ': ['A prime example of this is', 'This is exemplified by', 'Notably', 'To illustrate this point'],
+        'Kết luận': ['On balance', 'All things considered', 'Ultimately', 'To recapitulate']
     };
-
-    const INFORMAL_MAP = [
-        [/\ba lot of\b/gi, 'a substantial number of'],
-        [/\blots of\b/gi, 'numerous'],
-        [/\bkids\b/gi, 'children'],
-        [/\bget\b/gi, 'obtain'],
-        [/\bbig\b/gi, 'significant'],
-        [/\bgood\b/gi, 'beneficial'],
-        [/\bbad\b/gi, 'detrimental'],
-        [/\breally\b/gi, 'considerably'],
-        [/\bvery\b/gi, 'exceedingly'],
-        [/\bthink\b/gi, 'contend'],
-        [/\bshow\b/gi, 'demonstrate'],
-        [/\bhelp\b/gi, 'facilitate'],
-        [/\bmake\b/gi, 'generate'],
-        [/\buse\b/gi, 'employ'],
-        [/\bmore and more\b/gi, 'an increasing number of'],
-        [/\bnowadays\b/gi, 'in contemporary society'],
-        [/\bthing\b/gi, 'factor'],
-        [/\bthings\b/gi, 'aspects'],
-        [/\bstuff\b/gi, 'materials'],
-        [/\bcan't\b/gi, 'cannot'],
-        [/\bdon't\b/gi, 'do not'],
-        [/\bwon't\b/gi, 'will not'],
-        [/\bit's\b/gi, 'it is'],
-        [/\bpretty\b/gi, 'relatively']
+    const INFORMAL = [
+        [/\ba lot of\b/gi,'a substantial number of'],[/\blots of\b/gi,'numerous'],[/\bkids\b/gi,'children'],
+        [/\bget\b/gi,'obtain'],[/\bbig\b/gi,'significant'],[/\bgood\b/gi,'beneficial'],[/\bbad\b/gi,'detrimental'],
+        [/\breally\b/gi,'considerably'],[/\bvery\b/gi,'exceedingly'],[/\bthink\b/gi,'contend'],[/\bshow\b/gi,'demonstrate'],
+        [/\bhelp\b/gi,'facilitate'],[/\bnowadays\b/gi,'in contemporary society'],[/\bcan't\b/gi,'cannot'],[/\bdon't\b/gi,'do not']
     ];
-
-    const PARAPHRASE_TRAPS = [
-        ['rarely / seldom', 'hardly ever / infrequent / scarcely'],
-        ['abandon', 'give up / discard / cease to support'],
-        ['majority', 'most / the bulk of / over half'],
-        ['solely / exclusively', 'only / purely (bẫy cực hay gặp trong T/F/NG!)'],
-        ['mandatory', 'compulsory / obligatory / required by law'],
-        ['deteriorate', 'worsen / decline in quality / degrade'],
-        ['alleviate', 'ease / mitigate / lessen the severity'],
-        ['ubiquitous', 'found everywhere / pervasive / omnipresent'],
-        ['lucrative', 'profitable / financially rewarding'],
-        ['feasible', 'viable / practicable / achievable'],
-        ['fluctuate', 'vary irregularly / rise and fall'],
-        ['indigenous', 'native / original inhabitants / local'],
-        ['obsolete', 'outdated / no longer in use / superseded'],
-        ['prevalent', 'widespread / common / predominant'],
-        ['skeptical', 'doubtful / unconvinced / questioning'],
-        ['unprecedented', 'never seen before / unparalleled'],
-        ['negligible', 'tiny / insignificant / minimal'],
-        ['incentive', 'motivation / encouragement / financial reward'],
-        ['discrepancy', 'difference / inconsistency / mismatch'],
-        ['prohibit', 'ban / forbid / outlaw / restrict']
+    const WORDY = [
+        [/\bin order to\b/gi,'to'],[/\bdue to the fact that\b/gi,'because'],[/\bat this point in time\b/gi,'currently'],
+        [/\bin the event that\b/gi,'if'],[/\bhas the ability to\b/gi,'can'],[/\bmake a decision\b/gi,'decide'],
+        [/\ba large number of\b/gi,'many'],[/\bfor the purpose of\b/gi,'for']
     ];
-
-    const TFNG_DRILLS = [
-        { p: 'The museum was initially funded by private donors in 1920 before receiving state grants in 1954.', q: 'The government financed the museum from the very beginning.', a: 'FALSE', why: 'Đoạn văn nói ban đầu (1920) do nhà tài trợ tư nhân cấp vốn, đến 1954 mới có trợ cấp nhà nước → Trái ngược (FALSE).' },
-        { p: 'Many urban commuters prefer cycling during summer months due to lower fuel costs.', q: 'Cycling is the fastest mode of transport in the city center.', a: 'NOT GIVEN', why: 'Đoạn văn chỉ nêu lý do tiết kiệm xăng, hoàn toàn không so sánh tốc độ nhanh nhất → NOT GIVEN.' },
-        { p: 'All participants in the clinical trial were required to abstain from caffeine for 48 hours.', q: 'No trial volunteers were permitted to consume coffee for two days.', a: 'TRUE', why: 'abstain from caffeine for 48 hours = không được uống cà phê trong 2 ngày → TRUE.' },
-        { p: 'Archaeologists discovered pottery fragments that closely resemble those found in northern Greece.', q: 'The pottery was definitely imported from northern Greece.', a: 'NOT GIVEN', why: 'Chỉ nói "closely resemble" (rất giống), không khẳng định là nhập khẩu từ đó → NOT GIVEN.' },
-        { p: 'Contrary to popular belief, the desert receives more annual rainfall than several coastal towns.', q: 'Most people assume the desert is drier than those coastal towns.', a: 'TRUE', why: '"Contrary to popular belief" xác nhận số đông vẫn nghĩ ngược lại → TRUE.' },
-        { p: 'Solar panel efficiency has doubled over the past decade, though installation costs remain high for rural households.', q: 'Rural families can now afford solar panels more easily than urban residents.', a: 'NOT GIVEN', why: 'Không hề có phép so sánh khả năng chi trả giữa nông thôn và thành thị → NOT GIVEN.' }
-    ];
-
-    const WPM_PASSAGES = [
-        { title: 'Urban Rewilding (118 từ)', words: 118, text: 'Cities across Europe are increasingly turning abandoned industrial zones into miniature forests and wildflower corridors. Rather than planting ornamental lawns that demand heavy irrigation and chemical fertilisers, urban planners now favour native species that support pollinators and absorb excess rainwater. Recent ecological audits in Rotterdam and Milan indicate that these rewilded pockets can reduce local street temperatures by up to three degrees Celsius during heatwaves. Equally significant is the psychological benefit: residents living within five minutes of unmanaged green spaces report lower stress levels than those surrounded solely by concrete. Although critics initially worried that untidy vegetation might attract pests, careful perimeter maintenance has largely dispelled those concerns.' },
-        { title: 'Deep-Sea Bioluminescence (114 từ)', words: 114, text: 'Beneath two hundred metres of ocean water, sunlight fades almost completely, yet life remains surprisingly luminous. More than three-quarters of deep-sea organisms generate their own light through a chemical reaction involving luciferin and oxygen. Far from serving a single purpose, bioluminescence acts as a versatile survival toolkit. Certain lanternfish emit faint blue glows along their bellies to match the dim light from above, hiding their silhouettes from predators below. Meanwhile, deep-sea anglerfish dangle glowing lures to attract unsuspecting prey in pitch darkness. Marine biologists are now studying these cold-light enzymes to develop ultra-sensitive medical imaging markers that operate without generating tissue-damaging heat.' }
-    ];
-
-    const SPEAKING_CARDS = [
-        { part: 'Part 2', topic: 'Describe a skill you learned outside school that proved very useful.', cues: ['What the skill is', 'How and when you learned it', 'Why you decided to learn it', 'Explain how it helps you today'] },
-        { part: 'Part 2', topic: 'Describe a quiet place where you like to study or concentrate.', cues: ['Where this place is', 'How often you go there', 'What you usually do there', 'Why it helps you focus better'] },
-        { part: 'Part 2', topic: 'Describe an innovative piece of technology you find indispensable.', cues: ['What the technology is', 'When you started using it', 'What problems it solves for you', 'How your routine would change without it'] },
-        { part: 'Part 3', topic: 'Education & AI', cues: ['Will AI tutors eventually replace classroom teachers?', 'Should schools restrict smartphone use during lessons?', 'How can students avoid over-reliance on automated tools?'] },
-        { part: 'Part 1', topic: 'Daily Routines & Sleep', cues: ['Are you more productive in the morning or at night?', 'Has your daily routine changed compared to last year?', 'What helps you unwind after a demanding day?'] }
-    ];
-
-    const FILLERS = {
-        'Câu giờ tự nhiên': ["That's an intriguing question — off the top of my head...", "Let me think for a second, because I haven't really considered that before...", "Well, to put it simply...", "Come to think of it..."],
-        'Đưa quan điểm': ["From my perspective, it largely depends on...", "I'm inclined to believe that...", "If I had to weigh both sides, I'd say...", "What strikes me most is that..."],
-        'Mở rộng ý': ["To give you a concrete example...", "Another angle worth mentioning is...", "On top of that, I've noticed that...", "That ties directly into..."],
-        'Chốt câu mượt': ["So all in all, I'd say it's a double-edged sword.", "At the end of the day, balance is what matters.", "That's pretty much how I see it."]
+    const EVIDENCE_BANK = {
+        'Education': 'Finland reformed its national curriculum to prioritize critical inquiry over rote memorization, consistently ranking among top OECD nations.',
+        'Environment': 'Denmark now generates over half of its electricity from wind turbines, demonstrating that renewable grids can sustain industrial economies.',
+        'Technology & AI': 'Automated diagnostic imaging in modern hospitals detects early-stage tumors with higher accuracy than manual screening alone.',
+        'Urbanization': 'Singapore mitigates traffic congestion through electronic road pricing combined with high-frequency public transit.',
+        'Health': 'The UK sugar tax on soft drinks prompted manufacturers to cut sugar content by nearly 30% within three years.',
+        'Work & Economy': 'Trials of a four-day workweek in Iceland maintained productivity while significantly reducing employee burnout.'
     };
-
+    const PARAPHRASES = [
+        ['rarely / seldom','hardly ever / scarcely'],['abandon','give up / discard'],['majority','the bulk of / over half'],
+        ['solely / exclusively','only / purely (bẫy T/F/NG!)'],['mandatory','compulsory / obligatory'],
+        ['deteriorate','worsen / degrade'],['alleviate','mitigate / ease'],['ubiquitous','found everywhere / pervasive'],
+        ['feasible','viable / practicable'],['fluctuate','vary irregularly'],['obsolete','outdated / superseded'],
+        ['negligible','insignificant / minimal'],['discrepancy','mismatch / inconsistency'],['prohibit','ban / outlaw']
+    ];
+    const ROOTS = [
+        ['bene-','tốt (beneficial, benevolent)'],['mal-','xấu (malnutrition, malfunction)'],['chron-','thời gian (chronological, chronic)'],
+        ['omni-','tất cả (omnipresent, omnivore)'],['bio-','sự sống (biodiversity, biodegradable)'],['geo-','trái đất (geothermal, geology)'],
+        ['anti-','chống lại (antibiotic, antisocial)'],['auto-','tự động (autonomous, automation)'],['inter-','giữa (interdependent, interact)'],
+        ['trans-','vượt qua (transform, transparent)'],['-phobia','nỗi sợ (xenophobia, claustrophobia)'],['-cracy','chế độ (democracy, bureaucracy)']
+    ];
+    const DISTRACTORS = [
+        ['Actually, wait — let me check again...', 'Đáp án ngay trước đó là BẪY, đáp án thật ở sau!'],
+        ['We used to hold it on Tuesday, but this term...', 'Thì quá khứ "used to" = bẫy, chú ý mốc hiện tại!'],
+        ['I thought it was £45, oh sorry, that excludes tax...', 'Giá thật sẽ cao hơn con số vừa nghe!'],
+        ['Rather than the main hall, we moved to...', '"Rather than X" = loại X, chọn vế sau!'],
+        ['Normally it opens at 9, except on Fridays when...', 'Chú ý từ ngoại lệ "except / unless / however"!']
+    ];
+    const UK_US_AU = [
+        ['flat (UK)','apartment (US)','unit (AU)'],['lift (UK)','elevator (US)','lift (AU)'],
+        ['autumn (UK)','fall (US)','autumn (AU)'],['chemist (UK)','pharmacy (US)','chemist (AU)'],
+        ['petrol (UK)','gasoline (US)','petrol (AU)'],['rubbish (UK)','garbage (US)','rubbish (AU)'],
+        ['fortnight (UK)','two weeks (US)','fortnight (AU)'],['colour/centre (UK)','color/center (US)','colour/centre (AU)']
+    ];
+    const IDIOMS = [
+        ['a double-edged sword','con dao hai lưỡi — AI is a double-edged sword for creative industries.'],
+        ['in the long run','về lâu dài — Investing in clean energy pays off in the long run.'],
+        ['once in a blue moon','hiếm khi — I only eat fast food once in a blue moon.'],
+        ['hit the nail on the head','nói trúng phóc — That report hit the nail on the head.'],
+        ['a breath of fresh air','làn gió mới — Her teaching style was a breath of fresh air.'],
+        ['burn the midnight oil','thức khuya học/làm — I had to burn the midnight oil before finals.']
+    ];
     const STRESS_WORDS = [
-        ['develop', 'de-VEL-op', '/dɪˈvel.əp/', 'Không đọc DE-ve-lop'],
-        ['economy', 'e-CON-o-my', '/ɪˈkɒn.ə.mi/', 'Nhấn âm 2, không nhấn âm 1'],
-        ['photography', 'pho-TOG-ra-phy', '/fəˈtɒɡ.rə.fi/', 'Nhấn âm 2 (khác PHO-to)'],
-        ['colleague', 'COL-league', '/ˈkɒl.iːɡ/', 'Nhấn âm 1, âm cuối /g/'],
-        ['determine', 'de-TER-mine', '/dɪˈtɜː.mɪn/', 'Đuôi -mine đọc /mɪn/, không /maɪn/'],
-        ['environment', 'en-VI-ron-ment', '/ɪnˈvaɪ.rən.mənt/', 'Nhấn âm 2, nuốt nhẹ chữ r'],
-        ['comfortable', 'COMF-ta-ble', '/ˈkʌm.fə.tə.bəl/', '3 âm tiết, không đọc com-for-ta-ble'],
-        ['vegetable', 'VEJ-ta-ble', '/ˈvedʒ.tə.bəl/', '3 âm tiết gọn'],
-        ['entrepreneur', 'on-tre-pre-NEUR', '/ˌɒn.trə.prəˈnɜːr/', 'Nhấn âm cuối -NEUR'],
-        ['phenomenon', 'phe-NOM-e-non', '/fəˈnɒm.ɪ.nən/', 'Nhấn âm 2'],
-        ['academic', 'ac-a-DEM-ic', '/ˌæk.əˈdem.ɪk/', 'Nhấn ngay trước -ic'],
-        ['contribute', 'con-TRIB-ute', '/kənˈtrɪb.juːt/', 'Nhấn âm 2']
+        ['develop','de-VEL-op','/dɪˈvel.əp/'],['economy','e-CON-o-my','/ɪˈkɒn.ə.mi/'],
+        ['photography','pho-TOG-ra-phy','/fəˈtɒɡ.rə.fi/'],['comfortable','COMF-ta-ble','/ˈkʌm.fə.tə.bəl/'],
+        ['entrepreneur','on-tre-pre-NEUR','/ˌɒn.trə.prəˈnɜːr/'],['phenomenon','phe-NOM-e-non','/fəˈnɒm.ɪ.nən/'],
+        ['colleague','COL-league','/ˈkɒl.iːɡ/'],['contribute','con-TRIB-ute','/kənˈtrɪb.juːt/']
+    ];
+    const COLLOCS = [
+        ['alleviate','poverty'],['mitigate','climate risks'],['foster','innovation'],
+        ['curb','carbon emissions'],['allocate','public funding'],['bridge','the digital divide']
+    ];
+    const ERROR_SENTENCES = [
+        { s: 'Despite of the heavy rain, the marathon continued.', fix: 'Despite the heavy rain (bỏ "of" sau Despite!)' },
+        { s: 'We need to discuss about environmental protection.', fix: 'discuss environmental protection (không dùng "about" sau discuss!)' },
+        { s: 'The website provides many useful informations.', fix: 'much useful information ("information" là danh từ không đếm được!)' },
+        { s: 'Neither the teacher nor the students was late.', fix: 'were late (động từ chia theo chủ ngữ gần nhất "students"!)' },
+        { s: 'If I would have more time, I would study abroad.', fix: 'If I had more time (không dùng "would" trong mệnh đề If!)' }
+    ];
+    const SYN_BOMBS = [
+        { w: 'ubiquitous', ans: 'omnipresent', opts: ['omnipresent','fragile','scarce','obsolete'] },
+        { w: 'mitigate', ans: 'alleviate', opts: ['aggravate','alleviate','neglect','fabricate'] },
+        { w: 'lucrative', ans: 'profitable', opts: ['profitable','hazardous','trivial','mundane'] },
+        { w: 'feasible', ans: 'viable', opts: ['futile','viable','erratic','ambiguous'] },
+        { w: 'deteriorate', ans: 'degrade', opts: ['flourish','degrade','stabilize','enhance'] }
+    ];
+    const CONTEXT_CLUES = [
+        { s: 'Because the new tax policy was so **stringent**, many small factories struggled to comply.', ans: 'strict / severe', opts: ['strict / severe','generous','temporary'] },
+        { s: 'The scientist remained **skeptical** until independent labs replicated the results.', ans: 'doubtful', opts: ['enthusiastic','doubtful','careless'] },
+        { s: 'Smartphones have rendered standalone pocket calculators virtually **obsolete**.', ans: 'outdated', opts: ['expensive','outdated','essential'] }
+    ];
+    const FORTUNES = [
+        '🌟 "Consistency beats intensity." Hôm nay ưu tiên 15 phút Reading Skimming sẽ rất vào!',
+        '🔥 "Precision in vocabulary unlocks Band 8.0." Hôm nay thử dùng 2 Collocations mới khi viết!',
+        '💎 "Slow is smooth, smooth is fast." Hôm nay luyện chậm Listening Section 1 để tuyệt đối 10/10!',
+        '⚡ "Speak to communicate, not to impress." Hôm nay tập nói 2 phút không dừng với P.R.E.P!'
     ];
 
-    const COLLOC_PAIRS = [
-        ['alleviate', 'poverty'],
-        ['mitigate', 'climate risks'],
-        ['foster', 'innovation'],
-        ['bridge', 'the digital divide'],
-        ['curb', 'carbon emissions'],
-        ['allocate', 'public funding'],
-        ['exacerbate', 'social inequality'],
-        ['implement', 'stringent regulations']
-    ];
+    const FEATURES = [
+        // ===== ENGINE & iOS (1-10) =====
+        { id:1, cat:'engine', title:'1. ⚡ Turbo 120Hz (Chống Lag & Crash iOS)', tag:'Engine', keys:'lag crash mượt gpu blur',
+          html:() => `<div class="v31-desc">Tắt blur GPU nặng trên thẻ cuộn (giảm ~85% VRAM) giúp iPhone 15 Pro Max lướt 120fps không văng web.</div><button type="button" class="v31-btn ${turboOn?'on':''}" id="f1btn">${turboOn?'✅ Turbo 120Hz: BẬT':'Bật Turbo 120Hz'}</button>`,
+          bind:el => { el.querySelector('#f1btn').onclick = () => { turboOn=!turboOn; lsSet('v30_turbo_ios',turboOn?'1':'0'); applyFlags(); toast(turboOn?'⚡ Đã bật Turbo 120Hz':'Đã tắt Turbo'); renderList(); }; }
+        },
+        { id:2, cat:'engine', title:'2. 🎯 Instant Tap Engine & Sửa Bàn Phím iOS', tag:'0ms', keys:'chạm nhấn bàn phím keyboard',
+          html:() => `<div class="v31-desc">Bấm nút ăn ngay 0ms + đã tách riêng chế độ <code>touch-action: auto</code> & <code>16px</code> để bàn phím iOS luôn bật chuẩn trong Writing CBT.</div><div class="v31-row"><button type="button" class="v31-btn ${instantTapOn?'on':''}" id="f2tog">${instantTapOn?'✅ Instant Tap: BẬT':'Bật Instant Tap'}</button><button type="button" class="v31-btn primary" id="f2tst">👆 Test Chạm (0)</button></div>`,
+          bind:el => { let c=0; el.querySelector('#f2tog').onclick=()=>{instantTapOn=!instantTapOn;lsSet('v30_instant_tap',instantTapOn?'1':'0');applyFlags();renderList();}; el.querySelector('#f2tst').onclick=function(){c++;this.textContent='⚡ Ăn ngay! ('+c+')';}; }
+        },
+        { id:3, cat:'engine', title:'3. 🛡️ Crash Guard & Dọn RAM 1 Chạm', tag:'RAM', keys:'crash dọn ram audio lỗi',
+          html:() => `<div class="v31-desc">Tự chặn lỗi JS ngầm (đã chặn: <b>${caughtErrors}</b>) và giải phóng bộ nhớ audio/speech kẹt chỉ với 1 chạm.</div><button type="button" class="v31-btn primary" id="f3btn">🧹 Dọn RAM & Reset Audio</button>`,
+          bind:el => { el.querySelector('#f3btn').onclick=()=>{ try{window.speechSynthesis.cancel();}catch(_){} setAmbientNoise('off'); caughtErrors=0; toast('🛡️ Đã dọn sạch RAM & Audio!','gold'); renderList(); }; }
+        },
+        { id:4, cat:'engine', title:'4. 📏 Thước Dẫn Dòng Đọc (Reading Ruler)', tag:'Reading', keys:'thước dòng đọc mắt',
+          html:() => `<div class="v31-desc">Thanh highlight dòng đọc kéo lên/xuống mượt mà khi làm bài Reading dài.</div><button type="button" class="v31-btn ${rulerOn?'on':''}" id="f4btn">${rulerOn?'✅ Đang hiện Thước':'📏 Bật Thước Dẫn Dòng'}</button>`,
+          bind:el => { el.querySelector('#f4btn').onclick=()=>{ rulerOn=!rulerOn; if(rulerEl) rulerEl.classList.toggle('active',rulerOn); toast(rulerOn?'📏 Đã bật Thước Dẫn Dòng':'Đã tắt Thước'); renderList(); }; }
+        },
+        { id:5, cat:'engine', title:'5. 👁️ Nhắc Bảo Vệ Mắt 20-20-20', tag:'Sức khỏe', keys:'mắt nghỉ 20-20-20',
+          html:() => `<div class="v31-desc">Nhắc nhìn xa 6m trong 20s mỗi 20 phút học. Trạng thái: <b id="v31EyeCd">${eye20On?Math.floor(eye20Sec/60)+'p '+String(eye20Sec%60).padStart(2,'0')+'s':'Tắt'}</b></div><button type="button" class="v31-btn ${eye20On?'on':''}" id="f5btn">${eye20On?'✅ Đang bật 20-20-20':'👁️ Bật Nhắc Mắt'}</button>`,
+          bind:el => { el.querySelector('#f5btn').onclick=()=>{ eye20On=!eye20On; lsSet('v30_eye20',eye20On?'1':'0'); eye20Sec=1200; syncEye20(); renderList(); }; }
+        },
+        { id:6, cat:'engine', title:'6. 🔋 Tiết Kiệm Pin OLED Đen Tuyền', tag:'MỚI', keys:'pin oled tiết kiệm đen',
+          html:() => `<div class="v31-desc">Chuyển nền sang đen tuyệt đối (#000) giúp màn hình OLED iPhone 15 Pro Max tiết kiệm tối đa pin khi học khuya.</div><button type="button" class="v31-btn" id="f6btn">🔋 Bật / Tắt OLED True-Black</button>`,
+          bind:el => { el.querySelector('#f6btn').onclick=()=>{ if(typeof v13ToggleOledSaver==='function'){v13ToggleOledSaver();} else {document.documentElement.classList.toggle('v13-oled-saver'); toast('🔋 Đã đổi chế độ OLED!');} }; }
+        },
+        { id:7, cat:'engine', title:'7. 🔊 Âm Thanh Chạm Cơ Học (Click Synth)', tag:'MỚI', keys:'âm thanh click cơ học tactile',
+          html:() => `<div class="v31-desc">Phát tiếng "tách" cơ học siêu nhẹ bằng Web Audio API mỗi khi bấm nút, tăng cảm giác tương tác cực đã.</div><button type="button" class="v31-btn ${clickSfxOn?'on':''}" id="f7btn">${clickSfxOn?'🔊 Click Cơ Học: BẬT':'🔇 Bật Tiếng Click Cơ Học'}</button>`,
+          bind:el => { el.querySelector('#f7btn').onclick=()=>{ clickSfxOn=!clickSfxOn; lsSet('v31_click_sfx',clickSfxOn?'1':'0'); if(clickSfxOn) playMechClick(); renderList(); }; }
+        },
+        { id:8, cat:'engine', title:'8. 📱 Đo FPS & Độ Mượt Màn Hình Thực Tế', tag:'MỚI', keys:'fps tốc độ khung hình 120hz',
+          html:() => `<div class="v31-desc">Kiểm tra tốc độ khung hình thực tế của trình duyệt ngay lúc này.</div><div class="v31-row"><button type="button" class="v31-btn primary" id="f8btn">📊 Đo FPS (2 giây)</button><span class="v31-badge" id="f8out">Chưa đo</span></div>`,
+          bind:el => { el.querySelector('#f8btn').onclick=()=>{ let frames=0, t0=performance.now(); const out=el.querySelector('#f8out'); out.textContent='Đang đo...'; const loop=()=>{ frames++; const dt=performance.now()-t0; if(dt<2000) requestAnimationFrame(loop); else out.textContent=Math.round(frames*1000/dt)+' FPS'; }; requestAnimationFrame(loop); }; }
+        },
+        { id:9, cat:'engine', title:'9. 🌙 Bộ Lọc Ánh Sáng Xanh Ban Đêm', tag:'MỚI', keys:'ánh sáng xanh đêm dịu mắt vàng',
+          html:() => `<div class="v31-desc">Phủ lớp lọc hổ phách ấm chống chói mắt khi ôn bài khuya (0–100%).</div><input type="range" id="f9rng" min="0" max="100" value="${blueLvl}" style="width:100%;"><div class="v31-out" id="f9out">Mức lọc hiện tại: ${blueLvl}%</div>`,
+          bind:el => { el.querySelector('#f9rng').oninput=function(){ blueLvl=Number(this.value); lsSet('v31_blue_lvl',blueLvl); applyFlags(); el.querySelector('#f9out').textContent='Mức lọc hiện tại: '+blueLvl+'%'; }; }
+        },
+        { id:10, cat:'engine', title:'10. ⌨️ Thanh Chèn Nhanh Học Thuật Nổi', tag:'MỚI', keys:'bàn phím nhanh ký tự chèn',
+          html:() => `<div class="v31-desc">Bật thanh nổi nhỏ ở cuối màn hình để chèn 1 chạm các từ nối Band 8.0, dấu gạch dài (—), £, % vào ô đang viết.</div><button type="button" class="v31-btn" id="f10btn">⌨️ Bật / Tắt Thanh Chèn Nhanh</button>`,
+          bind:el => { el.querySelector('#f10btn').onclick=()=>{ if(symBar){ symBar.classList.toggle('open'); toast(symBar.classList.contains('open')?'⌨️ Đã bật Thanh Chèn Nhanh':'Đã tắt Thanh Chèn Nhanh'); } }; }
+        },
 
-    // ================= MODAL & LAZY TAB RENDERER =================
-    const backdrop = document.getElementById('v30LabBackdrop');
-    const bodyEl = document.getElementById('v30LabBody');
-    let currentTab = 'engine';
-    let tfIdx = 0, tfScore = 0;
-    let wpmStart = 0, wpmIdx = 0;
-    let drillTarget = '';
-    let spkTimer = null, spkSec = 60, spkCardIdx = 0;
-    let matchSelLeft = null, matchSolved = [], matchCombo = 0, matchRound = [];
+        // ===== WRITING PRO (11-22) =====
+        { id:11, cat:'writing', title:'11. 🔗 Kho Từ Nối Học Thuật (Band 7–8.5)', tag:'Copy 1 chạm', keys:'từ nối linking cohesive writing',
+          html:() => { const ks=Object.keys(LINKERS); return `<div class="v31-row" id="f11c">${ks.map((k,i)=>`<button type="button" class="v31-chip ${i===0?'active':''}" data-k="${k}">${k}</button>`).join('')}</div><div class="v31-row" id="f11l" style="margin-top:7px;"></div>`; },
+          bind:el => { const draw=(k)=>{ const b=el.querySelector('#f11l'); b.innerHTML=(LINKERS[k]||[]).map(x=>`<button type="button" class="v31-chip" data-cp="${x}">${x}</button>`).join(''); b.querySelectorAll('[data-cp]').forEach(x=>x.onclick=()=>copyText(x.dataset.cp)); }; draw(Object.keys(LINKERS)[0]); el.querySelector('#f11c').onclick=(e)=>{ const b=e.target.closest('[data-k]'); if(!b) return; el.querySelectorAll('#f11c .v31-chip').forEach(x=>x.classList.toggle('active',x===b)); draw(b.dataset.k); }; }
+        },
+        { id:12, cat:'writing', title:'12. 📊 Bộ Mô Tả Biểu Đồ Task 1', tag:'Task 1', keys:'biểu đồ chart trend task 1',
+          html:() => `<div class="v31-grid2" style="margin-bottom:6px;"><select class="v31-select" id="f12t"><option value="surge">Tăng vọt (Surge)</option><option value="plummet">Giảm mạnh (Plummet)</option><option value="fluctuate">Dao động (Fluctuate)</option><option value="peak">Đạt đỉnh (Peak)</option><option value="plateau">Đi ngang (Plateau)</option></select><input class="v31-input" id="f12s" value="solar power output"></div><div class="v31-row"><button type="button" class="v31-btn primary" id="f12g">✨ Sinh Câu B8.0</button><button type="button" class="v31-btn" id="f12cp">📋 Copy</button></div><div class="v31-out" id="f12o">Bấm "Sinh Câu B8.0" để tạo câu mẫu.</div>`,
+          bind:el => { const m={surge:s=>`${s} experienced a dramatic surge, nearly doubling over the period.`,plummet:s=>`There was a precipitous decline in ${s} before it stabilized.`,fluctuate:s=>`${s} fluctuated noticeably within a narrow margin.`,peak:s=>`Reaching its zenith mid-period, ${s} subsequently tapered off.`,plateau:s=>`Having climbed initially, ${s} plateaued at a steady level.`}; el.querySelector('#f12g').onclick=()=>{ const s=(el.querySelector('#f12s').value||'the figure').trim(); el.querySelector('#f12o').textContent=m[el.querySelector('#f12t').value](s); }; el.querySelector('#f12cp').onclick=()=>copyText(el.querySelector('#f12o').textContent); }
+        },
+        { id:13, cat:'writing', title:'13. 🧪 X-Ray Độ Phức Tạp Câu Writing', tag:'Grammar', keys:'chấm phức tạp câu x-ray grammar',
+          html:() => `<textarea class="v31-textarea" id="f13i" rows="2" placeholder="Dán đoạn Writing của bạn..."></textarea><div class="v31-row" style="margin-top:6px;"><button type="button" class="v31-btn primary" id="f13b">🔬 Phân Tích</button></div><div class="v31-out" id="f13o">Đo số từ, độ dài câu TB, câu phức & từ lặp.</div>`,
+          bind:el => { el.querySelector('#f13b').onclick=()=>{ const t=(el.querySelector('#f13i').value||'').trim(); if(!t) return toast('Hãy dán 1 đoạn văn trước!'); const w=t.split(/\s+/).filter(Boolean), s=t.split(/[.!?]+/).filter(x=>x.trim()), c=(t.match(/\b(although|whereas|while|which|because|unless|despite|however|consequently)\b/gi)||[]).length; el.querySelector('#f13o').textContent=`• Từ: ${w.length} | Câu: ${s.length} | TB: ${(w.length/Math.max(1,s.length)).toFixed(1)} từ/câu | Liên từ phức: ${c}`; }; }
+        },
+        { id:14, cat:'writing', title:'14. 🚫 Bộ Lọc Informal → Academic', tag:'Band 8.0', keys:'informal academic formalizer nâng cấp từ',
+          html:() => `<textarea class="v31-textarea" id="f14i" rows="2" placeholder="VD: Nowadays a lot of kids think it's really good."></textarea><div class="v31-row" style="margin-top:6px;"><button type="button" class="v31-btn primary" id="f14b">⚡ Nâng Cấp</button><button type="button" class="v31-btn" id="f14cp">📋 Copy</button></div><div class="v31-out" id="f14o">Tự thay thế từ văn nói sang từ vựng học thuật.</div>`,
+          bind:el => { el.querySelector('#f14b').onclick=()=>{ let t=(el.querySelector('#f14i').value||"Nowadays a lot of kids think it's really good.").trim(); let n=0; INFORMAL.forEach(([r,p])=>{if(r.test(t)){n++;t=t.replace(r,p);}}); el.querySelector('#f14o').textContent=`(${n} nâng cấp)\n${t}`; }; el.querySelector('#f14cp').onclick=()=>copyText(el.querySelector('#f14o').textContent); }
+        },
+        { id:15, cat:'writing', title:'15. 📐 Trình Dựng Dàn Ý Task 2 (4 Đoạn)', tag:'Blueprint', keys:'dàn ý essay task 2 outline',
+          html:() => `<div class="v31-grid2" style="margin-bottom:6px;"><select class="v31-select" id="f15t"><option value="opinion">Opinion</option><option value="discuss">Discuss Both Views</option><option value="adv">Advantages / Disadv</option><option value="prob">Problem & Solution</option></select><input class="v31-input" id="f15s" value="remote work"></div><button type="button" class="v31-btn primary" id="f15b">📐 Dựng Dàn Ý</button><div class="v31-out" id="f15o">Chọn dạng đề + chủ đề để tạo khung 4 đoạn.</div>`,
+          bind:el => { el.querySelector('#f15b').onclick=()=>{ const tp=(el.querySelector('#f15s').value||'this trend').trim(), k=el.querySelector('#f15t').value; const map={opinion:`Intro: Paraphrase "${tp}" + Thesis.\nBody 1: Luận điểm cốt lõi + Ví dụ.\nBody 2: Nhượng bộ (Admittedly...) + Phản biện.\nConclusion: Khẳng định lại quan điểm.`,discuss:`Intro: Nêu 2 luồng ý kiến về "${tp}" + Quan điểm cá nhân.\nBody 1: Phân tích View A.\nBody 2: Phân tích View B (phe ủng hộ).\nConclusion: Tóm tắt & chốt.`,adv:`Intro: Giới thiệu "${tp}" + Lợi ích có vượt hạn chế không?\nBody 1: Hạn chế (Granted...).\nBody 2: Ưu điểm vượt trội (Notwithstanding...).\nConclusion: Chốt cán cân.`,prob:`Intro: Thực trạng "${tp}".\nBody 1: 2 nguyên nhân gốc rễ.\nBody 2: 2 giải pháp từ Chính phủ & cá nhân.\nConclusion: Tóm gọn & triển vọng.`}; el.querySelector('#f15o').textContent=map[k]; }; }
+        },
+        { id:16, cat:'writing', title:'16. ✂️ Máy Rút Gọn Câu Rườm Rà (Conciseness)', tag:'MỚI', keys:'rút gọn súc tích wordy concise',
+          html:() => `<textarea class="v31-textarea" id="f16i" rows="2" placeholder="VD: In order to make a decision due to the fact that a large number of people..."></textarea><div class="v31-row" style="margin-top:6px;"><button type="button" class="v31-btn primary" id="f16b">✂️ Cắt Gọn Ngay</button></div><div class="v31-out" id="f16o">Loại bỏ cụm từ rườm rà để văn phong sắc bén chuẩn Band 8.0.</div>`,
+          bind:el => { el.querySelector('#f16b').onclick=()=>{ let t=(el.querySelector('#f16i').value||'In order to make a decision due to the fact that a large number of citizens...').trim(); let n=0; WORDY.forEach(([r,p])=>{if(r.test(t)){n++;t=t.replace(r,p);}}); el.querySelector('#f16o').textContent=`(Đã cắt gọn ${n} cụm)\n${t}`; }; }
+        },
+        { id:17, cat:'writing', title:'17. 🔄 Mẫu Câu Bị Động Quy Trình Task 1 (Process)', tag:'MỚI', keys:'bị động passive process task 1',
+          html:() => `<div class="v31-grid2" style="margin-bottom:6px;"><input class="v31-input" id="f17s" value="cocoa beans"><input class="v31-input" id="f17v" value="roasted and ground"></div><button type="button" class="v31-btn primary" id="f17b">🔄 Tạo Chuỗi Câu Process</button><div class="v31-out" id="f17o">Sinh nhanh cấu trúc bị động liên kết bước ăn điểm Task 1 Process.</div>`,
+          bind:el => { el.querySelector('#f17b').onclick=()=>{ const s=(el.querySelector('#f17s').value||'raw materials').trim(), v=(el.querySelector('#f17v').value||'processed').trim(); el.querySelector('#f17o').textContent=`• Initially, ${s} are collected before being ${v}.\n• Once ${s} have been ${v}, they are transported to the next stage.`; }; }
+        },
+        { id:18, cat:'writing', title:'18. 🧭 Kiểm Tra Tính Mạch Lạc Đoạn (Cohesion)', tag:'MỚI', keys:'mạch lạc cohesion paragraph',
+          html:() => `<textarea class="v31-textarea" id="f18i" rows="2" placeholder="Dán bài gồm nhiều đoạn (xuống dòng giữa các đoạn)..."></textarea><button type="button" class="v31-btn primary" id="f18b" style="margin-top:6px;">🧭 Quét Mạch Lạc</button><div class="v31-out" id="f18o">Kiểm tra xem mỗi đoạn đã có câu mở dẫn dắt rõ ràng chưa.</div>`,
+          bind:el => { el.querySelector('#f18b').onclick=()=>{ const ps=(el.querySelector('#f18i').value||'').split(/\n+/).map(x=>x.trim()).filter(Boolean); if(!ps.length) return toast('Hãy dán ít nhất 1 đoạn!'); el.querySelector('#f18o').textContent=ps.map((p,i)=>`Đoạn ${i+1} (${p.split(/\s+/).length} từ): ${/^(firstly|secondly|however|moreover|furthermore|in conclusion|on the other hand|admittedly|on balance|to begin)/i.test(p)?'✅ Có từ dẫn mượt':'💡 Nên thêm từ nối đầu đoạn'}`).join('\n'); }; }
+        },
+        { id:19, cat:'writing', title:'19. 💡 Máy Sinh Ví Dụ Thực Tế Task 2 (Evidence)', tag:'MỚI', keys:'ví dụ thực tế evidence task 2',
+          html:() => `<div class="v31-row" id="f19c">${Object.keys(EVIDENCE_BANK).map((k,i)=>`<button type="button" class="v31-chip ${i===0?'active':''}" data-e="${k}">${k}</button>`).join('')}</div><div class="v31-out" id="f19o">${Object.values(EVIDENCE_BANK)[0]}</div>`,
+          bind:el => { el.querySelector('#f19c').onclick=(e)=>{ const b=e.target.closest('[data-e]'); if(!b) return; el.querySelectorAll('#f19c .v31-chip').forEach(x=>x.classList.toggle('active',x===b)); el.querySelector('#f19o').textContent=EVIDENCE_BANK[b.dataset.e]; }; }
+        },
+        { id:20, cat:'writing', title:'20. ⚖️ Bộ So Sánh Số Liệu Task 1 (Data Matrix)', tag:'MỚI', keys:'so sánh số liệu task 1 gấp đôi',
+          html:() => `<div class="v31-grid2" style="margin-bottom:6px;"><input type="number" class="v31-input" id="f20a" value="60" placeholder="Số A"><input type="number" class="v31-input" id="f20b" value="30" placeholder="Số B"></div><button type="button" class="v31-btn primary" id="f20bBtn">⚖️ Tạo Câu So Sánh</button><div class="v31-out" id="f20o">Nhập 2 số liệu để tự tính tỉ lệ gấp & sinh câu chuẩn Band 8.0.</div>`,
+          bind:el => { el.querySelector('#f20bBtn').onclick=()=>{ const a=Number(el.querySelector('#f20a').value)||1, b=Number(el.querySelector('#f20b').value)||1; const ratio=(a/b).toFixed(1), diff=Math.abs(a-b); el.querySelector('#f20o').textContent=`• Figure A (${a}) was roughly ${ratio} times as high as Figure B (${b}).\n• Figure A outstripped Figure B by a margin of ${diff} units.`; }; }
+        },
+        { id:21, cat:'writing', title:'21. 🧩 Máy Tạo Câu Đảo Ngữ Band 8.5 (Inversion)', tag:'MỚI', keys:'đảo ngữ inversion grammar band 8',
+          html:() => `<div class="v31-row" id="f21r"><button type="button" class="v31-chip" data-inv="Not only does [X] boost efficiency, but it also cuts long-term costs.">Not only...</button><button type="button" class="v31-chip" data-inv="Seldom have governments faced a challenge as urgent as [X].">Seldom have...</button><button type="button" class="v31-chip" data-inv="Had authorities intervened earlier, [X] could have been averted.">Had... (If 3)</button><button type="button" class="v31-chip" data-inv="Only by prioritizing [X] can society achieve sustainable growth.">Only by...</button></div><div class="v31-out" id="f21o">Chạm mẫu đảo ngữ để xem & copy ngay.</div>`,
+          bind:el => { el.querySelector('#f21r').onclick=(e)=>{ const b=e.target.closest('[data-inv]'); if(!b) return; el.querySelector('#f21o').textContent=b.dataset.inv; copyText(b.dataset.inv); }; }
+        },
+        { id:22, cat:'writing', title:'22. 🎯 Tính Tốc Độ Viết Chuẩn (Pace Coach)', tag:'MỚI', keys:'tốc độ viết 20p 40p wpm',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn primary" id="f22t1">Task 1 (150w / 20p)</button><button type="button" class="v31-btn primary" id="f22t2">Task 2 (250w / 40p)</button></div><div class="v31-out" id="f22o">Chọn Task để xem mốc thời gian vàng từng giai đoạn.</div>`,
+          bind:el => { el.querySelector('#f22t1').onclick=()=>el.querySelector('#f22o').textContent='⏱️ Task 1 (20 phút):\n• Phút 0–3: Đọc biểu đồ + Viết Intro & Overview\n• Phút 3–17: Body 1 & Body 2 (~11 từ/phút)\n• Phút 17–20: Soát lỗi số liệu & thì động từ'; el.querySelector('#f22t2').onclick=()=>el.querySelector('#f22o').textContent='⏱️ Task 2 (40 phút):\n• Phút 0–5: Lập dàn ý 2 luận điểm chính\n• Phút 5–10: Intro | Phút 10–30: Body 1 & 2 (~12 từ/phút)\n• Phút 30–35: Conclusion | Phút 35–40: Soát Grammar & lặp từ'; }
+        },
 
-    function initMatchRound() {
-        const shuffled = COLLOC_PAIRS.slice().sort(() => Math.random() - 0.5).slice(0, 4);
-        matchRound = shuffled;
-        matchSelLeft = null;
-        matchSolved = [];
-    }
-    initMatchRound();
+        // ===== READING PRO (23-32) =====
+        { id:23, cat:'reading', title:'23. 🔍 Radar Bẫy Paraphrase Reading', tag:'14 cặp', keys:'paraphrase đồng nghĩa bẫy reading',
+          html:() => `<input class="v31-input" id="f23q" placeholder="Tìm từ bẫy (VD: solely, abandon)..."><div id="f23l" style="margin-top:7px;max-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;"></div>`,
+          bind:el => { const draw=(q)=>{ const lq=(q||'').toLowerCase(); el.querySelector('#f23l').innerHTML=PARAPHRASES.filter(([a,b])=>!lq||a.includes(lq)||b.includes(lq)).map(([a,b])=>`<div style="font-size:12px;padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--bg) 68%,transparent);"><b>${a}</b> ↔ ${b}</div>`).join(''); }; draw(''); el.querySelector('#f23q').oninput=function(){draw(this.value);}; }
+        },
+        { id:24, cat:'reading', title:'24. ⚖️ Luyện Logic T/F/NG (False vs Not Given)', tag:'Drill', keys:'true false not given logic',
+          html:() => `<div class="v31-out" id="f24p" style="margin-top:0;margin-bottom:7px;"></div><div class="v31-row"><button type="button" class="v31-btn" data-a="TRUE">TRUE</button><button type="button" class="v31-btn" data-a="FALSE">FALSE</button><button type="button" class="v31-btn" data-a="NOT GIVEN">NOT GIVEN</button><button type="button" class="v31-btn primary" id="f24n">Câu tiếp →</button></div><div class="v31-out" id="f24f" style="display:none;"></div>`,
+          bind:el => { const qs=[{p:'The museum was funded by private donors in 1920 before receiving state grants in 1954.',q:'The government financed the museum from the start.',a:'FALSE',w:'1920 do tư nhân tài trợ → Trái ngược (FALSE).'},{p:'Urban commuters prefer cycling in summer due to lower fuel costs.',q:'Cycling is the fastest transport in the city.',a:'NOT GIVEN',w:'Không so sánh tốc độ nhanh nhất → NOT GIVEN.'},{p:'All trial volunteers had to abstain from caffeine for 48 hours.',q:'No volunteers were allowed coffee for two days.',a:'TRUE',w:'48 hours = two days, abstain = không được dùng → TRUE.'}]; let i=0; const show=()=>{ el.querySelector('#f24p').textContent=`Đoạn văn: ${qs[i].p}\nCâu hỏi: ${qs[i].q}`; el.querySelector('#f24f').style.display='none'; }; show(); el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const ok=b.dataset.a===qs[i].a; if(ok) grantBonus(5,0); const f=el.querySelector('#f24f'); f.style.display='block'; f.textContent=(ok?'✅ Đúng! (+5 EXP) ':'❌ Đáp án: '+qs[i].a+' — ')+qs[i].w; }); el.querySelector('#f24n').onclick=()=>{ i=(i+1)%qs.length; show(); }; }
+        },
+        { id:25, cat:'reading', title:'25. ⚡ Máy Đo Tốc Độ Đọc WPM (Skimming)', tag:'WPM', keys:'tốc độ đọc wpm skimming',
+          html:() => `<div class="v31-out" style="margin-top:0;margin-bottom:7px;">Cities across Europe are turning abandoned industrial zones into miniature forests. Rather than planting lawns that demand heavy irrigation, planners favour native species that support pollinators and absorb rainwater. Audits in Rotterdam indicate these rewilded pockets reduce street temperatures by three degrees during heatwaves. (45 từ)</div><div class="v31-row"><button type="button" class="v31-btn primary" id="f25s">▶ Bắt đầu</button><button type="button" class="v31-btn" id="f25e">⏹ Đọc xong</button></div><div class="v31-out" id="f25o">Mục tiêu Band 8.0: 250–300 WPM.</div>`,
+          bind:el => { let t0=0; el.querySelector('#f25s').onclick=()=>{ t0=Date.now(); el.querySelector('#f25o').textContent='⏱️ Đang tính giờ...'; }; el.querySelector('#f25e').onclick=()=>{ if(!t0) return toast('Bấm Bắt đầu trước!'); const sec=Math.max(1,(Date.now()-t0)/1000); const wpm=Math.round(45/sec*60); t0=0; el.querySelector('#f25o').textContent=`⚡ Tốc độ: ${wpm} WPM (${sec.toFixed(1)}s) — ${wpm>=250?'🔥 Chuẩn Band 8.0+!':'👍 Cố gắng đọc theo cụm nhé!'}`; }; }
+        },
+        { id:26, cat:'reading', title:'26. 🗺️ Chiến Thuật 6 Dạng Câu Hỏi Reading', tag:'MỚI', keys:'chiến thuật matching heading mcq',
+          html:() => `<div class="v31-row" id="f26r"><button type="button" class="v31-chip" data-t="Matching Headings: Đọc câu đầu + câu cuối đoạn trước, gạch bỏ heading đã dùng.">Headings</button><button type="button" class="v31-chip" data-t="T/F/NG: Tìm từ khóa cực đoan (only, all, never). Trái ngược = FALSE, không nhắc = NG.">T/F/NG</button><button type="button" class="v31-chip" data-t="Summary Completion: Xác định từ loại (N/V/Adj) cần điền + giới hạn số từ (ONE WORD ONLY).">Summary</button><button type="button" class="v31-chip" data-t="MCQ: Tự trả lời trong đầu trước khi đọc 4 đáp án để tránh bị nhiễu bởi từ giống mặt chữ.">MCQ</button></div><div class="v31-out" id="f26o">Chọn dạng câu hỏi để xem chiến thuật làm nhanh không mất điểm.</div>`,
+          bind:el => { el.querySelector('#f26r').onclick=(e)=>{ const b=e.target.closest('[data-t]'); if(b) el.querySelector('#f26o').textContent='🎯 '+b.dataset.t; }; }
+        },
+        { id:27, cat:'reading', title:'27. 🔎 Máy Quét Từ Cực Đoan (Trap Detector)', tag:'MỚI', keys:'bẫy từ cực đoan extreme only never',
+          html:() => `<input class="v31-input" id="f27i" placeholder="Dán câu hỏi Reading để quét bẫy cực đoan..."><button type="button" class="v31-btn primary" id="f27b" style="margin-top:6px;">🔎 Quét Bẫy Ngay</button><div class="v31-out" id="f27o">Phát hiện các từ cực đoan dễ đánh lừa trong T/F/NG (only, always, never, solely, all...).</div>`,
+          bind:el => { el.querySelector('#f27b').onclick=()=>{ const t=(el.querySelector('#f27i').value||'Only wealthy countries have always achieved zero emissions.').trim(); const hits=t.match(/\b(only|solely|exclusively|always|never|all|every|none|impossible|most|entirely)\b/gi)||[]; el.querySelector('#f27o').textContent=hits.length?`⚠️ Phát hiện ${hits.length} từ bẫy cực đoan: ${[...new Set(hits)].join(', ')} → Kiểm tra cực kỹ trong bài đọc!`:'✅ Không thấy từ bẫy cực đoan rõ rệt.'; }; }
+        },
+        { id:28, cat:'reading', title:'28. 🧬 Giải Mã Gốc Từ Latin/Hy Lạp (Root Decoder)', tag:'MỚI', keys:'tiền tố hậu tố root affix đoán từ',
+          html:() => `<div class="v31-grid2">${ROOTS.map(([r,m])=>`<div style="font-size:11.5px;padding:6px 8px;border-radius:9px;background:color-mix(in srgb,var(--bg) 68%,transparent);"><b>${r}</b>: ${m}</div>`).join('')}</div>`,
+          bind:() => {}
+        },
+        { id:29, cat:'reading', title:'29. ⚡ Máy Đọc Siêu Tốc RSVP (Luyện Không Đọc Nhẩm)', tag:'MỚI', keys:'rsvp đọc nhanh speed reader',
+          html:() => `<div class="v31-out" id="f29w" style="text-align:center;font-size:20px;font-weight:800;min-height:36px;">Sẵn sàng</div><div class="v31-row" style="margin-top:7px;"><button type="button" class="v31-btn primary" id="f29go">▶ Chạy 300 WPM</button><button type="button" class="v31-btn" id="f29st">⏹ Dừng</button></div>`,
+          bind:el => { const words='Academic reading demands rapid recognition of key arguments rather than subvocalizing every single syllable in the passage'.split(' '); let t=null; el.querySelector('#f29go').onclick=()=>{ if(t) clearInterval(t); let i=0; t=addModalTimer(setInterval(()=>{ el.querySelector('#f29w').textContent=words[i++]; if(i>=words.length){clearInterval(t);t=null;} },200)); }; el.querySelector('#f29st').onclick=()=>{ if(t){clearInterval(t);t=null;} }; }
+        },
+        { id:30, cat:'reading', title:'30. 🧭 Luyện Chọn Matching Heading 15 Giây', tag:'MỚI', keys:'matching heading topic sentence',
+          html:() => `<div class="v31-out" style="margin-top:0;margin-bottom:7px;">"Despite costing twice as much initially, geothermal heating systems recover their installation expense within five years and last over three decades."</div><div class="v31-row"><button type="button" class="v31-btn" data-h="0">A. Environmental harms of mining</button><button type="button" class="v31-btn" data-h="1">B. Long-term economic payoff</button><button type="button" class="v31-btn" data-h="0">C. Government subsidies</button></div><div class="v31-out" id="f30o" style="display:none;"></div>`,
+          bind:el => { el.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{ const o=el.querySelector('#f30o'); o.style.display='block'; if(b.dataset.h==='1'){grantBonus(5,0);o.textContent='✅ Chuẩn! "recover expense within 5 years + last 3 decades" = Long-term economic payoff (+5 EXP).';} else o.textContent='❌ Chưa đúng, chú ý ý chính về hoàn vốn & tuổi thọ!'; }); }
+        },
+        { id:31, cat:'reading', title:'31. 📊 Chia Thời Gian Vàng 60 Phút Reading', tag:'MỚI', keys:'chia thời gian 60 phút passage',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn" data-sp="Band 6.5: P1 (15p) • P2 (20p) • P3 (25p) — Tập trung ăn trọn P1+P2.">Mục tiêu 6.5</button><button type="button" class="v31-btn primary" data-sp="Band 8.0+: P1 (12p) • P2 (18p) • P3 (24p) + 6p soát chính tả & số ít/nhiều!">Mục tiêu 8.0+</button></div><div class="v31-out" id="f31o">Chọn mục tiêu Band để nhận lịch phân bổ 60 phút.</div>`,
+          bind:el => { el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>el.querySelector('#f31o').textContent='⏱️ '+b.dataset.sp); }
+        },
+        { id:32, cat:'reading', title:'32. 🧠 Tự Tạo Bài Tập Đục Lỗ Từ Đoạn Văn (Cloze)', tag:'MỚI', keys:'đục lỗ cloze tự kiểm tra',
+          html:() => `<textarea class="v31-textarea" id="f32i" rows="2" placeholder="Dán 1 đoạn tiếng Anh bất kỳ để tự tạo bài điền từ..."></textarea><button type="button" class="v31-btn primary" id="f32b" style="margin-top:6px;">🧠 Tạo Đề Đục Lỗ</button><div class="v31-out" id="f32o">Tự ẩn các từ học thuật dài (>6 chữ cái) để bạn tự điền lại.</div>`,
+          bind:el => { el.querySelector('#f32b').onclick=()=>{ const t=(el.querySelector('#f32i').value||'Renewable infrastructure accelerates economic resilience across developing regions.').trim(); const ans=[]; const masked=t.split(/\s+/).map((w,i)=>{ if(i%4===1 && w.replace(/[^a-z]/gi,'').length>=6){ ans.push(w); return '______'; } return w; }).join(' '); el.querySelector('#f32o').textContent=`Đề: ${masked}\n\nĐáp án: ${ans.join(' • ')||'Đoạn ngắn quá'}`; }; }
+        },
 
-    window.v30OpenLab = function(tab) {
-        if (tab) currentTab = tab;
-        if (backdrop) backdrop.classList.add('open');
-        document.querySelectorAll('#v30LabTabs .v30-tab-btn').forEach(b => {
-            b.classList.toggle('active', b.dataset.v30tab === currentTab);
-        });
-        renderTab(currentTab);
-    };
-    window.v30CloseLab = function() {
-        if (backdrop) backdrop.classList.remove('open');
-        if (spkTimer) { clearInterval(spkTimer); spkTimer = null; }
-    };
+        // ===== LISTENING PRO (33-40) =====
+        { id:33, cat:'listening', title:'33. 🔢 Luyện Nghe Số, Postcode & Đánh Vần S1', tag:'Audio', keys:'nghe số postcode đánh vần section 1',
+          html:() => `<div class="v31-row" style="margin-bottom:6px;"><button type="button" class="v31-btn primary" id="f33p">🔊 Phát Đề</button><button type="button" class="v31-btn" id="f33c">Chấm</button></div><input class="v31-input" id="f33i" placeholder="Gõ mã/số nghe được..."><div class="v31-out" id="f33o">Luyện phản xạ Section 1 không sai chính tả.</div>`,
+          bind:el => { const ps=[{r:'SW14 8QR',s:'Postcode: S, W, fourteen, eight, Q, R.'},{r:'07845 921306',s:'oh, seven, eight, four, five, nine, two, one, three, oh, six'},{r:'£47.50',s:'Forty-seven pounds fifty'},{r:'BRADSHAW',s:'B, R, A, D, S, H, A, W'}]; let cur=null; el.querySelector('#f33p').onclick=()=>{ cur=ps[Math.floor(Math.random()*ps.length)]; speakEn(cur.s,0.88); el.querySelector('#f33i').value=''; el.querySelector('#f33o').textContent='🎧 Đang phát...'; }; el.querySelector('#f33c').onclick=()=>{ if(!cur) return toast('Bấm Phát Đề trước!'); const ok=el.querySelector('#f33i').value.toUpperCase().replace(/[^A-Z0-9£.]/g,'')===cur.r.replace(/[^A-Z0-9£.]/g,''); if(ok) grantBonus(10,0); el.querySelector('#f33o').textContent=ok?`✅ Chính xác: ${cur.r} (+10 EXP)`:`❌ Đáp án: ${cur.r}`; }; }
+        },
+        { id:34, cat:'listening', title:'34. 🎯 Quy Đổi Số Câu Đúng → Band IELTS', tag:'0-40', keys:'quy đổi điểm band raw score',
+          html:() => `<input type="range" id="f34r" min="0" max="40" value="32" style="width:100%;"><div class="v31-out" id="f34o">32/40 → Band 7.0</div>`,
+          bind:el => { const toB=s=>s>=39?9:s>=37?8.5:s>=35?8:s>=33?7.5:s>=30?7:s>=27?6.5:s>=23?6:s>=19?5.5:s>=15?5:4.5; const upd=()=>{ const sc=Number(el.querySelector('#f34r').value), b=toB(sc); el.querySelector('#f34o').textContent=`${sc}/40 câu đúng → Band ${b.toFixed(1)} (Listening / Academic Reading)`; }; el.querySelector('#f34r').oninput=upd; upd(); }
+        },
+        { id:35, cat:'listening', title:'35. 🚦 Radar Từ Chuyển Hướng Bẫy (Distractor)', tag:'MỚI', keys:'bẫy chuyển hướng distractor listening',
+          html:() => `<div style="display:flex;flex-direction:column;gap:5px;">${DISTRACTORS.map(([q,w])=>`<button type="button" class="v31-btn" style="text-align:left;height:auto;" data-ds="${q.replace(/"/g,'&quot;')}">🔊 <b>"${q}"</b><div style="font-size:11px;opacity:0.78;">${w}</div></button>`).join('')}</div>`,
+          bind:el => { el.querySelectorAll('[data-ds]').forEach(b=>b.onclick=()=>speakEn(b.dataset.ds,0.95)); }
+        },
+        { id:36, cat:'listening', title:'36. 🧭 Luyện Nghe Chỉ Đường Bản Đồ (Map Drill)', tag:'MỚI', keys:'bản đồ map labelling chỉ đường',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn primary" id="f36p">🔊 Nghe Chỉ Đường</button><button type="button" class="v31-btn" data-d="NW">Tây Bắc (NW)</button><button type="button" class="v31-btn" data-d="E">Đông (E)</button><button type="button" class="v31-btn" data-d="S">Nam (S)</button></div><div class="v31-out" id="f36o">Nghe hướng dẫn rồi chọn vị trí đúng!</div>`,
+          bind:el => { const ms=[{s:'Walk straight past the fountain and turn left into the north-west corner.',a:'NW'},{s:'Head directly east, right opposite the main library entrance.',a:'E'},{s:'Go down toward the south gate beside the car park.',a:'S'}]; let c=null; el.querySelector('#f36p').onclick=()=>{ c=ms[Math.floor(Math.random()*ms.length)]; speakEn(c.s,0.92); el.querySelector('#f36o').textContent='🎧 Chọn hướng bạn nghe được...'; }; el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ if(!c) return toast('Bấm Nghe trước!'); const ok=b.dataset.d===c.a; if(ok) grantBonus(5,0); el.querySelector('#f36o').textContent=ok?'✅ Chuẩn xác! (+5 EXP)':'❌ Đáp án đúng là '+c.a; }); }
+        },
+        { id:37, cat:'listening', title:'37. 🔤 Luyện Cặp Chữ Cái Dễ Nhầm (G/J, A/E/I)', tag:'MỚI', keys:'chữ cái đánh vần alphabet g j a e i',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn primary" id="f37p">🔊 Đọc 1 Chữ Cái</button>${['A','E','I','G','J','M','N','B','P'].map(ch=>`<button type="button" class="v31-chip" data-ch="${ch}">${ch}</button>`).join('')}</div><div class="v31-out" id="f37o">Luyện tai phân biệt các chữ cái hay mất điểm nhất trong Section 1.</div>`,
+          bind:el => { const arr=['A','E','I','G','J','M','N','B','P']; let cur=''; el.querySelector('#f37p').onclick=()=>{ cur=arr[Math.floor(Math.random()*arr.length)]; speakEn('Letter '+cur,0.85); el.querySelector('#f37o').textContent='🎧 Chọn chữ cái bạn vừa nghe!'; }; el.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ if(!cur) return toast('Bấm Đọc trước!'); el.querySelector('#f37o').textContent=b.dataset.ch===cur?`✅ Chuẩn chữ ${cur}!`:`❌ Đó là chữ ${cur}!`; }); }
+        },
+        { id:38, cat:'listening', title:'38. 🎚️ Luyện Nghe Tốc Độ Cao 1.35x (Speed Boost)', tag:'MỚI', keys:'tốc độ cao 1.35x nghe nhanh',
+          html:() => `<div class="v31-desc">Nghe 1 câu học thuật ở tốc độ 1.35x rồi nghe lại ở 1.0x để thấy tốc độ thi thật chậm hẳn lại!</div><div class="v31-row"><button type="button" class="v31-btn primary" id="f38f">⚡ Nghe 1.35x</button><button type="button" class="v31-btn" id="f38n">🎧 Nghe lại 1.0x</button></div>`,
+          bind:el => { const txt='Marine archaeologists recently uncovered a well-preserved merchant vessel dating back to the early fourteenth century.'; el.querySelector('#f38f').onclick=()=>speakEn(txt,1.35); el.querySelector('#f38n').onclick=()=>speakEn(txt,1.0); }
+        },
+        { id:39, cat:'listening', title:'39. 🇬🇧🇺🇸🇦🇺 Từ Vựng Anh – Mỹ – Úc Hay Gặp', tag:'MỚI', keys:'anh mỹ úc uk us au chính tả',
+          html:() => `<div style="display:flex;flex-direction:column;gap:4px;">${UK_US_AU.map(([a,b,c])=>`<div style="font-size:12px;padding:5px 8px;border-radius:8px;background:color-mix(in srgb,var(--bg) 68%,transparent);">${a} • ${b} • ${c}</div>`).join('')}</div>`,
+          bind:() => {}
+        },
+        { id:40, cat:'listening', title:'40. 🗓️ Nghe Giờ & Tiền Tệ Đa Quốc Gia (£/$/€)', tag:'MỚI', keys:'giờ tiền tệ bảng anh đô la',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn primary" id="f40p">🔊 Nghe Đề</button><button type="button" class="v31-btn" id="f40s">👀 Hiện Đáp Án</button></div><div class="v31-out" id="f40o">Luyện nghe "quarter to seven", "£19.85", "€120".</div>`,
+          bind:el => { const it=[['Quarter to seven (6:45)','It starts at quarter to seven in the evening.'],['£19.85','The student ticket costs nineteen pounds eighty-five.'],['€120','The refundable deposit is one hundred and twenty euros.'],['Half past eleven (11:30)','The tour finishes at half past eleven.']]; let cur=null; el.querySelector('#f40p').onclick=()=>{ cur=it[Math.floor(Math.random()*it.length)]; speakEn(cur[1],0.92); el.querySelector('#f40o').textContent='🎧 Đang đọc... thử nhẩm đáp án rồi bấm Hiện Đáp Án!'; }; el.querySelector('#f40s').onclick=()=>{ if(cur) el.querySelector('#f40o').textContent='✅ '+cur[0]+'\n('+cur[1]+')'; }; }
+        },
 
-    document.getElementById('v30LabCloseBtn').addEventListener('click', window.v30CloseLab);
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) window.v30CloseLab(); });
-    document.getElementById('v30LabTabs').addEventListener('click', (e) => {
-        const btn = e.target.closest('.v30-tab-btn');
-        if (!btn) return;
-        currentTab = btn.dataset.v30tab;
-        document.querySelectorAll('#v30LabTabs .v30-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-        renderTab(currentTab);
-    });
+        // ===== SPEAKING PRO (41-50) =====
+        { id:41, cat:'speaking', title:'41. 🎲 Quay Đề Speaking (Cue Card Roulette)', tag:'Part 1-3', keys:'speaking đề ngẫu nhiên cue card',
+          html:() => `<div class="v31-out" id="f41t" style="margin-top:0;margin-bottom:7px;"></div><div class="v31-row"><button type="button" class="v31-btn primary" id="f41sp">🎲 Quay Đề</button><button type="button" class="v31-btn" id="f41p">⏱️ 1p Chuẩn bị</button><button type="button" class="v31-btn" id="f41k">🎤 2p Nói</button><span class="v31-badge" id="f41c">Sẵn sàng</span></div>`,
+          bind:el => { const cs=['Part 2: Describe a useful skill you learned outside school.','Part 2: Describe a quiet place where you focus best.','Part 2: Describe an app or tool that saves you time daily.','Part 3: Will AI tutors replace human teachers in the future?']; let i=0, tm=null; el.querySelector('#f41t').textContent=cs[0]; el.querySelector('#f41sp').onclick=()=>{ i=(i+1)%cs.length; el.querySelector('#f41t').textContent=cs[i]; }; const go=(s,lb)=>{ if(tm) clearInterval(tm); let l=s; const c=el.querySelector('#f41c'); c.textContent=lb+' '+l+'s'; tm=addModalTimer(setInterval(()=>{ l--; c.textContent=lb+' '+Math.max(0,l)+'s'; if(l<=0){clearInterval(tm);toast('⏱️ Hết giờ '+lb+'!','gold');} },1000)); }; el.querySelector('#f41p').onclick=()=>go(60,'Prep'); el.querySelector('#f41k').onclick=()=>go(120,'Speak'); }
+        },
+        { id:42, cat:'speaking', title:'42. 💬 Kho Cụm Mở Đầu Tự Nhiên (Fluency Fillers)', tag:'Audio', keys:'fillers câu giờ tự nhiên speaking',
+          html:() => `<div style="display:flex;flex-direction:column;gap:5px;">${["That's an intriguing question — off the top of my head...","From my perspective, it largely depends on...","To give you a concrete example...","So all in all, I'd say it's a double-edged sword."].map(f=>`<button type="button" class="v31-btn" style="text-align:left;height:auto;" data-fl="${f.replace(/"/g,'&quot;')}">🔊 ${f}</button>`).join('')}</div>`,
+          bind:el => { el.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{ speakEn(b.dataset.fl,0.96); copyText(b.dataset.fl); }); }
+        },
+        { id:43, cat:'speaking', title:'43. 🎭 Luyện Trọng Âm Từ Hay Đọc Sai Nhất', tag:'Pronunciation', keys:'trọng âm phát âm stress ipa',
+          html:() => `<div class="v31-grid2">${STRESS_WORDS.map(([w,st,ipa])=>`<button type="button" class="v31-btn" style="text-align:left;height:auto;" data-sw="${w}"><b>${st}</b><div style="font-size:10.5px;opacity:0.72;">${ipa}</div></button>`).join('')}</div>`,
+          bind:el => { el.querySelectorAll('[data-sw]').forEach(b=>b.onclick=()=>speakEn(b.dataset.sw,0.85)); }
+        },
+        { id:44, cat:'speaking', title:'44. 🌳 Công Thức Mở Rộng Ý P.R.E.P & P.P.F', tag:'MỚI', keys:'prep ppf mở rộng ý speaking',
+          html:() => `<input class="v31-input" id="f44i" value="studying online" placeholder="Nhập chủ đề bất kỳ..."><div class="v31-row" style="margin-top:6px;"><button type="button" class="v31-btn primary" id="f44p">🌳 Tạo khung P.R.E.P</button><button type="button" class="v31-btn" id="f44f">⏳ Tạo khung P.P.F</button></div><div class="v31-out" id="f44o">Chọn P.R.E.P (Point-Reason-Example-Point) hoặc P.P.F (Past-Present-Future).</div>`,
+          bind:el => { el.querySelector('#f44p').onclick=()=>{ const t=(el.querySelector('#f44i').value||'this topic').trim(); el.querySelector('#f44o').textContent=`• P (Point): Personally, I'm a big fan of ${t}.\n• R (Reason): The main reason is that it gives me flexibility.\n• E (Example): For instance, just last week I...\n• P (Point): So overall, it works really well for me.`; }; el.querySelector('#f44f').onclick=()=>{ const t=(el.querySelector('#f44i').value||'this topic').trim(); el.querySelector('#f44o').textContent=`• Past: Five years ago, ${t} was quite rare.\n• Present: Nowadays, however, almost everyone relies on it.\n• Future: Looking ahead, I imagine it will become even smarter.`; }; }
+        },
+        { id:45, cat:'speaking', title:'45. 🗣️ Kho Idioms Band 8.0 Dùng Tự Nhiên', tag:'MỚI', keys:'idioms thành ngữ band 8 speaking',
+          html:() => `<div style="display:flex;flex-direction:column;gap:5px;">${IDIOMS.map(([i,m])=>`<button type="button" class="v31-btn" style="text-align:left;height:auto;" data-id="${i}">🔊 <b>${i}</b><div style="font-size:11px;opacity:0.78;">${m}</div></button>`).join('')}</div>`,
+          bind:el => { el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>speakEn(b.dataset.id,0.92)); }
+        },
+        { id:46, cat:'speaking', title:'46. 🔥 Thử Thách Nói 60s Không "Uhm/Ah"', tag:'MỚI', keys:'nói liên tục 60s fluency uhm',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn primary" id="f46go">▶ Bắt đầu 60s</button><button type="button" class="v31-btn" id="f46uh">😅 Lỡ "Uhm" (0)</button><span class="v31-badge" id="f46c">60s</span></div><div class="v31-out" id="f46o">Chủ đề nhanh: Talk about your favorite meal and who you share it with.</div>`,
+          bind:el => { let tm=null, uh=0; el.querySelector('#f46uh').onclick=function(){ uh++; this.textContent=`😅 Lỡ "Uhm" (${uh})`; }; el.querySelector('#f46go').onclick=()=>{ if(tm) clearInterval(tm); uh=0; el.querySelector('#f46uh').textContent='😅 Lỡ "Uhm" (0)'; let s=60; el.querySelector('#f46c').textContent='60s'; tm=addModalTimer(setInterval(()=>{ s--; el.querySelector('#f46c').textContent=s+'s'; if(s<=0){clearInterval(tm); grantBonus(10,0); toast(`🔥 Hoàn thành 60s (${uh} lần ậm ừ) +10 EXP!`,'gold');} },1000)); }; }
+        },
+        { id:47, cat:'speaking', title:'47. 🎭 Giả Lập Giám Khảo Hỏi Xoáy Part 3', tag:'MỚI', keys:'giám khảo hỏi xoáy part 3',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn primary" id="f47n">🎙️ Giám Khảo Hỏi Câu Tiếp</button></div><div class="v31-out" id="f47o">Bấm nút để nghe giám khảo đọc câu hỏi phản biện Part 3!</div>`,
+          bind:el => { const qs=['Why do some people resist adopting new technology even when it saves time?','Do you think governments should subsidize public transport completely?','How has social media altered the way young people form friendships?','Should schools prioritize financial literacy over traditional subjects?']; let i=0; el.querySelector('#f47n').onclick=()=>{ const q=qs[i++%qs.length]; el.querySelector('#f47o').textContent='🎙️ Examiner: "'+q+'"'; speakEn(q,0.94); }; }
+        },
+        { id:48, cat:'speaking', title:'48. 🔊 Luyện Ngữ Điệu Lên/Xuống (Intonation)', tag:'MỚI', keys:'ngữ điệu intonation lên xuống giọng',
+          html:() => `<div style="display:flex;flex-direction:column;gap:5px;"><button type="button" class="v31-btn" style="text-align:left;" data-in="I enjoy reading, cycling, and photography.">↗ Liệt kê: reading ↗, cycling ↗, and photography ↘</button><button type="button" class="v31-btn" style="text-align:left;" data-in="Are you planning to study abroad next year?">↗ Câu hỏi Yes/No: lên giọng ở cuối câu ↗</button><button type="button" class="v31-btn" style="text-align:left;" data-in="I firmly believe education transforms lives.">↘ Khẳng định chắc chắn: hạ giọng dứt khoát ↘</button></div>`,
+          bind:el => { el.querySelectorAll('[data-in]').forEach(b=>b.onclick=()=>speakEn(b.dataset.in,0.92)); }
+        },
+        { id:49, cat:'speaking', title:'49. ⏱️ Bảng Note 4 Ô Part 2 Trong 60 Giây', tag:'MỚI', keys:'ghi chú part 2 60s note',
+          html:() => `<div class="v31-grid2"><input class="v31-input" placeholder="1. Who / What?"><input class="v31-input" placeholder="2. When / Where?"><input class="v31-input" placeholder="3. Key Details?"><input class="v31-input" placeholder="4. Feelings / Future?"></div>`,
+          bind:() => {}
+        },
+        { id:50, cat:'speaking', title:'50. 🏆 Tự Chấm 4 Tiêu Chí Speaking (Band Estimator)', tag:'MỚI', keys:'tự chấm speaking 4 tiêu chí fc lr gra p',
+          html:() => `<div class="v31-grid2"><label style="font-size:11.5px;">Fluency: <input type="number" step="0.5" min="4" max="9" value="6.5" class="v31-input" id="f50a"></label><label style="font-size:11.5px;">Lexical: <input type="number" step="0.5" min="4" max="9" value="6.5" class="v31-input" id="f50b"></label><label style="font-size:11.5px;">Grammar: <input type="number" step="0.5" min="4" max="9" value="6.0" class="v31-input" id="f50c"></label><label style="font-size:11.5px;">Pronun: <input type="number" step="0.5" min="4" max="9" value="7.0" class="v31-input" id="f50d"></label></div><div class="v31-out" id="f50o">Ước tính Speaking: Band 6.5</div>`,
+          bind:el => { const upd=()=>{ const avg=(+el.querySelector('#f50a').value + +el.querySelector('#f50b').value + +el.querySelector('#f50c').value + +el.querySelector('#f50d').value)/4; const b=Math.floor(avg*2)/2; el.querySelector('#f50o').textContent=`🏆 Ước tính Speaking: Band ${b.toFixed(1)} (TB: ${avg.toFixed(2)})`; }; ['a','b','c','d'].forEach(k=>el.querySelector('#f50'+k).oninput=upd); upd(); }
+        },
 
-    function rawToBand(score, mode) {
-        const s = Number(score) || 0;
-        if (mode === 'gt') {
-            if (s >= 40) return 9.0; if (s >= 39) return 8.5; if (s >= 37) return 8.0; if (s >= 36) return 7.5;
-            if (s >= 34) return 7.0; if (s >= 32) return 6.5; if (s >= 30) return 6.0; if (s >= 27) return 5.5;
-            if (s >= 23) return 5.0; if (s >= 19) return 4.5; if (s >= 15) return 4.0; return 3.5;
+        // ===== MINI-GAMES & THÚ VỊ (51-60) =====
+        { id:51, cat:'games', title:'51. 🧩 Game Ghép Cụm Từ Band 8.0 (Collocations)', tag:'Game +EXP', keys:'game ghép cụm collocation',
+          html:() => `<div class="v31-grid2"><div id="f51l" style="display:flex;flex-direction:column;gap:5px;"></div><div id="f51r" style="display:flex;flex-direction:column;gap:5px;"></div></div>`,
+          bind:el => { const round=COLLOCS.slice(0,4); let sel=null, done=[]; const draw=()=>{ el.querySelector('#f51l').innerHTML=round.map(([l])=>`<button type="button" class="v31-btn ${done.includes(l)?'on':(sel===l?'primary':'')}" data-l="${l}">${l}</button>`).join(''); el.querySelector('#f51r').innerHTML=round.map(([,r])=>r).slice().sort().map(r=>`<button type="button" class="v31-btn ${round.some(([l,rr])=>rr===r&&done.includes(l))?'on':''}" data-r="${r}">${r}</button>`).join(''); el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{ sel=b.dataset.l; draw(); }); el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{ if(!sel) return toast('Chọn động từ trái trước!'); if(round.some(([l,r])=>l===sel&&r===b.dataset.r)){ done.push(sel); sel=null; if(done.length===round.length){grantBonus(15,0);toast('🧩 Thắng vòng Collocation (+15 EXP)!','gold');done=[];} draw(); } else toast('❌ Chưa khớp!'); }); }; draw(); }
+        },
+        { id:52, cat:'games', title:'52. ⚡ Vua Chính Tả 30 Giây (Spelling Bee)', tag:'MỚI Game', keys:'game chính tả spelling bee',
+          html:() => `<div class="v31-row" style="margin-bottom:6px;"><button type="button" class="v31-btn primary" id="f52p">🔊 Nghe Từ Khó</button><button type="button" class="v31-btn" id="f52c">Kiểm Tra</button></div><input class="v31-input" id="f52i" placeholder="Gõ chính xác chính tả từ vừa nghe..."><div class="v31-out" id="f52o">Thử thách những từ IELTS hay sai chính tả nhất!</div>`,
+          bind:el => { const ws=['accommodation','questionnaire','environment','bureaucracy','maintenance','entrepreneur','millennium','necessary']; let cur=''; el.querySelector('#f52p').onclick=()=>{ cur=ws[Math.floor(Math.random()*ws.length)]; speakEn(cur,0.85); el.querySelector('#f52i').value=''; el.querySelector('#f52o').textContent='🎧 Đang đọc...'; }; el.querySelector('#f52c').onclick=()=>{ if(!cur) return toast('Bấm Nghe Từ Khó trước!'); const ok=el.querySelector('#f52i').value.trim().toLowerCase()===cur; if(ok) grantBonus(10,0); el.querySelector('#f52o').textContent=ok?`✅ Chuẩn chính tả: ${cur} (+10 EXP)!`:`❌ Đúng là: ${cur}`; }; }
+        },
+        { id:53, cat:'games', title:'53. 💣 Gỡ Bom Đồng Nghĩa (10 Giây)', tag:'MỚI Game', keys:'game gỡ bom đồng nghĩa synonym',
+          html:() => `<div class="v31-row" style="margin-bottom:6px;"><button type="button" class="v31-btn primary" id="f53go">💣 Bắt Đầu Gỡ Bom</button><span class="v31-badge" id="f53c">10s</span></div><div class="v31-out" id="f53q" style="margin-top:0;margin-bottom:6px;">Bấm Bắt Đầu để chọn đồng nghĩa trước khi bom nổ!</div><div class="v31-grid2" id="f53o"></div>`,
+          bind:el => { let tm=null; el.querySelector('#f53go').onclick=()=>{ if(tm) clearInterval(tm); const q=SYN_BOMBS[Math.floor(Math.random()*SYN_BOMBS.length)]; let s=10; el.querySelector('#f53c').textContent='10s'; el.querySelector('#f53q').textContent=`Tìm đồng nghĩa của: "${q.w.toUpperCase()}"`; el.querySelector('#f53o').innerHTML=q.opts.map(o=>`<button type="button" class="v31-btn" data-o="${o}">${o}</button>`).join(''); tm=addModalTimer(setInterval(()=>{ s--; el.querySelector('#f53c').textContent=s+'s'; if(s<=0){clearInterval(tm);el.querySelector('#f53q').textContent='💥 BÙM! Đáp án: '+q.ans;} },1000)); el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ clearInterval(tm); if(b.dataset.o===q.ans){grantBonus(10,0);el.querySelector('#f53q').textContent='✅ Gỡ bom thành công! (+10 EXP)';} else el.querySelector('#f53q').textContent='💥 Sai dây! Đáp án: '+q.ans; }); }; }
+        },
+        { id:54, cat:'games', title:'54. 🔀 Xếp Câu Đảo Trật Tự (Sentence Scramble)', tag:'MỚI Game', keys:'game xếp câu scramble ngữ pháp',
+          html:() => `<div class="v31-out" id="f54a" style="margin-top:0;margin-bottom:6px;min-height:24px;">Chạm từng mảnh bên dưới theo đúng thứ tự...</div><div class="v31-row" id="f54p"></div><div class="v31-row" style="margin-top:6px;"><button type="button" class="v31-btn" id="f54r">↺ Xếp lại</button></div>`,
+          bind:el => { const ans=['Not only','does exercise','boost mood,','but it also','improves memory.']; let picked=[]; const shuf=ans.slice().sort(()=>Math.random()-0.5); const draw=()=>{ el.querySelector('#f54a').textContent=picked.length?picked.join(' '):'Chạm từng mảnh bên dưới...'; el.querySelector('#f54p').innerHTML=shuf.map((w,i)=>`<button type="button" class="v31-chip" ${picked.includes(w)?'disabled style="opacity:0.35"':''} data-w="${w}">${w}</button>`).join(''); el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ picked.push(b.dataset.w); if(picked.length===ans.length){ if(picked.join(' ')===ans.join(' ')){grantBonus(12,0);toast('🔀 Hoàn hảo! +12 EXP','gold');} else toast('❌ Chưa đúng trật tự, thử lại nhé!'); } draw(); }); }; draw(); el.querySelector('#f54r').onclick=()=>{ picked=[]; draw(); }; }
+        },
+        { id:55, cat:'games', title:'55. 🎯 Bắn Lỗi Sai Ngữ Pháp (Spot The Error)', tag:'MỚI Game', keys:'game tìm lỗi sai ngữ pháp error',
+          html:() => `<div class="v31-out" id="f55q" style="margin-top:0;margin-bottom:6px;"></div><div class="v31-row"><button type="button" class="v31-btn primary" id="f55s">👀 Xem Lỗi Sai</button><button type="button" class="v31-btn" id="f55n">Câu tiếp →</button></div><div class="v31-out" id="f55a" style="display:none;"></div>`,
+          bind:el => { let i=0; const show=()=>{ el.querySelector('#f55q').textContent='Tìm 1 lỗi sai kinh điển:\n"'+ERROR_SENTENCES[i].s+'"'; el.querySelector('#f55a').style.display='none'; }; show(); el.querySelector('#f55s').onclick=()=>{ const a=el.querySelector('#f55a'); a.style.display='block'; a.textContent='🎯 Sửa chuẩn: '+ERROR_SENTENCES[i].fix; }; el.querySelector('#f55n').onclick=()=>{ i=(i+1)%ERROR_SENTENCES.length; show(); }; }
+        },
+        { id:56, cat:'games', title:'56. 🧠 Thám Tử Ngữ Cảnh (Context Detective)', tag:'MỚI Game', keys:'game đoán nghĩa ngữ cảnh từ mới',
+          html:() => `<div class="v31-out" id="f56q" style="margin-top:0;margin-bottom:6px;"></div><div class="v31-row" id="f56o"></div><div class="v31-out" id="f56f" style="display:none;"></div>`,
+          bind:el => { let i=0; const draw=()=>{ const c=CONTEXT_CLUES[i%CONTEXT_CLUES.length]; el.querySelector('#f56q').textContent=c.s; el.querySelector('#f56f').style.display='none'; el.querySelector('#f56o').innerHTML=c.opts.map(o=>`<button type="button" class="v31-btn" data-o="${o}">${o}</button>`).join(''); el.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{ const f=el.querySelector('#f56f'); f.style.display='block'; if(b.dataset.o===c.ans){grantBonus(8,0);f.textContent='✅ Chuẩn thám tử! (+8 EXP) — Bấm chọn lại để qua câu mới.'; i++; setTimeout(draw,900);} else f.textContent='❌ Thử suy luận lại từ ngữ cảnh nhé!'; }); }; draw(); }
+        },
+        { id:57, cat:'games', title:'57. 🃏 Lật Thẻ Trí Nhớ Từ Vựng (4x2 Flip)', tag:'MỚI Game', keys:'game lật thẻ trí nhớ memory flip',
+          html:() => `<div class="v31-grid4" id="f57g"></div>`,
+          bind:el => { const pairs=[['scarce','khan hiếm'],['viable','khả thi'],['curb','kiềm chế'],['foster','thúc đẩy']]; const cards=pairs.flatMap(([a,b],idx)=>[{id:idx,t:a},{id:idx,t:b}]).sort(()=>Math.random()-0.5); let open=[], matched=[]; const draw=()=>{ el.querySelector('#f57g').innerHTML=cards.map((c,i)=>{ const show=open.includes(i)||matched.includes(c.id); return `<button type="button" class="v31-btn ${matched.includes(c.id)?'on':(show?'primary':'')}" style="padding:8px 4px;font-size:11px;" data-i="${i}">${show?c.t:'🃏'}</button>`; }).join(''); el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; if(open.includes(i)||matched.includes(cards[i].id)||open.length>=2) return; open.push(i); draw(); if(open.length===2){ const [x,y]=open; if(cards[x].id===cards[y].id){ matched.push(cards[x].id); open=[]; if(matched.length===pairs.length){grantBonus(20,0);toast('🃏 Phá đảo Memory Flip (+20 EXP)!','gold');} draw(); } else { setTimeout(()=>{open=[];draw();},650); } } }); }; draw(); }
+        },
+        { id:58, cat:'games', title:'58. 🎰 Vòng Quay May Mắn Nhiệm Vụ Nhanh', tag:'MỚI Thú vị', keys:'vòng quay may mắn spin thưởng exp',
+          html:() => `<button type="button" class="v31-btn primary" id="f58b">🎰 Quay Thưởng & Nhiệm Vụ 2 Phút</button><div class="v31-out" id="f58o">Quay để nhận nhiệm vụ siêu ngắn + thưởng ngay EXP/💎!</div>`,
+          bind:el => { const prizes=[['💎 +5 Kim Cương • Nhiệm vụ: Đọc to 3 từ mới!',0,5],['⚡ +15 EXP • Nhiệm vụ: Viết 1 câu đảo ngữ "Not only..."',15,0],['🔥 +20 EXP • Nhiệm vụ: Nói 30s về kế hoạch ngày mai!',20,0],['🌟 +10 EXP & +3 💎 • Nhiệm vụ: Nghe 1 câu 1.35x!',10,3]]; el.querySelector('#f58b').onclick=()=>{ const p=prizes[Math.floor(Math.random()*prizes.length)]; grantBonus(p[1],p[2]); el.querySelector('#f58o').textContent='🎉 '+p[0]; }; }
+        },
+        { id:59, cat:'games', title:'59. ⚔️ Đấu Trường Nhanh 3 Câu (Boss Rush)', tag:'MỚI Game', keys:'đấu trường quiz boss rush',
+          html:() => `<div class="v31-out" id="f59q" style="margin-top:0;margin-bottom:6px;"></div><div class="v31-row" id="f59o"></div>`,
+          bind:el => { const qs=[{q:'Chọn giới từ đúng: "cope ___ stress"',a:'with',o:['with','about','to']},{q:'Danh từ của "sustain" là?',a:'sustainability',o:['sustainness','sustainability','sustaination']},{q:'"Albeit" đồng nghĩa gần nhất với?',a:'although',o:['because','although','therefore']}]; let i=0, sc=0; const draw=()=>{ if(i>=qs.length){ grantBonus(sc*10,0); el.querySelector('#f59q').textContent=`⚔️ Thắng Boss! Đúng ${sc}/3 (+${sc*10} EXP)`; el.querySelector('#f59o').innerHTML='<button type="button" class="v31-btn primary" id="f59re">Chơi lại</button>'; el.querySelector('#f59re').onclick=()=>{i=0;sc=0;draw();}; return; } el.querySelector('#f59q').textContent=`Câu ${i+1}/3: ${qs[i].q}`; el.querySelector('#f59o').innerHTML=qs[i].o.map(x=>`<button type="button" class="v31-btn" data-x="${x}">${x}</button>`).join(''); el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ if(b.dataset.x===qs[i].a) sc++; i++; draw(); }); }; draw(); }
+        },
+        { id:60, cat:'games', title:'60. 🔮 Quẻ Bói IELTS Hôm Nay (Daily Fortune)', tag:'MỚI Thú vị', keys:'quẻ bói quote truyền cảm hứng',
+          html:() => `<button type="button" class="v31-btn primary" id="f60b">🔮 Rút Quẻ IELTS Hôm Nay</button><div class="v31-out" id="f60o">Nhận lời khuyên học thuật & kỹ năng may mắn trong ngày!</div>`,
+          bind:el => { el.querySelector('#f60b').onclick=()=>{ el.querySelector('#f60o').textContent=FORTUNES[Math.floor(Math.random()*FORTUNES.length)]; }; }
+        },
+
+        // ===== ĐỘC QUYỀN & NĂNG SUẤT (61-70) =====
+        { id:61, cat:'exclusive', title:'61. 🔥 Nhật Ký Cam Kết Ngày (Micro-Pledge)', tag:'+10 💎', keys:'cam kết ngày mục tiêu checklist',
+          html:() => `<div id="f61b" style="display:flex;flex-direction:column;gap:6px;"></div>`,
+          bind:el => { const ps=JSON.parse(lsGet('v30_pledges','[{"t":"Ôn 15 từ vựng SRS","d":false},{"t":"Làm 1 bài Reading/Listening","d":false},{"t":"Nói Speaking 5 phút","d":false}]')); const draw=()=>{ el.querySelector('#f61b').innerHTML=ps.map((p,i)=>`<div class="v31-row" style="flex-wrap:nowrap;"><button type="button" class="v31-btn ${p.d?'on':''}" data-p="${i}" style="min-width:36px;padding:6px;">${p.d?'✅':'⬜'}</button><input class="v31-input" data-t="${i}" value="${p.t.replace(/"/g,'&quot;')}"></div>`).join(''); el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ ps[+b.dataset.p].d=!ps[+b.dataset.p].d; lsSet('v30_pledges',JSON.stringify(ps)); if(ps.every(x=>x.d)){grantBonus(20,10);toast('🔥 Hoàn thành 3/3 cam kết (+20 EXP, +10 💎)!','gold');} draw(); }); el.querySelectorAll('[data-t]').forEach(inp=>inp.onchange=()=>{ ps[+inp.dataset.t].t=inp.value; lsSet('v30_pledges',JSON.stringify(ps)); }); }; draw(); }
+        },
+        { id:62, cat:'exclusive', title:'62. 📅 Đếm Ngược Ngày Thi IELTS Chính Thức', tag:'MỚI', keys:'đếm ngược ngày thi countdown',
+          html:() => `<input type="date" class="v31-input" id="f62d" value="${lsGet('v31_exam_date','')}"><div class="v31-out" id="f62o">Chọn ngày thi dự kiến để đếm ngược tự động.</div>`,
+          bind:el => { const upd=()=>{ const v=el.querySelector('#f62d').value; lsSet('v31_exam_date',v); if(!v) return; const days=Math.ceil((new Date(v)-new Date())/86400000); el.querySelector('#f62o').textContent=days>0?`📅 Còn đúng ${days} ngày nữa đến kỳ thi IELTS! (${Math.ceil(days/7)} tuần ôn luyện)`:'🎉 Đã đến / qua ngày thi!'; }; el.querySelector('#f62d').onchange=upd; upd(); }
+        },
+        { id:63, cat:'exclusive', title:'63. 🌬️ Thở Hộp 4-4-4-4 Chống Run Phòng Thi', tag:'MỚI', keys:'thở thư giãn chống hồi hộp box breathing',
+          html:() => `<div class="v31-breath-orb" id="f63o">Sẵn sàng</div><div class="v31-row" style="justify-content:center;margin-top:6px;"><button type="button" class="v31-btn primary" id="f63b">🌬️ Bắt đầu thở 4-4-4-4</button></div>`,
+          bind:el => { let tm=null; el.querySelector('#f63b').onclick=()=>{ if(tm){clearInterval(tm);tm=null;el.querySelector('#f63o').textContent='Đã dừng';el.querySelector('#f63o').style.transform='scale(1)';return;} const phases=[['Hít vào',1.35],['Giữ hơi',1.35],['Thở ra',0.85],['Giữ',0.85]]; let i=0; const step=()=>{ const [t,sc]=phases[i++%4]; const o=el.querySelector('#f63o'); o.textContent=t; o.style.transform=`scale(${sc})`; }; step(); tm=addModalTimer(setInterval(step,4000)); }; }
+        },
+        { id:64, cat:'exclusive', title:'64. 🎵 Máy Tạo Tiếng Ồn Tập Trung (Brown/Rain)', tag:'MỚI Audio', keys:'tiếng ồn trắng mưa brown noise tập trung',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn ${ambType==='brown'?'on':''}" data-n="brown">🌊 Brown Noise</button><button type="button" class="v31-btn ${ambType==='rain'?'on':''}" data-n="rain">🌧️ Tiếng Mưa</button><button type="button" class="v31-btn" data-n="off">🔇 Tắt</button></div>`,
+          bind:el => { el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ setAmbientNoise(b.dataset.n,0.22); toast(b.dataset.n==='off'?'Đã tắt âm thanh nền':'🎵 Đang phát '+b.textContent); renderList(); }); }
+        },
+        { id:65, cat:'exclusive', title:'65. 📝 Sổ Nháp Nhanh Siêu Tốc (Auto-Save)', tag:'MỚI', keys:'sổ nháp ghi chú note scratchpad',
+          html:() => `<textarea class="v31-textarea" id="f65t" rows="3" placeholder="Ghi nhanh từ vựng, ý tưởng Writing/Speaking... (tự động lưu offline)">${lsGet('v31_scratch','')}</textarea>`,
+          bind:el => { el.querySelector('#f65t').oninput=function(){ lsSet('v31_scratch',this.value); }; }
+        },
+        { id:66, cat:'exclusive', title:'66. 🧮 Máy Tính Số Tuần Đạt Đích Band IELTS', tag:'MỚI', keys:'tính lộ trình số tuần giờ học',
+          html:() => `<div class="v31-grid2"><input type="number" step="0.5" class="v31-input" id="f66c" value="5.5" placeholder="Band hiện tại"><input type="number" step="0.5" class="v31-input" id="f66t" value="7.5" placeholder="Band mục tiêu"></div><div class="v31-row" style="margin-top:6px;"><input type="number" step="0.5" class="v31-input" id="f66h" value="2" style="width:110px;" placeholder="Giờ/ngày"><button type="button" class="v31-btn primary" id="f66b">🧮 Tính Lộ Trình</button></div><div class="v31-out" id="f66o">Ước tính theo chuẩn Cambridge (~200 giờ học có hướng dẫn cho mỗi +1.0 Band).</div>`,
+          bind:el => { el.querySelector('#f66b').onclick=()=>{ const diff=Math.max(0.5,(+el.querySelector('#f66t').value)-(+el.querySelector('#f66c').value)); const hrs=Math.round(diff*200), hpd=Math.max(0.5,+el.querySelector('#f66h').value||2); const wks=Math.ceil(hrs/(hpd*7)); el.querySelector('#f66o').textContent=`🎯 Tăng +${diff.toFixed(1)} Band cần khoảng ~${hrs} giờ học → Với ${hpd}h/ngày sẽ mất khoảng ~${wks} tuần (${Math.ceil(wks/4)} tháng).`; }; }
+        },
+        { id:67, cat:'exclusive', title:'67. 🏅 Kho Huy Hiệu Thành Tựu Của Bạn', tag:'MỚI', keys:'huy hiệu thành tựu badge',
+          html:() => { const exp=(typeof state!=='undefined'&&state&&state.exp)||0, st=(typeof state!=='undefined'&&state&&state.streak)||0; return `<div class="v31-row"><span class="v31-chip ${exp>=50?'active':''}">⚡ Tân Thủ (${exp}/50 EXP)</span><span class="v31-chip ${exp>=300?'active':''}">🔥 Học Giả (300 EXP)</span><span class="v31-chip ${st>=3?'active':''}">📅 Chuỗi 3 Ngày (${st}d)</span><span class="v31-chip active">🚀 Chủ Nhân Lab 70</span></div>`; },
+          bind:() => {}
+        },
+        { id:68, cat:'exclusive', title:'68. 📊 Phân Tích 80/20 Điểm Yếu 4 Kỹ Năng', tag:'MỚI', keys:'phân tích điểm yếu 4 kỹ năng',
+          html:() => { const b=(typeof state!=='undefined'&&state&&state.bands)||{L:5.5,R:5.5,W:5.0,S:5.0}; const arr=[['Listening',b.L||5],['Reading',b.R||5],['Writing',b.W||5],['Speaking',b.S||5]].sort((x,y)=>x[1]-y[1]); return `<div class="v31-out" style="margin-top:0;">🎯 Kỹ năng cần kéo ưu tiên #1: <b>${arr[0][0]} (${arr[0][1]})</b>\n📈 Kỹ năng mạnh nhất: <b>${arr[3][0]} (${arr[3][1]})</b>\n💡 Gợi ý: Dồn 60% thời gian tuần này cho ${arr[0][0]} để kéo Overall nhanh nhất!</div>`; },
+          bind:() => {}
+        },
+        { id:69, cat:'exclusive', title:'69. 🔄 Pomodoro Linh Hoạt 15 / 25 / 50 Phút', tag:'MỚI', keys:'pomodoro tập trung 15 25 50 phút',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn" data-pm="15">⚡ 15p Nhanh</button><button type="button" class="v31-btn primary" data-pm="25">🍅 25p Chuẩn</button><button type="button" class="v31-btn" data-pm="50">🔥 50p Sâu</button><span class="v31-badge" id="f69c">Sẵn sàng</span></div>`,
+          bind:el => { let tm=null; el.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{ if(tm) clearInterval(tm); let s=(+b.dataset.pm)*60; const upd=()=>{ el.querySelector('#f69c').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }; upd(); tm=addModalTimer(setInterval(()=>{ s--; upd(); if(s<=0){clearInterval(tm);grantBonus(25,0);toast('🍅 Xong phiên tập trung (+25 EXP)!','gold');} },1000)); }); }
+        },
+        { id:70, cat:'exclusive', title:'70. 📦 Xuất Thẻ Tổng Kết Tiến Độ (Copy)', tag:'MỚI', keys:'xuất báo cáo tiến độ tổng kết share',
+          html:() => `<button type="button" class="v31-btn primary" id="f70b">📋 Copy Thẻ Tiến Độ Hôm Nay</button><div class="v31-out" id="f70o">Tạo bản tóm tắt gọn đẹp về Band, EXP, Streak & Cam kết ngày.</div>`,
+          bind:el => { el.querySelector('#f70b').onclick=()=>{ const exp=(typeof state!=='undefined'&&state&&state.exp)||0, st=(typeof state!=='undefined'&&state&&state.streak)||0, gem=(typeof state!=='undefined'&&state&&state.diamonds)||0; const txt=`🚀 IELTS Obsidian Forge • Báo Cáo Ngày ${new Date().toLocaleDateString('vi-VN')}\n🔥 Streak: ${st} ngày | ⚡ EXP: ${exp} | 💎 Kim cương: ${gem}\n✅ Đã kích hoạt Turbo 120Hz & Lab 70 Pro!`; el.querySelector('#f70o').textContent=txt; copyText(txt); }; }
         }
-        if (s >= 39) return 9.0; if (s >= 37) return 8.5; if (s >= 35) return 8.0; if (s >= 33) return 7.5;
-        if (s >= 30) return 7.0; if (s >= 27) return 6.5; if (s >= 23) return 6.0; if (s >= 19) return 5.5;
-        if (s >= 15) return 5.0; if (s >= 13) return 4.5; if (s >= 10) return 4.0; return 3.5;
-    }
+    ];
 
-    function renderTab(tab) {
+    // ================= MODAL RENDERING =================
+    const backdrop = document.getElementById('v31LabBackdrop');
+    const bodyEl = document.getElementById('v31LabBody');
+    const searchEl = document.getElementById('v31LabSearch');
+    let curCat = 'engine';
+
+    function renderList() {
         if (!bodyEl) return;
-        bodyEl.scrollTop = 0;
-
-        if (tab === 'engine') {
-            bodyEl.innerHTML = `
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">1. ⚡ Chế Độ Turbo 120Hz (Chống Lag & Crash iOS)</div><span class="v30-badge">${turboOn ? 'ĐANG BẬT' : 'TẮT'}</span></div>
-                <div class="v30-desc">Cắt bỏ lớp blur GPU chồng chéo trên các thẻ cuộn (giảm ~85% RAM VRAM trên iPhone 15 Pro Max) mà vẫn giữ kính mờ sắc nét ở thanh điều hướng.</div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn ${turboOn ? 'on' : ''}" id="v30BtnTurbo">${turboOn ? '✅ Turbo 120Hz: BẬT' : 'Bật Turbo 120Hz'}</button>
-                </div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">2. 🎯 Instant Tap Engine (Bấm Phát Ăn Ngay)</div><span class="v30-badge">${instantTapOn ? '0ms DELAY' : 'MẶC ĐỊNH'}</span></div>
-                <div class="v30-desc">Loại bỏ DOM ripple gây nuốt cú chạm trên iOS Safari, ép <code>touch-action: manipulation</code> và phản hồi rung mượt thuần GPU.</div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn ${instantTapOn ? 'on' : ''}" id="v30BtnTap">${instantTapOn ? '✅ Instant Tap: BẬT' : 'Bật Instant Tap'}</button>
-                    <button type="button" class="v30-btn primary" id="v30BtnTapTest">👆 Test Độ Nhạy (0 lần)</button>
-                </div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">3. 🛡️ Crash Guard & Dọn Bộ Nhớ 1 Chạm</div><span class="v30-badge">Lỗi chặn: ${caughtErrors}</span></div>
-                <div class="v30-desc">Tự động chặn lỗi JS ngầm không cho treo web, kèm nút giải phóng bộ nhớ audio/speech bị kẹt chỉ bằng 1 chạm.</div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn primary" id="v30BtnCleanRam">🧹 Dọn RAM & Reset Audio Ngay</button>
-                </div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">4. 📏 Thước Dẫn Dòng Đọc (Reading Focus Ruler)</div><span class="v30-badge">${rulerOn ? 'ĐANG HIỆN' : 'TẮT'}</span></div>
-                <div class="v30-desc">Thanh highlight dòng đọc có thể kéo tay lên/xuống khi làm bài Reading dài, giúp mắt bám dòng cực dễ.</div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn ${rulerOn ? 'on' : ''}" id="v30BtnRuler">${rulerOn ? '✅ Đang bật Thước (Chạm để tắt)' : '📏 Bật Thước Dẫn Dòng'}</button>
-                </div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">5. 👁️ Nhắc Bảo Vệ Mắt 20-20-20</div><span class="v30-badge" id="v30EyeCountdown">${eye20On ? Math.floor(eye20Sec/60)+'p '+String(eye20Sec%60).padStart(2,'0')+'s' : 'TẮT'}</span></div>
-                <div class="v30-desc">Cứ mỗi 20 phút học sẽ nhắc bạn nhìn xa 6 mét trong 20 giây để chống mỏi và khô mắt khi ôn thi buổi tối.</div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn ${eye20On ? 'on' : ''}" id="v30BtnEye20">${eye20On ? '✅ Đang chạy 20-20-20' : '👁️ Bật Nhắc Mắt 20-20-20'}</button>
-                </div>
-            </div>`;
-
-            let taps = 0;
-            document.getElementById('v30BtnTurbo').onclick = () => {
-                turboOn = !turboOn; lsSet('v30_turbo_ios', turboOn ? '1' : '0'); applyEngineFlags();
-                toast(turboOn ? '⚡ Đã bật Turbo 120Hz (Chống lag & crash iOS)' : 'Đã tắt Turbo 120Hz');
-                renderTab('engine');
-            };
-            document.getElementById('v30BtnTap').onclick = () => {
-                instantTapOn = !instantTapOn; lsSet('v30_instant_tap', instantTapOn ? '1' : '0'); applyEngineFlags();
-                toast(instantTapOn ? '🎯 Đã bật Instant Tap 0ms' : 'Đã tắt Instant Tap');
-                renderTab('engine');
-            };
-            document.getElementById('v30BtnTapTest').onclick = function() {
-                taps++; this.textContent = '⚡ Ăn ngay! (' + taps + ' lần)';
-            };
-            document.getElementById('v30BtnCleanRam').onclick = window.v30CleanMemory;
-            document.getElementById('v30BtnRuler').onclick = () => { toggleRuler(); renderTab('engine'); };
-            document.getElementById('v30BtnEye20').onclick = () => {
-                eye20On = !eye20On; lsSet('v30_eye20', eye20On ? '1' : '0'); eye20Sec = 1200; syncEye20Timer();
-                toast(eye20On ? '👁️ Đã bật Nhắc Mắt 20-20-20' : 'Đã tắt Nhắc Mắt');
-                renderTab('engine');
-            };
+        clearModalTimers();
+        const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        let list = FEATURES;
+        if (q) {
+            list = FEATURES.filter(f => (f.title + ' ' + f.keys + ' ' + f.tag).toLowerCase().includes(q));
+        } else if (curCat === 'pinned') {
+            list = FEATURES.filter(f => pins.includes(f.id));
+        } else {
+            list = FEATURES.filter(f => f.cat === curCat);
+        }
+        bodyEl.innerHTML = '';
+        if (!list.length) {
+            bodyEl.innerHTML = `<div class="v31-card"><div class="v31-desc" style="margin:0;">${curCat==='pinned'?'Chưa ghim tính năng nào. Bấm ngôi sao ⭐ ở góc phải thẻ tính năng để ghim lên đây!':'Không tìm thấy tính năng nào khớp với từ khóa.'}</div></div>`;
             return;
         }
-
-        if (tab === 'writing') {
-            const cats = Object.keys(LINKERS);
-            bodyEl.innerHTML = `
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">6. 🔗 Kho Từ Nối Học Thuật (Band 7–8.5)</div><span class="v30-badge">1 chạm copy</span></div>
-                <div class="v30-row" id="v30LinkCats">${cats.map((c,i)=>`<button type="button" class="v30-chip ${i===0?'active':''}" data-cat="${c}">${c}</button>`).join('')}</div>
-                <div class="v30-row" id="v30LinkList" style="margin-top:8px;"></div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">7. 📊 Bộ Mô Tả Biểu Đồ Task 1</div><span class="v30-badge">Auto Band 8.0</span></div>
-                <div class="v30-grid2" style="margin-bottom:7px;">
-                    <select class="v30-select" id="v30ChartTrend">
-                        <option value="surge">Tăng vọt (Surge)</option>
-                        <option value="climb">Tăng đều (Steady climb)</option>
-                        <option value="plummet">Giảm mạnh (Plummet)</option>
-                        <option value="fluctuate">Dao động (Fluctuate)</option>
-                        <option value="peak">Đạt đỉnh (Peak)</option>
-                        <option value="plateau">Đi ngang (Plateau)</option>
-                    </select>
-                    <input class="v30-input" id="v30ChartSubj" value="renewable energy consumption" placeholder="Đối tượng...">
-                </div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn primary" id="v30BtnChartGen">✨ Sinh 2 Câu Band 8.0</button>
-                    <button type="button" class="v30-btn" id="v30BtnChartCopy">📋 Copy</button>
-                </div>
-                <div class="v30-out" id="v30ChartOut">Chọn xu hướng rồi bấm "Sinh 2 Câu Band 8.0".</div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">8. 🧪 Máy Chấm Độ Phức Tạp Câu (X-Ray)</div><span class="v30-badge">Grammar Check</span></div>
-                <textarea class="v30-textarea" id="v30XrayInput" rows="3" placeholder="Dán đoạn Writing Task 2 của bạn vào đây..."></textarea>
-                <div class="v30-row" style="margin-top:7px;"><button type="button" class="v30-btn primary" id="v30BtnXray">🔬 Phân Tích Ngay</button></div>
-                <div class="v30-out" id="v30XrayOut">Sẵn sàng đo số từ, độ dài câu TB, câu phức và cảnh báo lặp từ.</div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">9. 🚫 Bộ Lọc Informal → Academic</div><span class="v30-badge">Nâng cấp từ</span></div>
-                <textarea class="v30-textarea" id="v30FormInput" rows="2" placeholder="VD: Nowadays a lot of kids use smartphones and think it's really good."></textarea>
-                <div class="v30-row" style="margin-top:7px;">
-                    <button type="button" class="v30-btn primary" id="v30BtnForm">⚡ Nâng Cấp Học Thuật</button>
-                    <button type="button" class="v30-btn" id="v30BtnFormCopy">📋 Copy</button>
-                </div>
-                <div class="v30-out" id="v30FormOut">Nhập câu văn nói để tự động thay sang từ vựng Band 8.0.</div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">10. 📐 Trình Dựng Dàn Ý Task 2 (4 Đoạn)</div><span class="v30-badge">Blueprint</span></div>
-                <div class="v30-grid2" style="margin-bottom:7px;">
-                    <select class="v30-select" id="v30EssayType">
-                        <option value="opinion">Opinion (Agree/Disagree)</option>
-                        <option value="discuss">Discuss Both Views</option>
-                        <option value="adv">Advantages & Disadvantages</option>
-                        <option value="prob">Problem & Solution</option>
-                    </select>
-                    <input class="v30-input" id="v30EssayTopic" value="remote work" placeholder="Chủ đề Essay...">
-                </div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn primary" id="v30BtnEssay">📐 Dựng Dàn Ý</button>
-                    <button type="button" class="v30-btn" id="v30BtnEssayCopy">📋 Copy</button>
-                </div>
-                <div class="v30-out" id="v30EssayOut">Chọn dạng đề + chủ đề để tạo khung 4 đoạn chuẩn Cambridge.</div>
-            </div>`;
-
-            const renderLinkers = (cat) => {
-                const box = document.getElementById('v30LinkList');
-                box.innerHTML = (LINKERS[cat] || []).map(x => `<button type="button" class="v30-chip" data-copy="${x.replace(/\s*\(B[\d.]+\)/,'')}">${x}</button>`).join('');
-                box.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy));
+        const frag = document.createDocumentFragment();
+        list.forEach(f => {
+            const card = document.createElement('div');
+            card.className = 'v31-card';
+            const isPin = pins.includes(f.id);
+            card.innerHTML = `<div class="v31-card-head">
+                <div class="v31-card-title">${f.title}</div>
+                <span class="v31-badge">${f.tag}</span>
+                <button type="button" class="v31-pin-btn ${isPin?'pinned':''}" title="Ghim yêu thích">${isPin?'⭐':'☆'}</button>
+            </div>${f.html()}`;
+            card.querySelector('.v31-pin-btn').onclick = () => {
+                if (pins.includes(f.id)) pins = pins.filter(x => x !== f.id);
+                else pins.push(f.id);
+                savePins();
+                renderList();
             };
-            renderLinkers(cats[0]);
-            document.getElementById('v30LinkCats').onclick = (e) => {
-                const b = e.target.closest('[data-cat]'); if (!b) return;
-                document.querySelectorAll('#v30LinkCats .v30-chip').forEach(x => x.classList.toggle('active', x === b));
-                renderLinkers(b.dataset.cat);
-            };
-            document.getElementById('v30BtnChartGen').onclick = () => {
-                const tr = document.getElementById('v30ChartTrend').value;
-                const sub = (document.getElementById('v30ChartSubj').value || 'the figure').trim();
-                const map = {
-                    surge: `1) ${sub.charAt(0).toUpperCase()+sub.slice(1)} experienced a dramatic surge over the surveyed period.\n2) There was a steep upward trajectory in ${sub}, nearly doubling by the final year.`,
-                    climb: `1) ${sub.charAt(0).toUpperCase()+sub.slice(1)} climbed steadily throughout the decade.\n2) A consistent, gradual rise was recorded in ${sub} across all intervals.`,
-                    plummet: `1) ${sub.charAt(0).toUpperCase()+sub.slice(1)} plummeted sharply before stabilizing at a record low.\n2) The period witnessed a precipitous decline in ${sub}.`,
-                    fluctuate: `1) ${sub.charAt(0).toUpperCase()+sub.slice(1)} fluctuated noticeably within a narrow margin.\n2) Despite erratic oscillations, ${sub} ended slightly above its initial level.`,
-                    peak: `1) ${sub.charAt(0).toUpperCase()+sub.slice(1)} reached an all-time peak before tapering off.\n2) Reaching its zenith mid-period, ${sub} subsequently underwent a modest pullback.`,
-                    plateau: `1) Having risen initially, ${sub} plateaued and remained virtually unchanged.\n2) ${sub.charAt(0).toUpperCase()+sub.slice(1)} hovered steadily at a constant level with minimal variance.`
-                };
-                document.getElementById('v30ChartOut').textContent = map[tr] || '';
-            };
-            document.getElementById('v30BtnChartCopy').onclick = () => copyText(document.getElementById('v30ChartOut').textContent);
-
-            document.getElementById('v30BtnXray').onclick = () => {
-                const txt = (document.getElementById('v30XrayInput').value || '').trim();
-                if (!txt) { toast('Hãy dán 1 đoạn tiếng Anh trước!'); return; }
-                const words = txt.split(/\s+/).filter(Boolean);
-                const sents = txt.split(/[.!?]+/).map(x => x.trim()).filter(Boolean);
-                const avg = sents.length ? (words.length / sents.length).toFixed(1) : 0;
-                const complexHits = (txt.match(/\b(although|whereas|while|which|that|because|unless|provided|despite|however|moreover|consequently)\b/gi) || []).length;
-                const freq = {};
-                words.forEach(w => { const lw = w.toLowerCase().replace(/[^a-z]/g,''); if (lw.length > 4) freq[lw] = (freq[lw]||0)+1; });
-                const reps = Object.entries(freq).filter(([,c]) => c >= 3).map(([w,c]) => `${w} (${c}x)`).slice(0, 5);
-                const grade = (Number(avg) >= 15 && complexHits >= Math.max(1, Math.floor(sents.length * 0.6))) ? '🔥 Band 7.5–8.5 (Cấu trúc câu đa dạng)' : '💡 Band 6.0–7.0 (Nên thêm mệnh đề quan hệ / tương phản)';
-                document.getElementById('v30XrayOut').textContent = `• Tổng từ: ${words.length} | Số câu: ${sents.length} | Độ dài TB: ${avg} từ/câu\n• Liên từ câu phức: ${complexHits} | Từ lặp nhiều: ${reps.length ? reps.join(', ') : 'Không có (Rất tốt!)'}\n• Đánh giá: ${grade}`;
-            };
-
-            document.getElementById('v30BtnForm').onclick = () => {
-                let txt = (document.getElementById('v30FormInput').value || '').trim();
-                if (!txt) { txt = "Nowadays a lot of kids use smartphones and think it's really good."; document.getElementById('v30FormInput').value = txt; }
-                let count = 0;
-                INFORMAL_MAP.forEach(([re, rep]) => {
-                    if (re.test(txt)) { count++; txt = txt.replace(re, rep); }
-                });
-                document.getElementById('v30FormOut').textContent = `(${count} nâng cấp học thuật)\n${txt}`;
-            };
-            document.getElementById('v30BtnFormCopy').onclick = () => copyText(document.getElementById('v30FormOut').textContent);
-
-            document.getElementById('v30BtnEssay').onclick = () => {
-                const t = document.getElementById('v30EssayType').value;
-                const topic = (document.getElementById('v30EssayTopic').value || 'this trend').trim();
-                const out = {
-                    opinion: `• Intro: Paraphrase "${topic}" + Thesis (I largely agree/disagree because...).\n• Body 1 (Luận điểm chính): Topic sentence → Giải thích cơ chế → Ví dụ thực tế.\n• Body 2 (Phản biện & củng cố): Admittedly, critics argue... However, the benefits of ${topic} outweigh...\n• Conclusion: On balance, reaffirm thesis without new ideas.`,
-                    discuss: `• Intro: Acknowledge debate around "${topic}" + State your stance clearly.\n• Body 1 (Quan điểm A): Proponents of view A contend that...\n• Body 2 (Quan điểm B — phe bạn ủng hộ): Nevertheless, I am more convinced by view B because...\n• Conclusion: Summarize both angles & reiterate final judgment.`,
-                    adv: `• Intro: Introduce "${topic}" + State whether advantages outweigh disadvantages.\n• Body 1 (Hạn chế): Granted, ${topic} poses certain drawbacks such as...\n• Body 2 (Ưu điểm vượt trội): Notwithstanding these issues, the merits are far more substantial...\n• Conclusion: Reaffirm net positive/negative balance.`,
-                    prob: `• Intro: Highlight growing concern over "${topic}" + Outline causes & remedies.\n• Body 1 (Nguyên nhân / Hệ quả): Two primary drivers behind ${topic} are...\n• Body 2 (Giải pháp khả thi): To mitigate this, governments and individuals must...\n• Conclusion: Recap root cause + realistic outlook.`
-                };
-                document.getElementById('v30EssayOut').textContent = out[t];
-            };
-            document.getElementById('v30BtnEssayCopy').onclick = () => copyText(document.getElementById('v30EssayOut').textContent);
-            return;
-        }
-
-        if (tab === 'readlist') {
-            const curTf = TFNG_DRILLS[tfIdx % TFNG_DRILLS.length];
-            const curWpm = WPM_PASSAGES[wpmIdx % WPM_PASSAGES.length];
-            bodyEl.innerHTML = `
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">11. 🔍 Radar Bẫy Paraphrase Reading/Listening</div><span class="v30-badge">${PARAPHRASE_TRAPS.length} cặp</span></div>
-                <input class="v30-input" id="v30TrapSearch" placeholder="Tìm nhanh từ bẫy (VD: solely, abandon, peak)...">
-                <div id="v30TrapList" style="margin-top:8px;max-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;"></div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">12. ⚖️ Luyện Logic T/F/NG (False vs Not Given)</div><span class="v30-badge">Đúng: ${tfScore}</span></div>
-                <div class="v30-out" style="margin-top:0;margin-bottom:8px;"><b>Đoạn văn:</b> ${curTf.p}\n<b>Câu hỏi:</b> ${curTf.q}</div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn" data-tf="TRUE">TRUE</button>
-                    <button type="button" class="v30-btn" data-tf="FALSE">FALSE</button>
-                    <button type="button" class="v30-btn" data-tf="NOT GIVEN">NOT GIVEN</button>
-                    <button type="button" class="v30-btn primary" id="v30TfNext">Câu tiếp →</button>
-                </div>
-                <div class="v30-out" id="v30TfFeedback" style="display:none;"></div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">13. 🔢 Luyện Nghe Số, Postcode & Đánh Vần</div><span class="v30-badge">Section 1</span></div>
-                <div class="v30-row" style="margin-bottom:8px;">
-                    <button type="button" class="v30-btn primary" id="v30NumPlay">🔊 Phát Đề Ngẫu Nhiên</button>
-                    <button type="button" class="v30-btn" id="v30NumReplay">🔁 Nghe Lại</button>
-                </div>
-                <div class="v30-row">
-                    <input class="v30-input" id="v30NumIn" style="flex:1;" placeholder="Gõ chính xác mã/số bạn nghe được..." autocorrect="off" autocapitalize="off" spellcheck="false">
-                    <button type="button" class="v30-btn primary" id="v30NumCheck">Chấm</button>
-                </div>
-                <div class="v30-out" id="v30NumOut">Bấm "Phát Đề Ngẫu Nhiên" để luyện nghe mã bưu điện UK, số điện thoại & giá tiền.</div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">14. ⚡ Máy Đo Tốc Độ Đọc WPM (Skimming)</div><span class="v30-badge">${curWpm.title}</span></div>
-                <div class="v30-out" id="v30WpmText" style="margin-top:0;margin-bottom:8px;">${curWpm.text}</div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn primary" id="v30WpmStart">▶ Bắt đầu đọc</button>
-                    <button type="button" class="v30-btn" id="v30WpmStop">⏹ Đọc xong</button>
-                    <button type="button" class="v30-btn" id="v30WpmSwap">🔄 Đổi đoạn</button>
-                </div>
-                <div class="v30-out" id="v30WpmOut">Mục tiêu IELTS Reading Band 8.0: đạt 250–300 WPM.</div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">15. 🎯 Quy Đổi Số Câu Đúng → Band IELTS</div><span class="v30-badge" id="v30BandBadge">Band 7.0</span></div>
-                <div class="v30-row" style="margin-bottom:8px;">
-                    <select class="v30-select" id="v30BandMode" style="width:auto;flex:1;">
-                        <option value="ac">Listening / Academic Reading</option>
-                        <option value="gt">General Training Reading</option>
-                    </select>
-                </div>
-                <input type="range" id="v30BandSlider" min="0" max="40" value="30" style="width:100%;">
-                <div class="v30-out" id="v30BandOut">30/40 câu đúng → Band 7.0 (Cần thêm 3 câu để lên Band 7.5).</div>
-            </div>`;
-
-            const renderTraps = (q) => {
-                const lq = (q || '').toLowerCase();
-                const list = PARAPHRASE_TRAPS.filter(([a,b]) => !lq || a.toLowerCase().includes(lq) || b.toLowerCase().includes(lq));
-                document.getElementById('v30TrapList').innerHTML = list.map(([a,b]) =>
-                    `<div style="font-size:12px;padding:6px 8px;border-radius:9px;background:color-mix(in srgb,var(--bg) 65%,transparent);"><b>${a}</b> ↔ <span style="opacity:0.85">${b}</span></div>`
-                ).join('') || '<div style="font-size:12px;opacity:0.7;">Không tìm thấy cặp nào.</div>';
-            };
-            renderTraps('');
-            document.getElementById('v30TrapSearch').oninput = function() { renderTraps(this.value); };
-
-            bodyEl.querySelectorAll('[data-tf]').forEach(b => {
-                b.onclick = () => {
-                    const ok = b.dataset.tf === curTf.a;
-                    if (ok) { tfScore++; grantBonus(5, 0); }
-                    const fb = document.getElementById('v30TfFeedback');
-                    fb.style.display = 'block';
-                    fb.textContent = (ok ? '✅ Chính xác! (+5 EXP)\n' : `❌ Đáp án đúng là ${curTf.a}.\n`) + curTf.why;
-                };
-            });
-            document.getElementById('v30TfNext').onclick = () => { tfIdx++; renderTab('readlist'); };
-
-            const genDrill = () => {
-                const pools = [
-                    { raw: 'SW14 8QR', say: 'Postcode: S, W, fourteen, eight, Q, R.' },
-                    { raw: '07845 921306', say: 'Phone number: oh, seven, eight, four, five, nine, two, one, three, oh, six.' },
-                    { raw: '£47.50', say: 'Forty-seven pounds fifty.' },
-                    { raw: 'B-R-A-D-S-H-A-W', say: 'Surname: Bradshaw. That is B, R, A, D, S, H, A, W.' },
-                    { raw: 'NW3 6BT', say: 'Postcode: N, W, three, six, B, T.' },
-                    { raw: '14th October', say: 'Date: the fourteenth of October.' }
-                ];
-                const pick = pools[Math.floor(Math.random() * pools.length)];
-                drillTarget = pick.raw;
-                speakEn(pick.say, 0.88);
-                document.getElementById('v30NumIn').value = '';
-                document.getElementById('v30NumOut').textContent = '🎧 Đang đọc... Hãy gõ lại chính xác rồi bấm Chấm.';
-            };
-            document.getElementById('v30NumPlay').onclick = genDrill;
-            document.getElementById('v30NumReplay').onclick = () => { if (drillTarget) speakEn(drillTarget.split('').join(' '), 0.85); else genDrill(); };
-            document.getElementById('v30NumCheck').onclick = () => {
-                if (!drillTarget) { genDrill(); return; }
-                const norm = (x) => x.toUpperCase().replace(/[^A-Z0-9£.]/g, '');
-                const ok = norm(document.getElementById('v30NumIn').value) === norm(drillTarget);
-                if (ok) grantBonus(10, 0);
-                document.getElementById('v30NumOut').textContent = ok ? `✅ Chuẩn xác: ${drillTarget} (+10 EXP)` : `❌ Đáp án chuẩn: ${drillTarget}`;
-            };
-
-            document.getElementById('v30WpmStart').onclick = () => {
-                wpmStart = Date.now();
-                document.getElementById('v30WpmOut').textContent = '⏱️ Đang tính giờ... Đọc lướt nắm ý chính rồi bấm "Đọc xong"!';
-            };
-            document.getElementById('v30WpmStop').onclick = () => {
-                if (!wpmStart) { toast('Hãy bấm "Bắt đầu đọc" trước!'); return; }
-                const sec = Math.max(1, (Date.now() - wpmStart) / 1000);
-                const wpm = Math.round((curWpm.words / sec) * 60);
-                wpmStart = 0;
-                const rank = wpm >= 260 ? '🔥 Đạt chuẩn Band 8.0+!' : (wpm >= 190 ? '👍 Tốt (Band 6.5–7.5)' : '💡 Cần luyện đọc theo cụm từ');
-                document.getElementById('v30WpmOut').textContent = `⚡ Tốc độ của bạn: ${wpm} WPM (${sec.toFixed(1)} giây) — ${rank}`;
-            };
-            document.getElementById('v30WpmSwap').onclick = () => { wpmIdx++; wpmStart = 0; renderTab('readlist'); };
-
-            const updateBand = () => {
-                const sc = Number(document.getElementById('v30BandSlider').value);
-                const md = document.getElementById('v30BandMode').value;
-                const b = rawToBand(sc, md);
-                let nextNeed = 0;
-                for (let k = sc + 1; k <= 40; k++) { if (rawToBand(k, md) > b) { nextNeed = k - sc; break; } }
-                document.getElementById('v30BandBadge').textContent = 'Band ' + b.toFixed(1);
-                document.getElementById('v30BandOut').textContent = `${sc}/40 câu đúng → Band ${b.toFixed(1)}` + (nextNeed ? ` (Chỉ cần đúng thêm ${nextNeed} câu để nhảy lên Band ${(b+0.5).toFixed(1)}!)` : ' (Đạt Band tối đa 9.0!)');
-            };
-            document.getElementById('v30BandSlider').oninput = updateBand;
-            document.getElementById('v30BandMode').onchange = updateBand;
-            updateBand();
-            return;
-        }
-
-        if (tab === 'speakvocab') {
-            const card = SPEAKING_CARDS[spkCardIdx % SPEAKING_CARDS.length];
-            const fillerCats = Object.keys(FILLERS);
-            const pledges = JSON.parse(lsGet('v30_pledges', '[{"t":"Ôn 15 từ vựng SRS","d":false},{"t":"Làm 1 bài Reading/Listening","d":false},{"t":"Luyện nói Speaking 5 phút","d":false}]'));
-            const rightOpts = matchRound.map(p => p[1]).slice().sort();
-
-            bodyEl.innerHTML = `
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">16. 🎲 Quay Đề Speaking (Cue Card Roulette)</div><span class="v30-badge">${card.part}</span></div>
-                <div class="v30-out" style="margin-top:0;margin-bottom:8px;"><b>${card.topic}</b>\n${card.cues.map(c=>'• '+c).join('\n')}</div>
-                <div class="v30-row">
-                    <button type="button" class="v30-btn primary" id="v30SpkSpin">🎲 Quay Đề Mới</button>
-                    <button type="button" class="v30-btn" id="v30SpkPrep">⏱️ Chuẩn bị 1p</button>
-                    <button type="button" class="v30-btn" id="v30SpkTalk">🎤 Nói 2p</button>
-                    <span class="v30-badge" id="v30SpkClock">Sẵn sàng</span>
-                </div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">17. 💬 Kho Cụm Mở Đầu Tự Nhiên (Fillers)</div><span class="v30-badge">Chạm để nghe</span></div>
-                <div class="v30-row" id="v30FillCats">${fillerCats.map((c,i)=>`<button type="button" class="v30-chip ${i===0?'active':''}" data-fcat="${c}">${c}</button>`).join('')}</div>
-                <div id="v30FillList" style="margin-top:8px;display:flex;flex-direction:column;gap:6px;"></div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">18. 🎭 Luyện Trọng Âm Từ Hay Sai Nhất</div><span class="v30-badge">Chạm để nghe</span></div>
-                <div class="v30-grid2">
-                    ${STRESS_WORDS.map(([w,st,ipa,tip])=>`<button type="button" class="v30-btn" style="text-align:left;height:auto;padding:8px 10px;" data-stress="${w}"><b>${st}</b> <span style="opacity:0.7;font-size:11px;">${ipa}</span><div style="font-size:10.5px;opacity:0.75;margin-top:2px;">${tip}</div></button>`).join('')}
-                </div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">19. 🧩 Ghép Cụm Từ Band 8.0 (Collocation Game)</div><span class="v30-badge">Combo: ${matchCombo}</span></div>
-                <div class="v30-desc">Chọn 1 Động từ (trái) rồi ghép với Danh từ học thuật (phải). Xong 4 cặp nhận +15 EXP!</div>
-                <div class="v30-grid2">
-                    <div style="display:flex;flex-direction:column;gap:6px;" id="v30ColL">
-                        ${matchRound.map(([l])=>`<button type="button" class="v30-btn ${matchSolved.includes(l)?'on':(matchSelLeft===l?'primary':'')}" data-cl="${l}">${l}</button>`).join('')}
-                    </div>
-                    <div style="display:flex;flex-direction:column;gap:6px;" id="v30ColR">
-                        ${rightOpts.map(r=>{const done=matchRound.some(([l,rr])=>rr===r&&matchSolved.includes(l)); return `<button type="button" class="v30-btn ${done?'on':''}" data-cr="${r}">${r}</button>`;}).join('')}
-                    </div>
-                </div>
-            </div>
-            <div class="v30-card">
-                <div class="v30-card-head"><div class="v30-card-title">20. 🔥 Nhật Ký Cam Kết Ngày (Micro-Pledge)</div><span class="v30-badge">+10 💎 khi xong 3/3</span></div>
-                <div id="v30PledgeBox" style="display:flex;flex-direction:column;gap:7px;">
-                    ${pledges.map((p,i)=>`<div class="v30-row" style="flex-wrap:nowrap;">
-                        <button type="button" class="v30-btn ${p.d?'on':''}" data-pchk="${i}" style="min-width:38px;padding:6px;">${p.d?'✅':'⬜'}</button>
-                        <input class="v30-input" data-ptxt="${i}" value="${p.t.replace(/"/g,'&quot;')}" style="${p.d?'text-decoration:line-through;opacity:0.65;':''}">
-                    </div>`).join('')}
-                </div>
-            </div>`;
-
-            const startSpk = (secs, label) => {
-                if (spkTimer) clearInterval(spkTimer);
-                spkSec = secs;
-                const clk = document.getElementById('v30SpkClock');
-                const tick = () => { if (clk) clk.textContent = label + ' ' + Math.floor(spkSec/60) + ':' + String(spkSec%60).padStart(2,'0'); };
-                tick();
-                spkTimer = setInterval(() => {
-                    spkSec--; tick();
-                    if (spkSec <= 0) { clearInterval(spkTimer); spkTimer = null; toast('⏱️ Hết giờ ' + label + '!', 'gold'); }
-                }, 1000);
-            };
-            document.getElementById('v30SpkSpin').onclick = () => { spkCardIdx = (spkCardIdx + 1) % SPEAKING_CARDS.length; renderTab('speakvocab'); };
-            document.getElementById('v30SpkPrep').onclick = () => startSpk(60, 'Chuẩn bị');
-            document.getElementById('v30SpkTalk').onclick = () => startSpk(120, 'Nói');
-
-            const renderFillers = (cat) => {
-                const box = document.getElementById('v30FillList');
-                box.innerHTML = (FILLERS[cat] || []).map(f =>
-                    `<button type="button" class="v30-btn" style="text-align:left;height:auto;padding:8px 11px;font-weight:600;" data-fsay="${f.replace(/"/g,'&quot;')}">🔊 ${f}</button>`
-                ).join('');
-                box.querySelectorAll('[data-fsay]').forEach(b => b.onclick = () => { speakEn(b.dataset.fsay, 0.96); copyText(b.dataset.fsay); });
-            };
-            renderFillers(fillerCats[0]);
-            document.getElementById('v30FillCats').onclick = (e) => {
-                const b = e.target.closest('[data-fcat]'); if (!b) return;
-                document.querySelectorAll('#v30FillCats .v30-chip').forEach(x => x.classList.toggle('active', x === b));
-                renderFillers(b.dataset.fcat);
-            };
-            bodyEl.querySelectorAll('[data-stress]').forEach(b => b.onclick = () => speakEn(b.dataset.stress, 0.85));
-
-            bodyEl.querySelectorAll('[data-cl]').forEach(b => {
-                b.onclick = () => { if (matchSolved.includes(b.dataset.cl)) return; matchSelLeft = b.dataset.cl; renderTab('speakvocab'); };
-            });
-            bodyEl.querySelectorAll('[data-cr]').forEach(b => {
-                b.onclick = () => {
-                    if (!matchSelLeft) { toast('Chọn 1 động từ ở cột trái trước!'); return; }
-                    const ok = matchRound.some(([l,r]) => l === matchSelLeft && r === b.dataset.cr);
-                    if (ok) {
-                        matchSolved.push(matchSelLeft); matchCombo++; matchSelLeft = null;
-                        if (matchSolved.length === matchRound.length) {
-                            grantBonus(15, 0);
-                            toast('🧩 Xuất sắc! Hoàn thành vòng Collocation (+15 EXP)!', 'gold');
-                            initMatchRound();
-                        }
-                        renderTab('speakvocab');
-                    } else {
-                        matchCombo = 0; toast('❌ Chưa khớp! Thử cặp khác nhé.');
-                    }
-                };
-            });
-
-            const savePledges = () => lsSet('v30_pledges', JSON.stringify(pledges));
-            bodyEl.querySelectorAll('[data-pchk]').forEach(b => {
-                b.onclick = () => {
-                    const idx = Number(b.dataset.pchk);
-                    pledges[idx].d = !pledges[idx].d;
-                    savePledges();
-                    if (pledges.every(x => x.d)) {
-                        const today = new Date().toISOString().slice(0,10);
-                        if (lsGet('v30_pledge_reward_day','') !== today) {
-                            lsSet('v30_pledge_reward_day', today);
-                            grantBonus(20, 10);
-                            toast('🔥 Tuyệt vời! Hoàn thành 3/3 cam kết ngày (+20 EXP, +10 💎)!', 'gold');
-                        }
-                    }
-                    renderTab('speakvocab');
-                };
-            });
-            bodyEl.querySelectorAll('[data-ptxt]').forEach(inp => {
-                inp.onchange = () => { pledges[Number(inp.dataset.ptxt)].t = inp.value; savePledges(); };
-            });
-        }
+            try { f.bind(card); } catch(e) {}
+            frag.appendChild(card);
+        });
+        bodyEl.appendChild(frag);
     }
 
-    // ================= INJECT LAUNCHERS (Home + Command Palette) =================
+    window.v30OpenLab = window.v31OpenLab = function(cat) {
+        if (cat) curCat = cat;
+        if (searchEl) searchEl.value = '';
+        if (backdrop) backdrop.classList.add('open');
+        document.querySelectorAll('#v31LabTabs .v31-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === curCat));
+        renderList();
+    };
+    window.v31CloseLab = function() {
+        clearModalTimers();
+        if (backdrop) backdrop.classList.remove('open');
+    };
+
+    document.getElementById('v31LabCloseBtn').addEventListener('click', window.v31CloseLab);
+    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) window.v31CloseLab(); });
+    document.getElementById('v31LabTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('.v31-tab-btn'); if (!b) return;
+        curCat = b.dataset.cat;
+        if (searchEl) searchEl.value = '';
+        document.querySelectorAll('#v31LabTabs .v31-tab-btn').forEach(x => x.classList.toggle('active', x === b));
+        renderList();
+    });
+    if (searchEl) searchEl.addEventListener('input', renderList);
+
+    // ================= CLEAN LAUNCHERS (Header + Command Palette — ZERO clutter in Tổng Đàn!) =================
     setTimeout(() => {
-        // 1. Home launcher card
-        const home = document.getElementById('panel-home-cultivate');
-        if (home && !document.getElementById('v30HomeLauncher')) {
-            const card = document.createElement('div');
-            card.id = 'v30HomeLauncher';
-            card.setAttribute('role', 'button');
-            card.innerHTML = `<div class="v30-hl-left">
-                <div class="v30-hl-title">🚀 Phòng Lab 20 Tính Năng Pro <span class="v30-badge">Turbo 120Hz</span></div>
-                <div class="v30-hl-sub">Chống lag/crash iOS • Instant Tap • Viết/Đọc/Nghe/Nói Band 8.0</div>
-            </div>
-            <button type="button" class="v30-hl-cta">Mở ngay</button>`;
-            card.addEventListener('click', () => window.v30OpenLab('engine'));
-            home.insertBefore(card, home.firstChild);
+        // 1. Compact 🚀 button in top-header action bar
+        const headerInner = document.querySelector('.top-header .v25-header-inner, .top-header .container');
+        if (headerInner && !document.getElementById('v31HeaderLabBtn')) {
+            const actions = headerInner.querySelector('.v25-header-actions, .header-actions') || headerInner;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.id = 'v31HeaderLabBtn';
+            btn.title = 'Mở Phòng Lab 70 Tính Năng Độc Quyền';
+            btn.innerHTML = '🚀<span>70</span>';
+            btn.addEventListener('click', () => window.v31OpenLab('engine'));
+            actions.prepend(btn);
         }
+
         // 2. Quick Command Palette item
         const grid = document.querySelector('#v16NeonPalette .v16-cmd-grid');
-        if (grid && !document.getElementById('v30LabCmdBtn')) {
+        if (grid && !document.getElementById('v31LabCmdBtn')) {
             const btn = document.createElement('button');
-            btn.id = 'v30LabCmdBtn';
+            btn.id = 'v31LabCmdBtn';
             btn.className = 'v16-cmd-item';
-            btn.innerHTML = '<strong>🚀 Lab 20 Tính Năng</strong><span>Turbo 120Hz, chống lag & 15 công cụ IELTS</span>';
+            btn.innerHTML = '<strong>🚀 Lab 70 Tính Năng</strong><span>50 tính năng mới + 20 công cụ tối ưu</span>';
             btn.addEventListener('click', () => {
                 const pal = document.getElementById('v16NeonPalette');
                 if (pal) pal.classList.remove('open');
-                window.v30OpenLab('engine');
+                window.v31OpenLab('engine');
             });
             grid.prepend(btn);
         }
-    }, 300);
+    }, 260);
 })();
 </script>
 
