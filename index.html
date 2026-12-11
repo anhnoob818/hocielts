@@ -5289,6 +5289,14 @@ html.is-light-theme .v29-live-btn {
                         <div style="font-size:12.5px;font-weight:800;color:var(--text);">Lộ Trình 15p Tối Ưu</div>
                         <div class="muted-xs" style="font-size:11px;">Đánh đúng kỹ năng yếu nhất</div>
                     </button>
+                    <button onclick="if(typeof v31OpenLab==='function')v31OpenLab('engine')" id="v33Lab100CardBtn" class="card-sub stack-sm" style="grid-column:1 / -1;text-align:left;cursor:pointer;gap:4px;border-color:rgba(245,158,11,0.42);">
+                        <div class="row-between">
+                            <span class="label-xs text-gold">Phòng Lab Pro • 100 Tính Năng</span>
+                            <i data-lucide="rocket" style="width:14px;height:14px;color:var(--gold);"></i>
+                        </div>
+                        <div style="font-size:12.5px;font-weight:800;color:var(--text);">Kho 100 Tính Năng Độc Quyền</div>
+                        <div class="muted-xs" style="font-size:11px;">Turbo 120Hz, công cụ Band 8.5+, phản xạ nghe nói & 10 mini-game</div>
+                    </button>
                 </div>
                 <div id="smartCoachBox" class="hidden card stack-sm" style="border-color:rgba(34,197,139,0.45);"></div>
         </section>
@@ -24872,13 +24880,13 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
     <div id="v31LabSheet">
         <div class="v31-lab-head">
             <div>
-                <div class="v31-lab-title">🚀 Phòng Lab 70 Tính Năng Độc Quyền</div>
-                <div class="v31-lab-sub">Turbo 120Hz • 50 Tính Năng Mới + 20 Công Cụ Tối Ưu • 100% Offline</div>
+                <div class="v31-lab-title">🚀 Kho 100 Tính Năng Độc Quyền</div>
+                <div class="v31-lab-sub">Turbo 120Hz • 100 Công Cụ & Mini-Games IELTS 8.0 • 100% Offline</div>
             </div>
             <button type="button" class="v31-lab-close" id="v31LabCloseBtn" aria-label="Đóng">✕</button>
         </div>
         <div class="v31-search-bar">
-            <input type="search" id="v31LabSearch" class="v31-input" placeholder="🔍 Tìm nhanh trong 70 tính năng (VD: game, viết, nghe, thở, pin)...">
+            <input type="search" id="v31LabSearch" class="v31-input" placeholder="🔍 Tìm nhanh trong 100 tính năng (VD: awl, nối âm, tháp, cefr, xúc xắc)...">
         </div>
         <div class="v31-lab-tabs" id="v31LabTabs">
             <button type="button" class="v31-tab-btn" data-cat="pinned">⭐ Ghim</button>
@@ -24889,7 +24897,11 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
             <button type="button" class="v31-tab-btn" data-cat="speaking">🎤 Speaking (10)</button>
             <button type="button" class="v31-tab-btn" data-cat="games">🎮 Mini-Games (10)</button>
             <button type="button" class="v31-tab-btn" data-cat="exclusive">🌟 Độc Quyền (10)</button>
+            <button type="button" class="v31-tab-btn" data-cat="band85">🔬 Band 8.5+ (10)</button>
+            <button type="button" class="v31-tab-btn" data-cat="reflex">🎧🗣️ Phản Xạ (10)</button>
+            <button type="button" class="v31-tab-btn" data-cat="prohub">👑 Hệ Sinh Thái (10)</button>
         </div>
+        <div id="v32RecentBar" style="display:none;gap:5px;padding:6px 12px 2px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;align-items:center;"></div>
         <div class="v31-lab-body" id="v31LabBody"></div>
     </div>
 </div>
@@ -25466,9 +25478,135 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
           html:() => `<div class="v31-row"><button type="button" class="v31-btn" data-pm="15">⚡ 15p Nhanh</button><button type="button" class="v31-btn primary" data-pm="25">🍅 25p Chuẩn</button><button type="button" class="v31-btn" data-pm="50">🔥 50p Sâu</button><span class="v31-badge" id="f69c">Sẵn sàng</span></div>`,
           bind:el => { let tm=null; el.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>{ if(tm) clearInterval(tm); let s=(+b.dataset.pm)*60; const upd=()=>{ el.querySelector('#f69c').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }; upd(); tm=addModalTimer(setInterval(()=>{ s--; upd(); if(s<=0){clearInterval(tm);grantBonus(25,0);toast('🍅 Xong phiên tập trung (+25 EXP)!','gold');} },1000)); }); }
         },
-        { id:70, cat:'exclusive', title:'70. 📦 Xuất Thẻ Tổng Kết Tiến Độ (Copy)', tag:'MỚI', keys:'xuất báo cáo tiến độ tổng kết share',
+        { id:70, cat:'exclusive', title:'70. 📦 Xuất Thẻ Tổng Kết Tiến Độ (Copy)', tag:'Share', keys:'xuất báo cáo tiến độ tổng kết share',
           html:() => `<button type="button" class="v31-btn primary" id="f70b">📋 Copy Thẻ Tiến Độ Hôm Nay</button><div class="v31-out" id="f70o">Tạo bản tóm tắt gọn đẹp về Band, EXP, Streak & Cam kết ngày.</div>`,
-          bind:el => { el.querySelector('#f70b').onclick=()=>{ const exp=(typeof state!=='undefined'&&state&&state.exp)||0, st=(typeof state!=='undefined'&&state&&state.streak)||0, gem=(typeof state!=='undefined'&&state&&state.diamonds)||0; const txt=`🚀 IELTS Obsidian Forge • Báo Cáo Ngày ${new Date().toLocaleDateString('vi-VN')}\n🔥 Streak: ${st} ngày | ⚡ EXP: ${exp} | 💎 Kim cương: ${gem}\n✅ Đã kích hoạt Turbo 120Hz & Lab 70 Pro!`; el.querySelector('#f70o').textContent=txt; copyText(txt); }; }
+          bind:el => { el.querySelector('#f70b').onclick=()=>{ const exp=(typeof state!=='undefined'&&state&&state.exp)||0, st=(typeof state!=='undefined'&&state&&state.streak)||0, gem=(typeof state!=='undefined'&&state&&state.diamonds)||0; const txt=`🚀 IELTS Obsidian Forge • Báo Cáo Ngày ${new Date().toLocaleDateString('vi-VN')}\n🔥 Streak: ${st} ngày | ⚡ EXP: ${exp} | 💎 Kim cương: ${gem}\n✅ Đã kích hoạt Turbo 120Hz & Kho 100 Tính Năng!`; el.querySelector('#f70o').textContent=txt; copyText(txt); }; }
+        },
+
+        // ===== BAND 8.5+ CHUYÊN SÂU (71-80) =====
+        { id:71, cat:'band85', title:'71. 🧠 Quét Mật Độ Từ Học Thuật (AWL Scanner)', tag:'MỚI 8.5', keys:'awl học thuật mật độ từ vựng writing',
+          html:() => `<textarea class="v31-textarea" id="f71i" rows="2" placeholder="Dán đoạn Writing để đếm % từ chuẩn Academic Word List..."></textarea><button type="button" class="v31-btn primary" id="f71b" style="margin-top:6px;">🧠 Quét AWL Ngay</button><div class="v31-out" id="f71o">Kiểm tra mật độ từ vựng học thuật (mục tiêu Band 8.0: ≥10%).</div>`,
+          bind:el => { const awl=/\b(significant|infrastructure|sustainable|mitigate|alleviate|consequently|furthermore|nevertheless|economic|environmental|policy|implement|allocate|deteriorate|ubiquitous|viable|feasible|crucial|substantial|demonstrate|contend|facilitate|inequality|innovation|regulate|consumption|strategy|impact|factor|approach|primary|evident|beneficial|detrimental)\b/gi; el.querySelector('#f71b').onclick=()=>{ const t=(el.querySelector('#f71i').value||'Sustainable infrastructure can significantly mitigate environmental impact and foster economic innovation.').trim(); const ws=t.split(/\s+/).filter(Boolean); const hits=t.match(awl)||[]; const pct=((hits.length/Math.max(1,ws.length))*100).toFixed(1); el.querySelector('#f71o').textContent=`• Tìm thấy ${hits.length}/${ws.length} từ AWL (${pct}%)\n• Từ ăn điểm: ${[...new Set(hits.map(x=>x.toLowerCase()))].join(', ')||'Chưa thấy'}`; }; }
+        },
+        { id:72, cat:'band85', title:'72. 📏 Kiểm Tra Tỉ Lệ Cân Đối 4 Đoạn Essay', tag:'MỚI 8.5', keys:'cân đối 4 đoạn essay word count',
+          html:() => `<div class="v31-grid4"><input type="number" class="v31-input" id="f72a" value="40" placeholder="Intro"><input type="number" class="v31-input" id="f72b" value="105" placeholder="Body 1"><input type="number" class="v31-input" id="f72c" value="100" placeholder="Body 2"><input type="number" class="v31-input" id="f72d" value="35" placeholder="Concl"></div><div class="v31-out" id="f72o">Tổng: 280 từ • Cân đối chuẩn!</div>`,
+          bind:el => { const upd=()=>{ const a=+el.querySelector('#f72a').value||0,b=+el.querySelector('#f72b').value||0,c=+el.querySelector('#f72c').value||0,d=+el.querySelector('#f72d').value||0; const tot=a+b+c+d||1; const diff=Math.abs(b-c); el.querySelector('#f72o').textContent=`Tổng: ${tot} từ (${Math.round(a/tot*100)}% / ${Math.round(b/tot*100)}% / ${Math.round(c/tot*100)}% / ${Math.round(d/tot*100)}%)\n${tot>=250&&diff<=30?'✅ Tỉ lệ 2 thân bài rất cân đối chuẩn Band 8.0!':'💡 Nên giữ tổng ≥250 từ và chênh lệch Body 1–2 dưới 30 từ.'}`; }; ['a','b','c','d'].forEach(k=>el.querySelector('#f72'+k).oninput=upd); upd(); }
+        },
+        { id:73, cat:'band85', title:'73. 🔄 Cặp Từ Trái Nghĩa Học Thuật (Antonyms)', tag:'MỚI 8.5', keys:'trái nghĩa antonym tương phản writing',
+          html:() => `<div class="v31-grid2">${[['mitigate','exacerbate'],['scarce','abundant'],['transient','perpetual'],['bolster','undermine'],['stringent','lenient'],['affluent','impoverished']].map(([a,b])=>`<button type="button" class="v31-btn" style="font-size:11.5px;" data-cp="${a} ↔ ${b}">${a} ↔ ${b}</button>`).join('')}</div>`,
+          bind:el => { el.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>copyText(b.dataset.cp)); }
+        },
+        { id:74, cat:'band85', title:'74. ✍️ Máy Sinh 3 Kiểu Mở Bài Band 8.0 (Hook)', tag:'MỚI 8.5', keys:'mở bài intro hook paraphrase',
+          html:() => `<input class="v31-input" id="f74t" value="artificial intelligence in education"><button type="button" class="v31-btn primary" id="f74b" style="margin-top:6px;">✨ Sinh 3 Mở Bài</button><div class="v31-out" id="f74o">Nhập chủ đề bất kỳ để tạo 3 câu dẫn tự nhiên không học vẹt.</div>`,
+          bind:el => { el.querySelector('#f74b').onclick=()=>{ const x=(el.querySelector('#f74t').value||'this development').trim(); el.querySelector('#f74o').textContent=`1) Bối cảnh: In recent decades, ${x} has reshaped how societies operate.\n2) Tranh luận: Whether ${x} brings net benefits remains a subject of intense debate.\n3) Chuyển dịch: A growing shift toward ${x} has prompted policymakers to rethink traditional models.`; }; }
+        },
+        { id:75, cat:'band85', title:'75. 🧾 Rút Gọn Mệnh Đề Phân Từ (Participle Clause)', tag:'MỚI 8.5', keys:'phân từ participle v-ing v-ed ngữ pháp',
+          html:() => `<div class="v31-row" id="f75r"><button type="button" class="v31-chip" data-p="Faced with rising housing costs, young adults increasingly delay homeownership.">Faced with... (Bị động)</button><button type="button" class="v31-chip" data-p="Having invested heavily in rail, the city cut commuter emissions by 30%.">Having + V3 (Hoàn thành)</button><button type="button" class="v31-chip" data-p="Recognizing the urgency of climate change, nations pledged stricter targets.">V-ing... (Chủ động)</button></div><div class="v31-out" id="f75o">Chạm mẫu để xem & copy công thức ăn điểm Grammar Band 8.5.</div>`,
+          bind:el => { el.querySelector('#f75r').onclick=(e)=>{ const b=e.target.closest('[data-p]'); if(b){ el.querySelector('#f75o').textContent=b.dataset.p; copyText(b.dataset.p); } }; }
+        },
+        { id:76, cat:'band85', title:'76. 🔎 Sửa Lỗi Mạo Từ A / An / The Hay Sai', tag:'MỚI 8.5', keys:'mạo từ a an the grammar lỗi',
+          html:() => `<div class="v31-out" id="f76q" style="margin-top:0;margin-bottom:6px;"></div><div class="v31-row"><button type="button" class="v31-btn" data-a="a">a</button><button type="button" class="v31-btn" data-a="an">an</button><button type="button" class="v31-btn" data-a="the">the</button><button type="button" class="v31-btn" data-a="Ø">Ø (Không dùng)</button></div><div class="v31-out" id="f76f" style="display:none;"></div>`,
+          bind:el => { const qs=[{q:'___ society as a whole benefits from free healthcare.',a:'Ø',w:'Danh từ trừu tượng nói chung (society, nature, life) không dùng "the"!'},{q:'She earned ___ university degree in economics.',a:'a',w:'"university" phát âm bắt đầu bằng âm /j/ (phụ âm) → dùng "a"!'},{q:'___ internet has revolutionized global trade.',a:'the',w:'Luôn dùng "the internet" (duy nhất).'}]; let i=0; const draw=()=>{ el.querySelector('#f76q').textContent=qs[i%qs.length].q; el.querySelector('#f76f').style.display='none'; }; draw(); el.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{ const cur=qs[i%qs.length], ok=b.dataset.a===cur.a; if(ok) grantBonus(5,0); const f=el.querySelector('#f76f'); f.style.display='block'; f.textContent=(ok?'✅ Chuẩn! (+5 EXP) ':'❌ Đúng là "'+cur.a+'" — ')+cur.w; i++; setTimeout(draw,1600); }); }
+        },
+        { id:77, cat:'band85', title:'77. 📐 Câu Điều Kiện Hỗn Hợp & Đảo Ngữ (Were...to)', tag:'MỚI 8.5', keys:'điều kiện conditional mixed were to',
+          html:() => `<div class="v31-row" id="f77r"><button type="button" class="v31-chip" data-c="Were governments to subsidize green transit, urban smog would plunge.">Were... to... (Loại 2)</button><button type="button" class="v31-chip" data-c="Had cities expanded metro lines earlier, commuters would not face gridlock today.">Mixed 3→2 (Quá khứ → Hiện tại)</button><button type="button" class="v31-chip" data-c="Should this trend persist, healthcare budgets will come under severe strain.">Should... (Loại 1 trang trọng)</button></div><div class="v31-out" id="f77o">Chạm mẫu để copy cấu trúc điều kiện nâng cao.</div>`,
+          bind:el => { el.querySelector('#f77r').onclick=(e)=>{ const b=e.target.closest('[data-c]'); if(b){ el.querySelector('#f77o').textContent=b.dataset.c; copyText(b.dataset.c); } }; }
+        },
+        { id:78, cat:'band85', title:'78. 🎯 12 Cụm Giới Từ Cố Định Band 8.0', tag:'MỚI 8.5', keys:'giới từ cố định preposition collocation',
+          html:() => `<div class="v31-row">${['detrimental to','conducive to','vulnerable to','tantamount to','incompatible with','attributed to','stemmed from','reminiscent of','adept at','oblivious to','indispensable for','pivotal to'].map(x=>`<button type="button" class="v31-chip" data-pr="${x}">${x}</button>`).join('')}</div>`,
+          bind:el => { el.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{ speakEn(b.dataset.pr,0.92); copyText(b.dataset.pr); }); }
+        },
+        { id:79, cat:'band85', title:'79. 🧩 Máy Ghép Câu Nhượng Bộ (Concession Builder)', tag:'MỚI 8.5', keys:'nhượng bộ albeit although notwithstanding',
+          html:() => `<div class="v31-grid2" style="margin-bottom:6px;"><input class="v31-input" id="f79a" value="electric cars are costly"><input class="v31-input" id="f79b" value="they cut long-term emissions"></div><button type="button" class="v31-btn primary" id="f79go">🧩 Ghép Câu Band 8.5</button><div class="v31-out" id="f79o">Nhập 2 vế đối lập để tạo câu nhượng bộ học thuật.</div>`,
+          bind:el => { el.querySelector('#f79go').onclick=()=>{ const a=el.querySelector('#f79a').value.trim(), b=el.querySelector('#f79b').value.trim(); el.querySelector('#f79o').textContent=`• While it is undeniable that ${a}, ${b}.\n• Granted that ${a}, ${b} in the long run.`; }; }
+        },
+        { id:80, cat:'band85', title:'80. 📊 Quy Đổi % → Cụm Phân Số Task 1 (Fractions)', tag:'MỚI 8.5', keys:'phần trăm phân số quarter third majority task 1',
+          html:() => `<input type="range" id="f80r" min="1" max="99" value="24" style="width:100%;"><div class="v31-out" id="f80o">24% → just under a quarter</div>`,
+          bind:el => { const mapPct=p=>p<=5?'a tiny fraction (under 5%)':p<=12?'roughly one in ten':p<=19?'nearly a fifth':p<=23?'just under a quarter':p<=26?'around a quarter':p<=31?'nearly a third':p<=36?'approximately a third':p<=45?'roughly two-fifths':p<=49?'just under half':p<=51?'half':p<=55?'a slim majority (just over half)':p<=64?'roughly three-fifths':p<=69?'around two-thirds':p<=77?'roughly three-quarters':p<=85?'four-fifths / the vast majority':'an overwhelming majority'; const upd=()=>{ const p=+el.querySelector('#f80r').value; el.querySelector('#f80o').textContent=`${p}% → "${mapPct(p)}" (1 chạm copy bên dưới)`; }; el.querySelector('#f80r').oninput=upd; el.querySelector('#f80o').onclick=()=>copyText(el.querySelector('#f80o').textContent.split('"')[1]||''); upd(); }
+        },
+
+        // ===== NGHE & NÓI PHẢN XẠ ĐỘC QUYỀN (81-90) =====
+        { id:81, cat:'reflex', title:'81. 🗣️ Luyện Nối Âm Chuẩn Bản Xứ (Connected Speech)', tag:'MỚI Audio', keys:'nối âm connected speech linking speaking',
+          html:() => `<div style="display:flex;flex-direction:column;gap:5px;">${[['not at all','no-ta-tall'],['an apple a day','a-napple a day'],['pick it up','pi-ki-tup'],['first of all','firs-to-vall'],['kind of','kinda (tự nhiên)']].map(([a,b])=>`<button type="button" class="v31-btn" style="text-align:left;" data-lk="${a}">🔊 <b>${a}</b> → <span style="opacity:0.8">${b}</span></button>`).join('')}</div>`,
+          bind:el => { el.querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>speakEn(b.dataset.lk,0.92)); }
+        },
+        { id:82, cat:'reflex', title:'82. 🎭 Tra Cách Đọc Đuôi -ed / -s Tự Động', tag:'MỚI', keys:'đuôi ed s es phát âm pronunciation',
+          html:() => `<div class="v31-row"><input class="v31-input" id="f82i" style="flex:1;" placeholder="Nhập từ có đuôi -ed hoặc -s (VD: worked, decided, watches)..."><button type="button" class="v31-btn primary" id="f82b">Kiểm tra</button></div><div class="v31-out" id="f82o">Phân tích ngay âm cuối /t/, /d/, /ɪd/ hoặc /s/, /z/, /ɪz/.</div>`,
+          bind:el => { el.querySelector('#f82b').onclick=()=>{ const w=(el.querySelector('#f82i').value||'watched').trim().toLowerCase(); let res='Nhập từ kết thúc bằng -ed hoặc -s/-es nhé!'; if(w.endsWith('ed')){ const base=w.slice(0,-2); res=/[td]$/.test(base)?`🔊 "${w}" đọc đuôi /ɪd/ (sau t, d)`:(/[pkfsx]|ch|sh$/.test(base)?`🔊 "${w}" đọc đuôi /t/ (âm vô thanh)`:`🔊 "${w}" đọc đuôi /d/ (âm hữu thanh)`); } else if(w.endsWith('s')){ const base=w.endsWith('es')?w.slice(0,-2):w.slice(0,-1); res=/[szx]|ch|sh|ge|ce$/.test(base)?`🔊 "${w}" đọc đuôi /ɪz/`:(/[pkft]$/.test(base)?`🔊 "${w}" đọc đuôi /s/`:`🔊 "${w}" đọc đuôi /z/`); } el.querySelector('#f82o').textContent=res; speakEn(w,0.85); }; }
+        },
+        { id:83, cat:'reflex', title:'83. 🎤 6 Câu Cứu Nguy Khi Bí Ý Speaking Part 3', tag:'MỚI Audio', keys:'cứu nguy bí ý speaking part 3',
+          html:() => `<div style="display:flex;flex-direction:column;gap:5px;">${["I've never actually looked at it from that angle, though I'd venture to say...","That's a tough nut to crack, so let me break it down into two parts...","I'm no expert on this, yet based on what I've observed...","It's hard to generalize, because it varies hugely depending on..."].map(x=>`<button type="button" class="v31-btn" style="text-align:left;height:auto;" data-rs="${x.replace(/"/g,'&quot;')}">🔊 ${x}</button>`).join('')}</div>`,
+          bind:el => { el.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{ speakEn(b.dataset.rs,0.95); copyText(b.dataset.rs); }); }
+        },
+        { id:84, cat:'reflex', title:'84. 🔊 Shadowing Tăng Tốc 3 Cấp (0.85x → 1.15x)', tag:'MỚI Audio', keys:'shadowing nhại giọng tốc độ',
+          html:() => `<div class="v31-out" style="margin-top:0;margin-bottom:6px;">"Sustainable urban planning requires balancing affordable housing with accessible green spaces."</div><div class="v31-row"><button type="button" class="v31-btn" data-sp="0.85">🐢 0.85x</button><button type="button" class="v31-btn primary" data-sp="1.0">🎧 1.0x</button><button type="button" class="v31-btn" data-sp="1.15">⚡ 1.15x</button></div>`,
+          bind:el => { const t='Sustainable urban planning requires balancing affordable housing with accessible green spaces.'; el.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>speakEn(t,+b.dataset.sp)); }
+        },
+        { id:85, cat:'reflex', title:'85. 🧠 Echo Memory (Rèn Trí Nhớ Nghe Section 4)', tag:'MỚI Audio', keys:'trí nhớ nghe echo memory section 4',
+          html:() => `<div class="v31-row" style="margin-bottom:6px;"><button type="button" class="v31-btn primary" id="f85p">🔊 Nghe Chuỗi 4 Từ</button><button type="button" class="v31-btn" id="f85c">Chấm</button></div><input class="v31-input" id="f85i" placeholder="Gõ lại 4 từ cách nhau bởi dấu cách..."><div class="v31-out" id="f85o">Luyện giữ thông tin trong đầu khi nghe bài giảng dài!</div>`,
+          bind:el => { const sets=[['coral','erosion','habitat','oxygen'],['timber','quarry','bridge','copper'],['policy','budget','census','transit']]; let cur=null; el.querySelector('#f85p').onclick=()=>{ cur=sets[Math.floor(Math.random()*sets.length)]; speakEn(cur.join(', '),0.85); el.querySelector('#f85i').value=''; el.querySelector('#f85o').textContent='🎧 Đang đọc chuỗi 4 từ...'; }; el.querySelector('#f85c').onclick=()=>{ if(!cur) return toast('Bấm Nghe trước!'); const ok=el.querySelector('#f85i').value.trim().toLowerCase().split(/\s+/).join(' ')===cur.join(' '); if(ok) grantBonus(12,0); el.querySelector('#f85o').textContent=ok?`✅ Trí nhớ siêu đỉnh! (+12 EXP)`:`❌ Chuỗi đúng: ${cur.join(' ')}`; }; }
+        },
+        { id:86, cat:'reflex', title:'86. 📻 Từ Vựng Chuyên Ngành Section 4 (6 Chủ Đề)', tag:'MỚI', keys:'section 4 lecture từ vựng chuyên ngành',
+          html:() => `<div class="v31-row" id="f86c">${[['Khảo cổ','excavation, artifact, pottery, settlement, radiocarbon'],['Sinh học biển','reef, migration, plankton, salinity, predator'],['Kiến trúc','facade, ventilation, acoustic, timber, foundation'],['Tâm lý','cognition, stimulus, resilience, bias, perception']].map(([k,v],i)=>`<button type="button" class="v31-chip ${i===0?'active':''}" data-v="${v}">${k}</button>`).join('')}</div><div class="v31-out" id="f86o">excavation, artifact, pottery, settlement, radiocarbon</div>`,
+          bind:el => { el.querySelector('#f86c').onclick=(e)=>{ const b=e.target.closest('[data-v]'); if(!b) return; el.querySelectorAll('#f86c .v31-chip').forEach(x=>x.classList.toggle('active',x===b)); el.querySelector('#f86o').textContent='📚 Từ khóa cốt lõi: '+b.dataset.v; }; }
+        },
+        { id:87, cat:'reflex', title:'87. 🗣️ Luyện Cặp Âm Dễ Nhầm (Minimal Pairs)', tag:'MỚI Audio', keys:'minimal pairs ship sheep live leave',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn primary" id="f87p">🔊 Phát 1 Từ</button><span id="f87o" class="v31-row"></span></div><div class="v31-out" id="f87f">Nghe và chọn đúng từ giữa 2 âm gần giống nhau!</div>`,
+          bind:el => { const ps=[['ship','sheep'],['live','leave'],['bat','bet'],['think','sink'],['right','light']]; let cur=null, ans=''; el.querySelector('#f87p').onclick=()=>{ cur=ps[Math.floor(Math.random()*ps.length)]; ans=cur[Math.floor(Math.random()*2)]; speakEn(ans,0.85); el.querySelector('#f87o').innerHTML=cur.map(w=>`<button type="button" class="v31-btn" data-w="${w}">${w}</button>`).join(''); el.querySelector('#f87f').textContent='🎧 Chọn từ bạn vừa nghe!'; el.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ const ok=b.dataset.w===ans; if(ok) grantBonus(6,0); el.querySelector('#f87f').textContent=ok?`✅ Chuẩn tai: "${ans}" (+6 EXP)`:`❌ Đó là "${ans}"!`; }); }; }
+        },
+        { id:88, cat:'reflex', title:'88. ⏱️ Phản Xạ 3 Giây Part 1 (Zero-Pause Drill)', tag:'MỚI', keys:'phản xạ 3 giây part 1 speaking',
+          html:() => `<div class="v31-row"><button type="button" class="v31-btn primary" id="f88go">⚡ Bắn Câu Hỏi (3s)</button><span class="v31-badge" id="f88c">3s</span></div><div class="v31-out" id="f88q">Bấm nút — bạn chỉ có 3 giây để bật ra câu trả lời đầu tiên!</div>`,
+          bind:el => { const qs=['Do you prefer studying in silence or with background music?','What kind of weather puts you in the best mood?','Are you good at remembering names and faces?','Do you like cooking or eating out more?']; let tm=null; el.querySelector('#f88go').onclick=()=>{ if(tm) clearInterval(tm); const q=qs[Math.floor(Math.random()*qs.length)]; el.querySelector('#f88q').textContent='🎤 '+q; speakEn(q,1.0); let s=3; el.querySelector('#f88c').textContent='3s'; tm=addModalTimer(setInterval(()=>{ s--; el.querySelector('#f88c').textContent=s>0?s+'s':'🗣️ NÓI NGAY!'; if(s<=0) clearInterval(tm); },1000)); }; }
+        },
+        { id:89, cat:'reflex', title:'89. 💬 So Sánh Band 5.5 vs Band 8.0 Speaking', tag:'MỚI', keys:'so sánh band 5.5 band 8.0 speaking',
+          html:() => `<div class="v31-row" id="f89r"><button type="button" class="v31-chip active" data-i="0">Hometown</button><button type="button" class="v31-chip" data-i="1">Hobbies</button><button type="button" class="v31-chip" data-i="2">Work/Study</button></div><div class="v31-out" id="f89o"></div>`,
+          bind:el => { const ex=[`❌ B5.5: "My city is big and has good food."\n✅ B8.0: "I'm from a bustling metropolis renowned for its vibrant street-food scene and rich heritage."`,`❌ B5.5: "I like playing games because it is fun."\n✅ B8.0: "I'm really into strategy games — they're a brilliant way to unwind while keeping my mind sharp."`,`❌ B5.5: "I study IT. It is hard but useful."\n✅ B8.0: "I'm currently majoring in IT; although the coursework is demanding, it opens up exciting career prospects."`]; const show=i=>el.querySelector('#f89o').textContent=ex[i]; show(0); el.querySelector('#f89r').onclick=(e)=>{ const b=e.target.closest('[data-i]'); if(!b) return; el.querySelectorAll('#f89r .v31-chip').forEach(x=>x.classList.toggle('active',x===b)); show(+b.dataset.i); }; }
+        },
+        { id:90, cat:'reflex', title:'90. 🎼 Luyện Ngắt Nhịp Câu Dài (Chunking Coach)', tag:'MỚI Audio', keys:'ngắt nhịp chunking fluency speaking',
+          html:() => `<div class="v31-out" style="margin-top:0;margin-bottom:6px;">"Although remote work / saves hours of commuting, / it can blur the boundary / between personal life / and professional duties."</div><button type="button" class="v31-btn primary" id="f90p">🔊 Nghe Nhịp Ngắt Chuẩn</button>`,
+          bind:el => { el.querySelector('#f90p').onclick=()=>speakEn('Although remote work, saves hours of commuting, it can blur the boundary, between personal life, and professional duties.',0.9); }
+        },
+
+        // ===== HỆ SINH THÁI & THÚ VỊ ĐỘC QUYỀN (91-100) =====
+        { id:91, cat:'prohub', title:'91. 🪜 Tháp Leo Band 5 Tầng (Band 5 → 9)', tag:'MỚI Game', keys:'tháp leo band game thử thách',
+          html:() => `<div class="v31-out" id="f91q" style="margin-top:0;margin-bottom:6px;"></div><div class="v31-row" id="f91o"></div>`,
+          bind:el => { const lvls=[{b:5,q:'"She ___ to London yesterday."',a:'went',o:['go','went','gone']},{b:6,q:'"Despite ___ tired, he kept reading."',a:'being',o:['was','being','he is']},{b:7,q:'Đồng nghĩa của "mitigate"?',a:'lessen',o:['worsen','lessen','ignore']},{b:8,q:'"Seldom ___ such rapid change."',a:'have we seen',o:['we have seen','have we seen','did we saw']},{b:9,q:'"Tantamount" đi với giới từ nào?',a:'to',o:['with','for','to']}]; let lv=0; const draw=()=>{ if(lv>=lvls.length){ grantBonus(30,5); el.querySelector('#f91q').textContent='👑 CHINH PHỤC ĐỈNH BAND 9.0! (+30 EXP, +5 💎)'; el.querySelector('#f91o').innerHTML='<button type="button" class="v31-btn primary" id="f91re">Leo lại</button>'; el.querySelector('#f91re').onclick=()=>{lv=0;draw();}; return; } const c=lvls[lv]; el.querySelector('#f91q').textContent=`🪜 Tầng ${lv+1}/5 (Band ${c.b}): ${c.q}`; el.querySelector('#f91o').innerHTML=c.o.map(x=>`<button type="button" class="v31-btn" data-x="${x}">${x}</button>`).join(''); el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{ if(b.dataset.x===c.a){ lv++; draw(); } else { toast('❌ Rớt tầng! Thử lại từ tầng 1 nhé.'); lv=0; draw(); } }); }; draw(); }
+        },
+        { id:92, cat:'prohub', title:'92. ⚡ Soi Đúng / Sai Ngữ Pháp Siêu Tốc', tag:'MỚI Game', keys:'đúng sai ngữ pháp grammar blitz',
+          html:() => `<div class="v31-out" id="f92q" style="margin-top:0;margin-bottom:6px;"></div><div class="v31-row"><button type="button" class="v31-btn on" data-ok="1">✅ Câu Đúng</button><button type="button" class="v31-btn" data-ok="0">❌ Có Lỗi Sai</button></div>`,
+          bind:el => { const qs=[['The number of students has risen sharply.',1],['He suggested me to take the exam early.',0],['Little did they know about the consequences.',1],['There are many equipments in the lab.',0]]; let i=0; const draw=()=>{ el.querySelector('#f92q').textContent='"'+qs[i%qs.length][0]+'"'; }; draw(); el.querySelectorAll('[data-ok]').forEach(b=>b.onclick=()=>{ const ok=(+b.dataset.ok)===qs[i%qs.length][1]; if(ok){grantBonus(6,0);toast('✅ Mắt tinh như giám khảo (+6 EXP)!','gold');} else toast('❌ Bị lừa rồi! Xem kỹ lại nhé.'); i++; draw(); }); }
+        },
+        { id:93, cat:'prohub', title:'93. 🎨 Gợi Ý Chế Độ Bảo Vệ Mắt Theo Giờ', tag:'MỚI Smart', keys:'gợi ý giao diện giờ học mắt',
+          html:() => { const h=new Date().getHours(); const tip=h>=21||h<6?'🌙 Ban đêm: Nên bật Lọc Ánh Sáng Xanh 40% + OLED Đen Tuyền!':(h>=12&&h<17?'☀️ Buổi chiều: Nên dùng nền Be/Sepia dịu mắt + Turbo 120Hz!':'🌤️ Buổi sáng: Nên dùng nền Trắng/Minimal sáng rõ để tỉnh táo!'); return `<div class="v31-out" style="margin-top:0;">Hiện tại: ${h}h — ${tip}</div>`; },
+          bind:() => {}
+        },
+        { id:94, cat:'prohub', title:'94. 📅 Bảng Tích Kỷ Luật 7 Ngày Trong Tuần', tag:'MỚI', keys:'kỷ luật 7 ngày thói quen habit tracker',
+          html:() => `<div class="v31-row" id="f94r"></div>`,
+          bind:el => { const days=['T2','T3','T4','T5','T6','T7','CN']; let st=[0,0,0,0,0,0,0]; try{st=JSON.parse(lsGet('v32_habit7','[0,0,0,0,0,0,0]'));}catch(_){} const draw=()=>{ el.querySelector('#f94r').innerHTML=days.map((d,i)=>`<button type="button" class="v31-btn ${st[i]?'on':''}" data-d="${i}">${d} ${st[i]?'✓':''}</button>`).join(''); el.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ const i=+b.dataset.d; st[i]=st[i]?0:1; lsSet('v32_habit7',JSON.stringify(st)); draw(); }); }; draw(); }
+        },
+        { id:95, cat:'prohub', title:'95. 🏆 Lộ Trình Cảnh Giới Tu Tiên IELTS', tag:'MỚI', keys:'cảnh giới tu tiên roadmap exp',
+          html:() => `<div class="v31-out" style="margin-top:0;">• Phàm Nhân (Band 3.5–4.5) → Luyện Khí (5.0)\n• Trúc Cơ (5.5–6.0) → Kim Đan (6.5)\n• Nguyên Anh (7.0–7.5) → Hóa Thần (8.0)\n• Đại Đế IELTS (8.5–9.0) 👑</div>`,
+          bind:() => {}
+        },
+        { id:96, cat:'prohub', title:'96. 🧮 Quy Đổi IELTS ↔ CEFR & TOEFL iBT', tag:'MỚI', keys:'quy đổi cefr toefl đại học',
+          html:() => `<input type="range" id="f96r" min="4" max="9" step="0.5" value="7" style="width:100%;"><div class="v31-out" id="f96o">IELTS 7.0 ≈ CEFR C1 • TOEFL iBT 94–101</div>`,
+          bind:el => { const tb={4:'B1 (TOEFL 31)',4.5:'B1 (TOEFL 32–34)',5:'B1+ (TOEFL 35–45)',5.5:'B2 (TOEFL 46–59)',6:'B2 (TOEFL 60–78)',6.5:'B2+ (TOEFL 79–93)',7:'C1 (TOEFL 94–101)',7.5:'C1 (TOEFL 102–109)',8:'C1+ (TOEFL 110–114)',8.5:'C2 (TOEFL 115–117)',9:'C2 (TOEFL 118–120)'}; const upd=()=>{ const v=+el.querySelector('#f96r').value; el.querySelector('#f96o').textContent=`🎯 IELTS ${v.toFixed(1)} ≈ CEFR ${tb[v]||'C1'}`; }; el.querySelector('#f96r').oninput=upd; upd(); }
+        },
+        { id:97, cat:'prohub', title:'97. 🎲 Xúc Xắc Phá Băng Lười Biếng (3 Phút)', tag:'MỚI Thú vị', keys:'xúc xắc lười học 3 phút anti procrastination',
+          html:() => `<button type="button" class="v31-btn primary" id="f97b">🎲 Tung Xúc Xắc Nhiệm Vụ 3 Phút</button><div class="v31-out" id="f97o">Lười mở bài? Tung xúc xắc làm đúng 1 việc siêu nhỏ trong 3 phút!</div>`,
+          bind:el => { const m=['🎲 1: Mở Flashcard ôn đúng 5 thẻ rồi nghỉ!','🎲 2: Viết đúng 2 câu Paraphrase cho 1 đề Task 2!','🎲 3: Nghe 1 phút tốc độ 1.35x ở mục #38!','🎲 4: Đọc to 4 từ khó ở mục #43!','🎲 5: Chơi 1 ván Gỡ Bom Đồng Nghĩa #53!','🎲 6: Thở hộp 4-4-4-4 trong 1 phút rồi làm 5 câu Reading!']; el.querySelector('#f97b').onclick=()=>{ el.querySelector('#f97o').textContent=m[Math.floor(Math.random()*m.length)]; }; }
+        },
+        { id:98, cat:'prohub', title:'98. 🔕 Chế Độ Zen Clean (Ẩn Phiền Nhiễu)', tag:'MỚI', keys:'zen clean tập trung ẩn',
+          html:() => `<div class="v31-desc">Ẩn bớt nút nổi phụ (Study Buddy orb) khi bạn cần không gian học tuyệt đối tĩnh lặng.</div><button type="button" class="v31-btn" id="f98b">🔕 Bật / Tắt Zen Clean</button>`,
+          bind:el => { el.querySelector('#f98b').onclick=()=>{ const orb=document.getElementById('pro-study-buddy'); if(orb){ const h=orb.style.display==='none'; orb.style.display=h?'':'none'; toast(h?'Đã hiện lại Study Buddy':'🔕 Đã bật Zen Clean (ẩn Study Buddy)'); } }; }
+        },
+        { id:99, cat:'prohub', title:'99. 📌 Lịch Sử Công Cụ Dùng Gần Đây', tag:'MỚI UX', keys:'lịch sử gần đây recent',
+          html:() => `<div class="v31-desc">Thanh "🕒 Gần đây" phía trên tự động lưu 5 tính năng bạn vừa tương tác để mở lại chỉ bằng 1 chạm!</div><button type="button" class="v31-btn" id="f99b">🗑️ Xóa lịch sử gần đây</button>`,
+          bind:el => { el.querySelector('#f99b').onclick=()=>{ lsSet('v32_recent','[]'); renderRecent(); toast('Đã xóa lịch sử gần đây'); }; }
+        },
+        { id:100, cat:'prohub', title:'100. 👑 Thẻ Chứng Nhận Tu Luyện IELTS Pro', tag:'MỚI VIP', keys:'chứng nhận certificate thẻ thành tích',
+          html:() => `<div class="v31-out" id="f100c" style="text-align:center;border-style:solid;border-color:var(--gold,#F59E0B);"></div><button type="button" class="v31-btn primary" id="f100b" style="margin-top:6px;">📋 Copy Chứng Nhận</button>`,
+          bind:el => { const nm=(document.getElementById('hudPlayerName')||{}).textContent||'Tu Sĩ', rl=(document.getElementById('hudRealmBadge')||{}).textContent||'Phàm Nhân', exp=(typeof state!=='undefined'&&state&&state.exp)||0; const txt=`👑 CHỨNG NHẬN TU LUYỆN IELTS PRO 👑\nHọc viên: ${nm} • Cảnh giới: ${rl}\nTổng EXP: ${exp} • Thành tựu: Sở hữu Kho 100 Tính Năng Độc Quyền\nNgày cấp: ${new Date().toLocaleDateString('vi-VN')}`; el.querySelector('#f100c').textContent=txt; el.querySelector('#f100b').onclick=()=>copyText(txt); }
         }
     ];
 
@@ -25512,12 +25650,43 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
                 renderList();
             };
             try { f.bind(card); } catch(e) {}
+            card.addEventListener('click', () => {
+                try {
+                    let rec = JSON.parse(lsGet('v32_recent', '[]')) || [];
+                    rec = [f.id, ...rec.filter(x => x !== f.id)].slice(0, 5);
+                    lsSet('v32_recent', JSON.stringify(rec));
+                    renderRecent();
+                } catch(_) {}
+            }, { passive: true });
             frag.appendChild(card);
         });
         bodyEl.appendChild(frag);
     }
 
+    function renderRecent() {
+        const bar = document.getElementById('v32RecentBar');
+        if (!bar) return;
+        let rec = [];
+        try { rec = JSON.parse(lsGet('v32_recent', '[]')) || []; } catch(_) {}
+        if (!rec.length) { bar.style.display = 'none'; return; }
+        bar.style.display = 'flex';
+        bar.innerHTML = '<span style="font-size:11px;opacity:0.7;white-space:nowrap;">🕒 Gần đây:</span>' + rec.map(id => {
+            const f = FEATURES.find(x => x.id === id);
+            if (!f) return '';
+            const shortT = f.title.replace(/^\d+\.\s*/, '').slice(0, 18);
+            return `<button type="button" class="v31-chip" style="white-space:nowrap;flex-shrink:0;" data-rec="${f.id}">${shortT}</button>`;
+        }).join('');
+        bar.querySelectorAll('[data-rec]').forEach(b => b.onclick = () => {
+            const f = FEATURES.find(x => x.id === +b.dataset.rec);
+            if (!f) return;
+            curCat = f.cat;
+            if (searchEl) searchEl.value = f.title.split('.')[0] + '.';
+            renderList();
+        });
+    }
+
     window.v30OpenLab = window.v31OpenLab = function(cat) {
+        renderRecent();
         if (cat) curCat = cat;
         if (searchEl) searchEl.value = '';
         if (backdrop) backdrop.classList.add('open');
@@ -25542,17 +25711,20 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
 
     // ================= CLEAN LAUNCHERS (Header + Command Palette — ZERO clutter in Tổng Đàn!) =================
     setTimeout(() => {
-        // 1. Compact 🚀 button in top-header action bar
-        const headerInner = document.querySelector('.top-header .v25-header-inner, .top-header .container');
-        if (headerInner && !document.getElementById('v31HeaderLabBtn')) {
-            const actions = headerInner.querySelector('.v25-header-actions, .header-actions') || headerInner;
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.id = 'v31HeaderLabBtn';
-            btn.title = 'Mở Phòng Lab 70 Tính Năng Độc Quyền';
-            btn.innerHTML = '🚀<span>70</span>';
-            btn.addEventListener('click', () => window.v31OpenLab('engine'));
-            actions.prepend(btn);
+        // 1. Keep Header & Tổng Đàn 100% clean: attach Lab 100 launcher inside Settings & Character Profile modals instead
+        const charBody = document.querySelector('#characterProfileModal .modal-body, #characterProfileModal');
+        if (charBody && !document.getElementById('v32ProfileLabBtn')) {
+            const pBtn = document.createElement('button');
+            pBtn.type = 'button';
+            pBtn.id = 'v32ProfileLabBtn';
+            pBtn.className = 'btn btn-primary';
+            pBtn.style.cssText = 'width:100%;margin-top:10px;font-weight:800;';
+            pBtn.textContent = '🚀 Mở Kho 100 Tính Năng Độc Quyền';
+            pBtn.addEventListener('click', () => {
+                if (typeof toggleCharacterProfileModal === 'function') toggleCharacterProfileModal(false);
+                window.v31OpenLab('engine');
+            });
+            charBody.appendChild(pBtn);
         }
 
         // 2. Quick Command Palette item
@@ -25561,7 +25733,7 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
             const btn = document.createElement('button');
             btn.id = 'v31LabCmdBtn';
             btn.className = 'v16-cmd-item';
-            btn.innerHTML = '<strong>🚀 Lab 70 Tính Năng</strong><span>50 tính năng mới + 20 công cụ tối ưu</span>';
+            btn.innerHTML = '<strong>🚀 Kho 100 Tính Năng Pro</strong><span>30 tính năng mới + 70 công cụ & game IELTS</span>';
             btn.addEventListener('click', () => {
                 const pal = document.getElementById('v16NeonPalette');
                 if (pal) pal.classList.remove('open');
