@@ -17170,13 +17170,7 @@ Trả về JSON thuần: {"b55":"...","b70":"...","b80":"..."}`, ch => { acc = c
                 };
                 window.visualViewport.addEventListener('resize', onVpResize);
             }
-            document.addEventListener('focusin', (e) => {
-                if (e.target && /^(INPUT|SELECT)$/.test(e.target.tagName) && e.target.id !== 'cbtWrtArea') {
-                    setTimeout(() => {
-                        try { e.target.scrollIntoView({ behavior: 'auto', block: 'nearest' }); } catch(_) {}
-                    }, 320);
-                }
-            });
+            /* Native iOS keyboard scroll preserved */
         })();
 
     
@@ -24696,9 +24690,9 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
 /* 4. BLUE LIGHT NIGHT FILTER OVERLAY (Feature #9) */
 #v31BlueLightMask {
     position: fixed; inset: 0; z-index: 99990;
+    display: none;
     pointer-events: none;
     background: rgba(255, 162, 40, 0);
-    transition: background 0.2s ease;
 }
 
 /* 5. READING FOCUS RULER (Feature #4) */
@@ -24950,20 +24944,12 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
         } catch(e) {}
     };
 
-    // ================= iOS KEYBOARD FOCUS RESCUE =================
-    // Ensures tapping ANY textarea or text input on iOS Safari ALWAYS activates keyboard synchronously
+    // ================= iOS NATIVE KEYBOARD PASS-THROUGH =================
+    // Never call el.focus() inside touchend on iOS WebKit — let native tap-to-keyboard work cleanly!
     let lastFocusedField = null;
-    document.addEventListener('touchend', (e) => {
-        const el = e.target && e.target.closest ? e.target.closest('textarea, input[type="text"], input[type="search"], input[type="email"], input[type="number"], input:not([type])') : null;
-        if (!el || el.disabled || el.readOnly) return;
-        lastFocusedField = el;
-        if (document.activeElement !== el) {
-            try { el.focus({ preventScroll: false }); } catch(_) { try { el.focus(); } catch(__) {} }
-        }
-    }, { passive: true });
     document.addEventListener('focusin', (e) => {
         if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) lastFocusedField = e.target;
-    });
+    }, { passive: true });
 
     // ================= ENGINE STATE =================
     let turboOn = lsGet('v30_turbo_ios', '1') === '1';
@@ -24999,7 +24985,7 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
         document.body.classList.toggle('v30-turbo-ios', turboOn);
         document.body.classList.toggle('v30-instant-tap', instantTapOn);
         const mask = document.getElementById('v31BlueLightMask');
-        if (mask) mask.style.background = `rgba(255, 162, 40, ${(blueLvl / 100 * 0.36).toFixed(3)})`;
+        if (mask) { mask.style.display = blueLvl > 0 ? 'block' : 'none'; mask.style.background = `rgba(255, 162, 40, ${(blueLvl / 100 * 0.36).toFixed(3)})`; }
     }
     applyFlags();
 
