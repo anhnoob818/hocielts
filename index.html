@@ -24875,12 +24875,21 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
         <div class="v31-lab-head">
             <div>
                 <div class="v31-lab-title">🚀 Kho 100 Tính Năng Độc Quyền</div>
-                <div class="v31-lab-sub">Turbo 120Hz • 100 Công Cụ & Mini-Games IELTS 8.0 • 100% Offline</div>
+                <div class="v31-lab-sub">Liquid Glass 2.0 • 🔊 Audio + ✨ AI tích hợp đủ 100 Tính Năng</div>
             </div>
             <button type="button" class="v31-lab-close" id="v31LabCloseBtn" aria-label="Đóng">✕</button>
         </div>
         <div class="v31-search-bar">
             <input type="search" id="v31LabSearch" class="v31-input" placeholder="🔍 Tìm nhanh trong 100 tính năng (VD: awl, nối âm, tháp, cefr, xúc xắc)...">
+            <div id="v35AudioBar" class="v35-audio-bar">
+                <span class="v35-ab-lbl">🔊 Audio:</span>
+                <button type="button" class="v31-chip active" data-v35acc="UK">🇬🇧 UK</button>
+                <button type="button" class="v31-chip" data-v35acc="US">🇺🇸 US</button>
+                <button type="button" class="v31-chip" data-v35acc="AU">🇦🇺 AU</button>
+                <button type="button" class="v31-chip" id="v35SpdBtn">⚡ 1.0x</button>
+                <button type="button" class="v31-chip active" id="v35SfxBtn">🔔 SFX</button>
+                <button type="button" class="v31-chip" id="v35StopAudBtn">⏹ Dừng</button>
+            </div>
         </div>
         <div class="v31-lab-tabs" id="v31LabTabs">
             <button type="button" class="v31-tab-btn" data-cat="pinned">⭐ Ghim</button>
@@ -24923,17 +24932,37 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
             toast('Đã sao chép!', 'gold');
         } catch(e) {}
     };
-    const speakEn = (txt, rate) => {
+    let v35Accent = lsGet('v35_lab_acc', lsGet('voiceAccent', 'UK'));
+    let v35Speed = Number(lsGet('v35_lab_spd', '1.0')) || 1.0;
+    let v35SfxOn = lsGet('v35_lab_sfx', '1') === '1';
+
+    const speakSmart = (txt, rateOverride, forceLang) => {
+        const clean = String(txt || '').replace(/[🔊✨🚀⚡🎯🧠📏🔄✍️🧾🔎📐🧩📊🗣️🎭🎤📻⏱️💬🎼🪜🎨📅🏆🧮🎲🔕📌👑🔥🛡️👁️🔋📱🌙⌨️🔗🧪🚫✂️🧭💡⚖️🔍🗺️🧬🔢🚦🔤🎚️🗓️🌳💣🔀🃏🎰⚔️🔮🌬️🎵📝🏅📦✅❌•]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!clean) return;
+        const effRate = rateOverride || v35Speed || 1.0;
+        const isVi = forceLang === 'vi' || (!forceLang && /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(clean));
         try {
+            if (!isVi && typeof speakExpressiveChunks === 'function') {
+                speakExpressiveChunks(clean.slice(0, 420), effRate, v35Accent, null, true);
+                return;
+            }
             if (!('speechSynthesis' in window)) return;
             window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(txt);
-            u.lang = (lsGet('voiceAccent', 'UK') === 'US') ? 'en-US' : 'en-GB';
-            u.rate = rate || 0.95;
+            const u = new SpeechSynthesisUtterance(clean.slice(0, 420));
+            u.lang = isVi ? 'vi-VN' : (v35Accent === 'US' ? 'en-US' : (v35Accent === 'AU' ? 'en-AU' : 'en-GB'));
+            u.rate = effRate;
             window.speechSynthesis.speak(u);
         } catch(e) {}
     };
+    const speakEn = (txt, rate) => speakSmart(txt, rate, 'en');
+    const playLabSfx = (type) => {
+        if (!v35SfxOn) return;
+        try {
+            if (typeof playSfx === 'function') { playSfx(type || 'chime'); return; }
+        } catch(e) {}
+    };
     const grantBonus = (exp, gems) => {
+        playLabSfx('chime');
         try {
             if (typeof state !== 'undefined' && state) {
                 if (exp) state.exp = (state.exp || 0) + exp;
@@ -25176,9 +25205,12 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
 
     const FEATURES = [
         // ===== ENGINE & iOS (1-10) =====
-        { id:1, cat:'engine', title:'1. ⚡ Turbo 120Hz (Chống Lag & Crash iOS)', tag:'Engine', keys:'lag crash mượt gpu blur',
-          html:() => `<div class="v31-desc">Tắt blur GPU nặng trên thẻ cuộn (giảm ~85% VRAM) giúp iPhone 15 Pro Max lướt 120fps không văng web.</div><button type="button" class="v31-btn ${turboOn?'on':''}" id="f1btn">${turboOn?'✅ Turbo 120Hz: BẬT':'Bật Turbo 120Hz'}</button>`,
-          bind:el => { el.querySelector('#f1btn').onclick = () => { turboOn=!turboOn; lsSet('v30_turbo_ios',turboOn?'1':'0'); applyFlags(); toast(turboOn?'⚡ Đã bật Turbo 120Hz':'Đã tắt Turbo'); renderList(); }; }
+        { id:1, cat:'engine', title:'1. 🫧 Liquid Glass 2.0 & Turbo 120Hz', tag:'Engine', keys:'lag crash mượt gpu blur liquid glass kính mờ',
+          html:() => `<div class="v31-desc">Kính lỏng iOS 26 viền phản xạ ánh sáng + chống tràn VRAM GPU trên iPhone 15 Pro Max để vừa đẹp trong suốt vừa mượt 120Hz không văng web.</div><div class="v31-row"><button type="button" class="v31-btn ${liquid2On?'on':''}" id="f1lg">${liquid2On?'🫧 Liquid Glass 2.0: BẬT':'Bật Liquid Glass 2.0'}</button><button type="button" class="v31-btn ${turboOn?'on':''}" id="f1btn">${turboOn?'⚡ Turbo 120Hz: BẬT':'Bật Turbo 120Hz'}</button></div>`,
+          bind:el => {
+              el.querySelector('#f1lg').onclick = () => { liquid2On=!liquid2On; lsSet('v35_liquid2',liquid2On?'1':'0'); document.body.classList.toggle('v35-liquid-glass-2',liquid2On); toast(liquid2On?'🫧 Đã bật Liquid Glass 2.0':'Đã tắt Liquid Glass 2.0'); renderList(); };
+              el.querySelector('#f1btn').onclick = () => { turboOn=!turboOn; lsSet('v30_turbo_ios',turboOn?'1':'0'); applyFlags(); toast(turboOn?'⚡ Đã bật Turbo 120Hz':'Đã tắt Turbo'); renderList(); };
+          }
         },
         { id:2, cat:'engine', title:'2. 🎯 Instant Tap Engine & Sửa Bàn Phím iOS', tag:'0ms', keys:'chạm nhấn bàn phím keyboard',
           html:() => `<div class="v31-desc">Bấm nút ăn ngay 0ms + đã tách riêng chế độ <code>touch-action: auto</code> & <code>16px</code> để bàn phím iOS luôn bật chuẩn trong Writing CBT.</div><div class="v31-row"><button type="button" class="v31-btn ${instantTapOn?'on':''}" id="f2tog">${instantTapOn?'✅ Instant Tap: BẬT':'Bật Instant Tap'}</button><button type="button" class="v31-btn primary" id="f2tst">👆 Test Chạm (0)</button></div>`,
@@ -25626,10 +25658,28 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
             const isPin = pins.includes(f.id);
             card.innerHTML = `<div class="v31-card-head">
                 <div class="v31-card-title">${f.title}</div>
-                <span class="v31-badge">${f.tag}</span>
-                <button type="button" class="v31-pin-btn ${isPin?'pinned':''}" title="Ghim yêu thích">${isPin?'⭐':'☆'}</button>
-            </div>${f.html()}`;
-            card.querySelector('.v31-pin-btn').onclick = () => {
+                <div class="v35-card-acts">
+                    <button type="button" class="v35-mini-act v35-aud-btn" title="Nghe Audio nội dung thẻ này">🔊</button>
+                    <button type="button" class="v35-mini-act v35-ai-btn" title="Gọi AI Coach phân tích & tạo ví dụ Band 8.5">✨ AI</button>
+                    <button type="button" class="v31-pin-btn ${isPin?'pinned':''}" title="Ghim yêu thích">${isPin?'⭐':'☆'}</button>
+                </div>
+            </div>${f.html()}<div class="v35-ai-box" style="display:none;"></div>`;
+            card.querySelector('.v35-aud-btn').onclick = (ev) => {
+                ev.stopPropagation();
+                playLabSfx('click');
+                const inp = card.querySelector('textarea, input[type="text"], input:not([type])');
+                const out = card.querySelector('.v31-out');
+                const sample = (out && out.textContent && out.textContent.trim().length > 6 ? out.textContent.trim() : '') || (inp && inp.value && inp.value.trim() ? inp.value.trim() : '') || f.title;
+                speakSmart(sample);
+                toast('🔊 Đang đọc (' + v35Accent + ' ' + v35Speed + 'x)...');
+            };
+            card.querySelector('.v35-ai-btn').onclick = (ev) => {
+                ev.stopPropagation();
+                playLabSfx('click');
+                runV35FeatureAi(f, card);
+            };
+            card.querySelector('.v31-pin-btn').onclick = (ev) => {
+                ev.stopPropagation();
                 if (pins.includes(f.id)) pins = pins.filter(x => x !== f.id);
                 else pins.push(f.id);
                 savePins();
@@ -25679,8 +25729,131 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
         document.querySelectorAll('#v31LabTabs .v31-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === curCat));
         renderList();
     };
+    // ================= V35 UNIVERSAL AI COACH FOR ALL 100 FEATURES =================
+    async function runV35FeatureAi(f, card) {
+        const box = card.querySelector('.v35-ai-box');
+        if (!box) return;
+        if (box.style.display === 'block' && box.dataset.loaded === '1') {
+            box.style.display = 'none';
+            return;
+        }
+        box.style.display = 'block';
+        box.innerHTML = '<div style="font-size:12px;opacity:0.8;">✨ AI Coach Band 8.5 đang phân tích ngữ cảnh thẻ này...</div>';
+
+        const inp = card.querySelector('textarea, input[type="text"], input:not([type])');
+        const out = card.querySelector('.v31-out');
+        const userCtx = ((inp && inp.value ? inp.value.trim() : '') + ' ' + (out && out.textContent ? out.textContent.trim() : '')).trim().slice(0, 400);
+
+        const buildOfflineAi = () => {
+            const catTips = {
+                engine: { tip: 'Giữ Turbo 120Hz + Liquid Glass 2.0 bật để lướt mượt trên iPhone 15 Pro Max mà không nóng máy hay văng web.', en: 'Optimizing your study environment minimizes cognitive friction and sustains deep concentration.' },
+                writing: { tip: 'Ưu tiên kết hợp 1 câu phức nhượng bộ (Albeit / While) + 1 collocation học thuật trong mỗi đoạn Body để chạm Band 8.0+.', en: 'While rapid urbanization stimulates economic growth, policymakers must implement stringent measures to mitigate environmental degradation.' },
+                reading: { tip: 'Gạch chân từ cực đoan (only, solely, never) trong câu hỏi trước khi scan đoạn văn để tránh bẫy False vs Not Given.', en: 'Identifying subtle paraphrases and qualifying adverbs is the decisive factor in achieving Band 8.5 in IELTS Reading.' },
+                listening: { tip: 'Luôn cảnh giác cụm chuyển hướng (actually, wait, rather than) — đáp án thật thường nằm ngay sau từ phủ định.', en: 'Although the orientation was originally scheduled for Tuesday morning, we have relocated it to the main auditorium on Thursday.' },
+                speaking: { tip: 'Áp dụng công thức P.R.E.P + 1 cụm mở đầu tự nhiên để kéo dài câu trả lời mượt mà không bị ậm ừ.', en: 'From my perspective, cultivating consistent daily habits is far more effective in the long run than relying on last-minute cramming.' },
+                games: { tip: 'Chơi 2 vòng mini-game trước mỗi buổi học giúp kích hoạt vùng từ vựng chủ động (Active Recall) cực nhanh!', en: 'Gamified active recall strengthens neural pathways and accelerates long-term vocabulary retention.' },
+                exclusive: { tip: 'Kết hợp đếm ngược ngày thi + kỷ luật 7 ngày + phiên tập trung 25–50 phút để tăng đều +0.5 Band mỗi 4–6 tuần.', en: 'Deliberate, structured practice paired with regular progress audits reliably bridges the gap to Band 8.0.' },
+                band85: { tip: 'Để vượt mốc 8.0 lên 8.5+, hãy chú ý mật độ AWL ≥10%, mạo từ chuẩn xác và tránh lặp cấu trúc mở câu.', en: 'Seldom have technological breakthroughs reshaped global education as profoundly as adaptive learning platforms have today.' },
+                reflex: { tip: 'Tập Shadowing theo cụm ngắt nhịp (chunking) ở tốc độ 1.0x → 1.15x mỗi ngày 5 phút để phản xạ tự nhiên như bản xứ.', en: 'Consistent shadowing trains both phonetic accuracy and natural rhythm under exam pressure.' },
+                prohub: { tip: 'Ghim ⭐ 5 tính năng bạn dùng nhiều nhất để mở ngay từ tab Ghim hoặc thanh Gần đây trong 1 chạm.', en: 'Small, frictionless daily actions compound into remarkable academic mastery.' }
+            };
+            const c = catTips[f.cat] || catTips.exclusive;
+            const ctxNote = userCtx ? `📌 Ngữ cảnh đang mở: "${userCtx.slice(0, 120)}${userCtx.length>120?'...':''}"
+` : '';
+            return {
+                mode: 'AI Coach Offline 8.0',
+                vi: `${ctxNote}💡 Chiến lược cho "${f.title.replace(/^\d+\.\s*/,'')}": ${c.tip}`,
+                en: c.en
+            };
+        };
+
+        let result = null;
+        try {
+            const hasKey = (typeof apiKey !== 'undefined' && apiKey && String(apiKey).trim().length > 10);
+            if (hasKey && typeof fetchWithBackoff === 'function') {
+                const prompt = `Bạn là Giám khảo IELTS 9.0. Học viên đang dùng tính năng "${f.title}" (nhóm ${f.cat}). Ngữ cảnh hiện tại: "${userCtx || 'mới mở'}". Trả lời siêu gọn gồm 2 phần:
+1) Mẹo hành động tiếng Việt (1-2 câu sắc bén).
+2) 1 câu ví dụ tiếng Anh chuẩn Band 8.5 liên quan trực tiếp.
+Trả về JSON: {"vi":"...","en":"..."}`;
+                const res = await fetchWithBackoff(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+                });
+                const data = await res.json();
+                const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                const parsed = JSON.parse(raw);
+                if (parsed && (parsed.vi || parsed.en)) {
+                    result = { mode: 'Gemini AI Live ✨', vi: parsed.vi || '', en: parsed.en || '' };
+                }
+            }
+        } catch(err) {}
+
+        if (!result) result = buildOfflineAi();
+        box.dataset.loaded = '1';
+        box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <span style="font-size:11px;font-weight:800;color:var(--gold,#F59E0B);">✨ ${result.mode}</span>
+                <button type="button" class="v31-chip v35-ai-close" style="padding:2px 7px;font-size:10.5px;">Ẩn</button>
+            </div>
+            <div style="font-size:12px;line-height:1.5;margin-bottom:6px;white-space:pre-wrap;">${result.vi}</div>
+            <div style="font-size:12px;line-height:1.5;padding:7px 9px;border-radius:9px;background:color-mix(in srgb,var(--surface) 75%,transparent);border-left:3px solid var(--gold,#F59E0B);margin-bottom:7px;"><b>Band 8.5 Sample:</b> ${result.en}</div>
+            <div class="v31-row">
+                <button type="button" class="v31-chip v35-ai-say">🔊 Nghe câu mẫu</button>
+                <button type="button" class="v31-chip v35-ai-cp">📋 Copy</button>
+                <button type="button" class="v31-chip v35-ai-tutor">💬 Hỏi sâu Gia Sư</button>
+            </div>`;
+        box.querySelector('.v35-ai-close').onclick = () => { box.style.display = 'none'; };
+        box.querySelector('.v35-ai-say').onclick = () => speakEn(result.en);
+        box.querySelector('.v35-ai-cp').onclick = () => copyText(result.en);
+        box.querySelector('.v35-ai-tutor').onclick = () => {
+            window.v31CloseLab();
+            try {
+                const navTutor = document.querySelector('.nav-btn[data-tab="tutor"], [onclick*="tutor"]');
+                if (navTutor) navTutor.click();
+                const qIn = document.getElementById('qaTextInput');
+                if (qIn) {
+                    qIn.value = `Hãy hướng dẫn chi tiết & cho thêm 2 bài tập nâng cao cho tính năng "${f.title.replace(/^\d+\.\s*/,'')}"${userCtx ? ' với nội dung: ' + userCtx.slice(0, 140) : ''}`;
+                    if (typeof sendQaMessage === 'function') sendQaMessage();
+                }
+            } catch(e) {}
+        };
+    }
+
+    // Wire V35 Global Audio Bar inside Lab
+    const audBar = document.getElementById('v35AudioBar');
+    if (audBar) {
+        const syncAudBar = () => {
+            audBar.querySelectorAll('[data-v35acc]').forEach(b => b.classList.toggle('active', b.dataset.v35acc === v35Accent));
+            const sb = document.getElementById('v35SpdBtn');
+            if (sb) sb.textContent = '⚡ ' + v35Speed + 'x';
+            const xf = document.getElementById('v35SfxBtn');
+            if (xf) xf.classList.toggle('active', v35SfxOn);
+        };
+        syncAudBar();
+        audBar.addEventListener('click', (e) => {
+            const accB = e.target.closest('[data-v35acc]');
+            if (accB) { v35Accent = accB.dataset.v35acc; lsSet('v35_lab_acc', v35Accent); syncAudBar(); playLabSfx('click'); toast('🔊 Đã chọn giọng ' + v35Accent); return; }
+            if (e.target.id === 'v35SpdBtn') {
+                const spds = [0.85, 1.0, 1.15, 1.3];
+                v35Speed = spds[(spds.indexOf(v35Speed) + 1) % spds.length];
+                lsSet('v35_lab_spd', v35Speed); syncAudBar(); toast('⚡ Tốc độ đọc: ' + v35Speed + 'x');
+            } else if (e.target.id === 'v35SfxBtn') {
+                v35SfxOn = !v35SfxOn; lsSet('v35_lab_sfx', v35SfxOn ? '1' : '0'); syncAudBar();
+                if (v35SfxOn) playLabSfx('chime');
+            } else if (e.target.id === 'v35StopAudBtn') {
+                try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(_) {}
+                setAmbientNoise('off');
+                toast('⏹ Đã dừng toàn bộ Audio');
+            }
+        });
+    }
+
+    // Liquid Glass 2.0 Safe-GPU Flag (default ON)
+    let liquid2On = lsGet('v35_liquid2', '1') === '1';
+    document.body.classList.toggle('v35-liquid-glass-2', liquid2On);
+
     window.v31CloseLab = function() {
         clearModalTimers();
+        try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch(_) {}
         if (backdrop) backdrop.classList.remove('open');
     };
 
@@ -25730,6 +25903,83 @@ body.v30-turbo-ios .game-ripple { display: none !important; }
     }, 260);
 })();
 </script>
+
+
+<style id="v35LiquidGlass2Style">
+/* Audio Control Bar & Per-Card 🔊 / ✨ AI Buttons */
+.v35-audio-bar {
+    display: flex; align-items: center; gap: 5px; margin-top: 7px;
+    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.v35-audio-bar::-webkit-scrollbar { display: none; }
+.v35-ab-lbl { font-size: 11px; font-weight: 800; color: var(--text-dim, #9CA3AF); white-space: nowrap; }
+.v35-card-acts { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.v35-mini-act {
+    padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+    background: color-mix(in srgb, var(--surface) 88%, var(--text) 6%);
+    color: var(--text); min-height: 28px;
+}
+.v35-ai-btn {
+    border-color: color-mix(in srgb, var(--gold, #F59E0B) 48%, transparent) !important;
+    background: color-mix(in srgb, var(--gold, #F59E0B) 16%, var(--surface)) !important;
+    color: var(--gold, #F59E0B) !important;
+}
+.v35-ai-box {
+    margin-top: 9px; padding: 10px 11px; border-radius: 13px;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--gold, #F59E0B) 9%, var(--bg)), color-mix(in srgb, #6366F1 8%, var(--bg)));
+    border: 1px solid color-mix(in srgb, var(--gold, #F59E0B) 36%, transparent);
+}
+
+/* ================= LIQUID GLASS 2.0 (iOS 26 Crystal Specular + 120Hz Crash-Proof) ================= */
+body.v35-liquid-glass-2 .top-header,
+body.v35-liquid-glass-2 .bottom-nav,
+body.v35-liquid-glass-2 #v31LabSheet,
+body.v35-liquid-glass-2 .modal,
+body.v35-liquid-glass-2 #pro-sheet-panel,
+body.v35-liquid-glass-2 #v29LiveActivityPill {
+    backdrop-filter: blur(15px) saturate(190%) brightness(1.04) !important;
+    -webkit-backdrop-filter: blur(15px) saturate(190%) brightness(1.04) !important;
+    border-color: rgba(255, 255, 255, 0.22) !important;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Zero-VRAM Specular Crystal Cards (looks like frosted refractive glass with 0 GPU blur crash risk!) */
+body.v35-liquid-glass-2 .card,
+body.v35-liquid-glass-2 .card-sub,
+body.v35-liquid-glass-2 .v31-card,
+body.v35-liquid-glass-2 .fc-face {
+    background: linear-gradient(155deg,
+        color-mix(in srgb, var(--surface) 84%, rgba(255,255,255,0.12)) 0%,
+        color-mix(in srgb, var(--surface) 92%, transparent) 100%) !important;
+    border: 1px solid color-mix(in srgb, var(--text) 14%, rgba(255,255,255,0.18)) !important;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+}
+body.v35-liquid-glass-2 .segment {
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 4px 16px rgba(0,0,0,0.14) !important;
+}
+body.v35-liquid-glass-2 .btn,
+body.v35-liquid-glass-2 .v31-btn {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 8px rgba(0,0,0,0.12);
+}
+
+/* Light / White / Beige Theme Pearl-Glass Harmony */
+html.is-light-theme body.v35-liquid-glass-2 .top-header,
+html.is-light-theme body.v35-liquid-glass-2 .bottom-nav,
+html.is-light-theme body.v35-liquid-glass-2 #v31LabSheet,
+html.is-light-theme body.v35-liquid-glass-2 .modal {
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+}
+html.is-light-theme body.v35-liquid-glass-2 .card,
+html.is-light-theme body.v35-liquid-glass-2 .card-sub,
+html.is-light-theme body.v35-liquid-glass-2 .v31-card {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, color-mix(in srgb, var(--surface) 94%, transparent) 100%) !important;
+    border-color: rgba(15, 23, 42, 0.10) !important;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+</style>
 
 </body>
 </html>
