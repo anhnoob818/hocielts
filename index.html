@@ -5320,6 +5320,7 @@ html.is-light-theme .v29-live-btn {
                             <button onclick="setFlashcardFilter('all')" id="fc-flt-all" class="btn btn-sm btn-primary shrink-0">Tất cả</button>
                             <button onclick="setFlashcardFilter('due')" id="fc-flt-due" class="btn btn-sm shrink-0">Đến hạn SRS</button>
                             <button onclick="setFlashcardFilter('saved')" id="fc-flt-saved" class="btn btn-sm shrink-0">Đã lưu</button>
+                            <button onclick="setFlashcardFilter('mastered')" id="fc-flt-mastered" class="btn btn-sm shrink-0">Đã thuộc (0)</button>
                         </div>
                         <button onclick="openAddVocabModal(true)" class="btn btn-sm btn-gold shrink-0">+ Từ mới</button>
                     </div>
@@ -5346,10 +5347,12 @@ html.is-light-theme .v29-live-btn {
                             <p id="fcMeaning" style="font-size:16px;font-weight:800;margin:0 0 8px;"></p>
                             <p id="fcCollocation" class="text-gold" style="font-size:12.5px;font-weight:600;margin:0 0 10px;"></p>
                             <p id="fcExample" class="selectable muted-xs" style="font-style:italic;"></p>
-                            <div class="row" style="gap:6px;margin-top:10px;justify-content:center;flex-wrap:wrap;" onclick="event.stopPropagation()">
+                            <div id="fcUsageGuide" class="selectable" style="margin-top:8px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--gold,#F59E0B) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--gold,#F59E0B) 28%,transparent);font-size:11.5px;line-height:1.45;text-align:left;color:var(--text);width:100%;" onclick="event.stopPropagation()"></div>
+                            <div class="row" style="gap:6px;margin-top:9px;justify-content:center;flex-wrap:wrap;" onclick="event.stopPropagation()">
                                 <button class="btn btn-xs btn-gold" onclick="v11PlayCardColloc()">🔊 Collocation</button>
                                 <button class="btn btn-xs" onclick="v11PlayCardExample()">🔊 Câu ví dụ 8.0</button>
                                 <span id="v11FcParaTag" class="pill pill-violet mono" style="font-size:10px;">Paraphrase 8.0</span>
+                                <button id="fcUnmasterBtn" class="btn btn-xs hidden" onclick="unmasterCurrentWord()">↺ Đưa lại vào thẻ học</button>
                             </div>
                         </div>
                     </div>
@@ -8550,15 +8553,59 @@ Provide 4 items in vocab, 3 in paraphrase, 2 in shadowing, 2 in listening, 2 in 
             const rChips = document.getElementById('readingQuickChips');
             if (rChips) rChips.innerHTML = HOT_IELTS_TOPICS.slice(0, 8).map(t => `<button type="button" onclick="document.getElementById('readingTopicInput').value='${t.replace(/'/g, "\\'")}';generateReadingDrill()" class="topic-chip">${t}</button>`).join('');
         }
-        function getDueSrsWords() { const t = getTodayStr(0); return VOCAB_DATABASE.filter(v => { const r = srsMap[v.word.toLowerCase()]; return !r || r.nextReview <= t; }); }
+        function isWordMastered(word) {
+            const r = srsMap[String(word || '').toLowerCase()];
+            return !!(r && r.mastered);
+        }
+        function getMasteredWords() {
+            return VOCAB_DATABASE.filter(v => isWordMastered(v.word));
+        }
+        function getDueSrsWords() {
+            const t = getTodayStr(0);
+            return VOCAB_DATABASE.filter(v => {
+                const r = srsMap[v.word.toLowerCase()];
+                if (r && r.mastered) return false;
+                return !r || r.nextReview <= t;
+            });
+        }
+        function getActiveStudyWords() {
+            return VOCAB_DATABASE.filter(v => !isWordMastered(v.word));
+        }
+        function buildVocabUsageGuide(item) {
+            if (!item) return '';
+            const pos = String(item.pos || '').toLowerCase();
+            const colloc = item.collocation || item.word;
+            let grammarTip = 'Dùng linh hoạt trong câu học thuật IELTS Writing & Speaking.';
+            if (pos.includes('adj')) grammarTip = `Tính từ — đặt trước danh từ hoặc sau động từ nối (be/become/remain), chuẩn nhất theo cụm "${colloc}". Không ghép tùy tiện với động từ hành động.`;
+            else if (pos.includes('v')) grammarTip = `Động từ — dùng trực tiếp cho hành động/tác động học thuật, chuẩn nhất theo cụm "${colloc}". Chú ý chia thì & chủ động/bị động.`;
+            else if (pos.includes('n')) grammarTip = `Danh từ — dùng làm chủ ngữ hoặc tân ngữ để tăng điểm Lexical Resource, chuẩn nhất theo cụm "${colloc}". Chú ý mạo từ (a/an/the) và số ít/nhiều.`;
+            else if (pos.includes('adv')) grammarTip = `Trạng từ — dùng để bổ nghĩa cho động từ/tính từ hoặc mở đầu câu nhấn mạnh mức độ, chuẩn nhất theo cụm "${colloc}".`;
+            return `🎯 <strong>Khi nào & TH áp dụng (${item.level || 'IELTS'}):</strong> ${grammarTip}`;
+        }
+        function unmasterCurrentWord() {
+            if (!currentTargetWord) return;
+            const k = currentTargetWord.word.toLowerCase();
+            srsMap[k] = { step: 0, interval: 0, nextReview: getTodayStr(0), mastered: false };
+            safeSet(STORAGE_KEYS.SRS_DATA, JSON.stringify(srsMap));
+            showToast(`↺ Đã đưa "${currentTargetWord.word}" trở lại thẻ học!`, 'gold');
+            renderFlashcard(); renderCalendarAndSRS();
+        }
         function getFlashcardPool() {
-            if (fcFilter === 'saved') { const l = VOCAB_DATABASE.filter(v => savedWords.includes(v.word.toLowerCase())); return l.length ? l : VOCAB_DATABASE; }
-            if (fcFilter === 'due') { const l = getDueSrsWords(); return l.length ? l : VOCAB_DATABASE; }
-            return VOCAB_DATABASE;
+            if (fcFilter === 'mastered') {
+                return getMasteredWords();
+            }
+            if (fcFilter === 'saved') {
+                const l = VOCAB_DATABASE.filter(v => savedWords.includes(v.word.toLowerCase()));
+                return l.length ? l : getActiveStudyWords();
+            }
+            if (fcFilter === 'due') {
+                return getDueSrsWords();
+            }
+            return getActiveStudyWords();
         }
         function setFlashcardFilter(m) {
             fcFilter = m; fcIndex = 0;
-            ['all', 'due', 'saved'].forEach(x => { const b = document.getElementById(`fc-flt-${x}`); if (b) b.className = x === m ? 'btn btn-sm btn-primary shrink-0' : 'btn btn-sm shrink-0'; });
+            ['all', 'due', 'saved', 'mastered'].forEach(x => { const b = document.getElementById(`fc-flt-${x}`); if (b) b.className = x === m ? 'btn btn-sm btn-primary shrink-0' : 'btn btn-sm shrink-0'; });
             renderFlashcard();
         }
         function jumpToDueFlashcards() { switchMainTab('vocab'); switchSubTab('vocab', 'flashcard'); setFlashcardFilter('due'); }
@@ -8570,16 +8617,49 @@ Provide 4 items in vocab, 3 in paraphrase, 2 in shadowing, 2 in listening, 2 in 
         }
         function toggleSaveCurrentWord() { toggleSaveVocab(currentTargetWord.word); }
         function renderFlashcard() {
-            const pool = getFlashcardPool(), item = pool[fcIndex % pool.length]; currentTargetWord = item;
+            const mBtn = document.getElementById('fc-flt-mastered');
+            const masteredList = getMasteredWords();
+            if (mBtn) mBtn.textContent = `Đã thuộc (${masteredList.length})`;
+            const dueBtn = document.getElementById('fc-flt-due');
+            const dueList = getDueSrsWords();
+            if (dueBtn) dueBtn.textContent = `Đến hạn SRS (${dueList.length})`;
+            const allBtn = document.getElementById('fc-flt-all');
+            const activeList = getActiveStudyWords();
+            if (allBtn) allBtn.textContent = `Chưa thuộc (${activeList.length})`;
+
+            const pool = getFlashcardPool();
+            if (!pool || !pool.length) {
+                document.getElementById('flashcardInner').classList.remove('flipped');
+                const emptyTitle = fcFilter === 'mastered' ? 'Chưa có từ Đã thuộc' : (fcFilter === 'due' ? 'Hôm nay đã ôn hết!' : 'Đã thuộc 100% thẻ!');
+                const emptySub = fcFilter === 'mastered' ? 'Bấm "Thuộc (+15 EXP)" ở thẻ học để chuyển từ vào đây.' : (fcFilter === 'due' ? 'Các từ bấm "Khó (+1d)" sẽ tự hiện lại vào ngày mai.' : 'Tuyệt vời! Bạn có thể xem lại ở mục Đã thuộc hoặc thêm + Từ mới.');
+                document.getElementById('fcLevel').textContent = '0/0';
+                document.getElementById('fcWord').textContent = emptyTitle;
+                document.getElementById('fcIpa').textContent = '🎉';
+                document.getElementById('fcSrsStatus').textContent = emptySub;
+                document.getElementById('fcMeaning').textContent = emptyTitle;
+                document.getElementById('fcCollocation').textContent = '';
+                document.getElementById('fcExample').textContent = emptySub;
+                const ug = document.getElementById('fcUsageGuide'); if (ug) ug.innerHTML = '';
+                const ub = document.getElementById('fcUnmasterBtn'); if (ub) ub.classList.add('hidden');
+                return;
+            }
+            if (fcIndex >= pool.length) fcIndex = 0;
+            const item = pool[fcIndex % pool.length]; currentTargetWord = item;
             const k = item.word.toLowerCase(), isSaved = savedWords.includes(k), rec = srsMap[k];
             document.getElementById('flashcardInner').classList.remove('flipped');
             document.getElementById('fcLevel').textContent = `${item.level} • ${(fcIndex % pool.length) + 1}/${pool.length}`;
             document.getElementById('fcWord').textContent = item.word;
             document.getElementById('fcIpa').textContent = item.ipa;
-            document.getElementById('fcSrsStatus').textContent = rec ? `Ôn lại: ${rec.nextReview} (${rec.interval}d)` : 'Từ mới • Chưa vào lịch SRS';
+            document.getElementById('fcSrsStatus').textContent = rec
+                ? (rec.mastered ? '✅ Đã thuộc (đã xóa khỏi hàng đợi học)' : (rec.interval === 1 ? `📌 Khó • Hôm sau ôn lại (${rec.nextReview})` : `🔁 Ôn lại hôm nay (${rec.nextReview})`))
+                : 'Từ mới • Chưa học';
             document.getElementById('fcMeaning').textContent = `${item.meaning} (${item.pos})`;
             document.getElementById('fcCollocation').textContent = item.collocation;
             document.getElementById('fcExample').textContent = `"${item.example}"`;
+            const ug = document.getElementById('fcUsageGuide');
+            if (ug) ug.innerHTML = buildVocabUsageGuide(item);
+            const ub = document.getElementById('fcUnmasterBtn');
+            if (ub) ub.classList.toggle('hidden', !isWordMastered(item.word));
             const sb = document.getElementById('fcSaveBtn');
             sb.textContent = isSaved ? 'Đã lưu' : 'Lưu từ';
             sb.className = isSaved ? 'btn btn-sm btn-gold' : 'btn btn-sm';
@@ -8595,28 +8675,61 @@ Provide 4 items in vocab, 3 in paraphrase, 2 in shadowing, 2 in listening, 2 in 
             const inp = document.getElementById('applyWordInput'), box = document.getElementById('applyWordResult'), btn = document.getElementById('applyWordBtn');
             const sent = (inp.value || '').trim();
             if (!sent) { showToast('Hãy viết 1 câu có dùng từ này!', 'crimson'); return; }
-            const target = currentTargetWord.word.toLowerCase();
+            if (!currentTargetWord) return;
+            const wObj = currentTargetWord;
+            const target = wObj.word.toLowerCase();
             const stem = target.length > 4 ? target.slice(0, -1) : target;
             const used = sent.toLowerCase().includes(stem);
             const wc = sent.split(/\s+/).length;
             box.classList.remove('hidden');
             if (!used) {
                 playSfx('fail');
-                box.innerHTML = `<span class="text-crimson">Chưa thấy từ <strong>${escapeHtml(currentTargetWord.word)}</strong> trong câu của bạn. Hãy chèn vào rồi chấm lại nhé!</span>`;
+                box.innerHTML = `<span class="text-crimson">Chưa thấy từ <strong>${escapeHtml(wObj.word)}</strong> trong câu của bạn. Hãy chèn vào rồi chấm lại nhé!</span>`;
                 return;
             }
             playSfx('hit');
-            box.innerHTML = `<div class="text-jade" style="font-weight:700;">Đã dùng đúng từ "${escapeHtml(currentTargetWord.word)}" (${wc} từ) • Đang nâng cấp Band 8.0...</div>`;
+            box.innerHTML = `<div class="text-jade" style="font-weight:700;">Đã dùng "${escapeHtml(wObj.word)}" (${wc} từ) • Đang phân tích chi tiết lỗi sai, ngữ cảnh & dịch câu Band 8.0...</div>`;
             btn.disabled = true;
+            const prompt = `Học viên IELTS tự đặt câu với từ mục tiêu "${wObj.word}" (${wObj.pos || ''}, nghĩa: ${wObj.meaning || ''}, collocation chuẩn: ${wObj.collocation || ''}):
+Câu của học viên: "${sent}"
+
+Hãy phân tích CỰC RÕ RÀNG, DỄ HIỂU bằng tiếng Việt theo đúng 5 mục ngắn gọn sau (dùng in đậm đầu mục):
+1. **🎯 Khi nào & TH áp dụng "${wObj.word}":** Giải thích rõ từ này dùng trong ngữ cảnh/chủ đề nào, đi với cấu trúc/từ loại nào và tránh dùng sai trong trường hợp nào.
+2. **❌ Câu của bạn sai ở đâu:** Chỉ đích danh từng lỗi (ngữ pháp, viết hoa "I", chính tả, sai từ loại, hoặc ghép từ chưa tự nhiên với "${wObj.word}"). Nếu câu đã đúng ngữ pháp thì ghi rõ không có lỗi ngữ pháp.
+3. **💡 Cần cải tiến ở đâu:** Giải thích cụ thể nên thay cụm nào / thêm cấu trúc nào để tự nhiên và tăng điểm Lexical Resource & Grammar.
+4. **🚀 Câu nâng cấp Band 8.0:** Viết 1 câu tiếng Anh chuẩn Band 8.0 giữ đúng ý định của học viên và dùng "${wObj.word}" cực tự nhiên.
+5. **🇻🇳 Dịch nghĩa câu nâng cấp:** Dịch sát nghĩa, tự nhiên toàn bộ câu Band 8.0 ở mục 4 sang tiếng Việt.`;
+
+            let lastAiText = '';
             try {
-                await streamAI({ contents: [{ parts: [{ text: `Học viên tự đặt câu với từ "${currentTargetWord.word}": "${sent}". Nhận xét cực ngắn gọn (2 dòng tiếng Việt): 1. Đúng ngữ pháp/ngữ cảnh chưa. 2. 1 câu nâng cấp chuẩn Band 8.0.` }] }] }, txt => {
+                await streamAI({ contents: [{ parts: [{ text: prompt }] }] }, txt => {
+                    lastAiText = txt;
                     box.innerHTML = formatMarkdown(txt);
                 });
-                gainExp(20, `Ứng dụng "${currentTargetWord.word}"`, 10);
+                const mEng = lastAiText.match(/Band 8\.0[^\n]*[:：]\s*[*"“”']?([A-Za-z][^\n*“”"]+[.!?])/i);
+                if (mEng && mEng[1]) {
+                    const cleanEn = mEng[1].trim().replace(/'/g, "\'");
+                    box.innerHTML += `<div class="row" style="margin-top:8px;gap:6px;"><button type="button" class="btn btn-xs btn-gold" onclick="speakSentenceNative('${cleanEn}', false, currentAccent)">🔊 Nghe câu nâng cấp</button></div>`;
+                }
+                gainExp(20, `Ứng dụng "${wObj.word}"`, 10);
                 recordQuestProgress('t1', 1);
             } catch (e) {
-                box.innerHTML = `<div class="text-jade" style="font-weight:700;">Tuyệt vời! Bạn đã áp dụng "${escapeHtml(currentTargetWord.word)}" vào câu thực tế (+20 EXP).</div>`;
-                gainExp(20, `Ứng dụng "${currentTargetWord.word}"`, 10);
+                const errs = [];
+                if (/\bi\b/.test(sent)) errs.push('Chưa viết hoa đại từ "I" (đang viết thường "i").');
+                if (!/[.!?]$/.test(sent)) errs.push('Thiếu dấu chấm câu (.) ở cuối câu.');
+                if (wc < 7) errs.push('Câu còn hơi ngắn, nên mở rộng thêm lý do hoặc ví dụ cụ thể.');
+                const errStr = errs.length ? errs.join(' ') : 'Chưa phát hiện lỗi chính tả cơ bản, nhưng cần kiểm tra xem từ mục tiêu đã đi đúng cụm collocation chưa.';
+                const upg = wObj.example || `Adopting ${wObj.collocation || wObj.word} plays a vital role in modern society.`;
+                const safeUpg = upg.replace(/'/g, "\'");
+                box.innerHTML = `<div class="stack-sm" style="font-size:12px;line-height:1.55;">
+                    <div>${buildVocabUsageGuide(wObj)}</div>
+                    <div><strong>❌ Câu của bạn sai ở đâu:</strong> ${escapeHtml(errStr)}</div>
+                    <div><strong>💡 Hướng cải tiến:</strong> Ghép trực tiếp theo cụm chuẩn <strong>"${escapeHtml(wObj.collocation || wObj.word)}"</strong> và thêm mệnh đề giải thích/kết quả để câu đạt chuẩn Band 8.0.</div>
+                    <div><strong>🚀 Câu mẫu nâng cấp Band 8.0:</strong> <em>"${escapeHtml(upg)}"</em></div>
+                    <div><strong>🇻🇳 Dịch nghĩa gợi ý:</strong> Câu trên minh họa cách dùng chuẩn của "${escapeHtml(wObj.word)}" (${escapeHtml(wObj.meaning || '')}) trong ngữ cảnh học thuật IELTS.</div>
+                    <div><button type="button" class="btn btn-xs btn-gold" onclick="speakSentenceNative('${safeUpg}', false, currentAccent)">🔊 Nghe câu mẫu 8.0</button></div>
+                </div>`;
+                gainExp(20, `Ứng dụng "${wObj.word}"`, 10);
             } finally { btn.disabled = false; }
         }
         function flipFlashcard() {
@@ -8625,24 +8738,30 @@ Provide 4 items in vocab, 3 in paraphrase, 2 in shadowing, 2 in listening, 2 in 
             if (nowFlipped && prefs.autoSpeak) playNativeWord(currentTargetWord.word, currentAccent);
         }
         function rateFlashcard(rating) {
+            if (!currentTargetWord) return;
             if (rating === 0 || rating === '0') rating = 'again';
             else if (rating === 1 || rating === '1') rating = 'hard';
             else if (rating === 2 || rating === '2') rating = 'good';
-            const k = currentTargetWord.word.toLowerCase(), steps = [1, 3, 7, 14, 28];
+            const k = currentTargetWord.word.toLowerCase();
             if (rating === 'good') {
-                const ns = Math.min(steps.length - 1, (srsMap[k]?.step ?? -1) + 1), days = steps[ns];
-                srsMap[k] = { step: ns, interval: days, nextReview: getTodayStr(days) };
+                srsMap[k] = { step: 4, interval: 28, nextReview: getTodayStr(28), mastered: true };
                 safeSet(STORAGE_KEYS.SRS_DATA, JSON.stringify(srsMap));
-                gainExp(15, `SRS +${days}d`, 5); recordQuestProgress('t1', 1);
+                gainExp(15, `Đã thuộc "${currentTargetWord.word}"`, 5); recordQuestProgress('t1', 1);
+                showToast(`✅ Đã chuyển "${currentTargetWord.word}" sang Đã thuộc & xóa khỏi thẻ học!`, 'jade');
+                if (fcFilter === 'saved' || fcFilter === 'mastered') fcIndex++;
             } else if (rating === 'hard') {
-                srsMap[k] = { step: 0, interval: 1, nextReview: getTodayStr(1) };
+                srsMap[k] = { step: 0, interval: 1, nextReview: getTodayStr(1), mastered: false };
                 safeSet(STORAGE_KEYS.SRS_DATA, JSON.stringify(srsMap));
-                gainExp(8, 'SRS +1d', 3); recordQuestProgress('t1', 1);
+                gainExp(8, 'Khó • Ôn ngày mai', 3); recordQuestProgress('t1', 1);
+                showToast(`📌 "${currentTargetWord.word}" hơi khó — hẹn ngày mai (${getTodayStr(1)}) ôn lại!`, 'gold');
+                if (fcFilter !== 'due') fcIndex++;
             } else {
-                srsMap[k] = { step: 0, interval: 0, nextReview: getTodayStr(0) };
+                srsMap[k] = { step: 0, interval: 0, nextReview: getTodayStr(0), mastered: false };
                 safeSet(STORAGE_KEYS.SRS_DATA, JSON.stringify(srsMap));
+                showToast(`🔁 Giữ "${currentTargetWord.word}" trong thẻ học hôm nay để ôn lại!`);
+                fcIndex++;
             }
-            fcIndex++; renderFlashcard(); renderCalendarAndSRS();
+            renderFlashcard(); renderCalendarAndSRS();
         }
         function openAddVocabModal(show) {
             document.getElementById('addVocabModal').classList.toggle('hidden', !show);
@@ -25962,6 +26081,32 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
     background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, color-mix(in srgb, var(--surface) 94%, transparent) 100%) !important;
     border-color: rgba(15, 23, 42, 0.10) !important;
     box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+}
+</style>
+
+
+<style id="v37FlashcardFixStyle">
+/* Eliminate mirrored ghost text on flipped Liquid Glass flashcards (iOS Safari 3D backface fix) */
+.fc-inner.flipped .fc-front {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+.fc-inner:not(.flipped) .fc-back {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+.fc-front, .fc-back {
+    transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+.fc-scene {
+    min-height: 300px;
+}
+.fc-back {
+    justify-content: flex-start !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
 }
 </style>
 
