@@ -5459,6 +5459,407 @@ body.dark .v40-vp-pill.active, [data-theme="obsidian"] .v40-vp-pill.active, [dat
 }
 </style>
 
+
+<style id="v46CartoonsAndStoriesStyle">
+#v46CartoonsCard, #v46StoriesCard { display: flex !important; flex-direction: column !important; }
+#v46CartoonsCard > *, #v46StoriesCard > * { display: flex; }
+#v46CartoonsCard > .v46-grid, #v46StoriesCard > .v46-grid { display: grid !important; }
+
+.v46-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+.v46-item-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+    background: var(--bg-soft, rgba(15, 23, 42, 0.04));
+    text-align: left;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+    color: inherit;
+}
+.v46-item-card:active { transform: scale(0.985); }
+.v46-poster {
+    width: 64px;
+    height: 54px;
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    gap: 1px;
+}
+.v46-poster-emoji { font-size: 22px; line-height: 1; }
+.v46-poster-lv { font-size: 9.5px; opacity: 0.92; letter-spacing: 0.3px; }
+.v46-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+.v46-title {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.v46-sub { font-size: 11px; opacity: 0.78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v46-tags { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+.v46-tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: rgba(59, 130, 246, 0.14);
+    color: #60a5fa;
+}
+html:not(.dark) .v46-tag { color: #1d4ed8; background: rgba(37, 99, 235, 0.12); }
+
+@media (orientation: landscape) and (max-height: 580px) {
+    .v46-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 9px !important;
+    }
+}
+@media (min-width: 720px) {
+    .v46-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+}
+</style>
+
+
+<style id="v47NovelsAndComicStyle">
+#v47NovelsCard { display: flex !important; flex-direction: column !important; }
+#v47NovelsCard > .v46-grid { display: grid !important; }
+.v47-ch-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    scrollbar-width: none;
+}
+.v47-ch-bar::-webkit-scrollbar { display: none; }
+.v47-comic-panel {
+    border-radius: 14px;
+    border: 1.5px solid rgba(148, 163, 184, 0.28);
+    overflow: hidden;
+    margin-bottom: 10px;
+    background: var(--bg-soft, rgba(15, 23, 42, 0.05));
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+.v47-comic-scene {
+    padding: 8px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.v47-comic-bubble {
+    margin: 10px 12px 6px;
+    padding: 10px 13px;
+    border-radius: 14px 14px 14px 4px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.28);
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.v47-comic-vi {
+    padding: 0 12px 10px;
+    font-size: 12.5px;
+    opacity: 0.84;
+    line-height: 1.5;
+}
+.v47-vocab-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+}
+.v47-vocab-chip {
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+    background: var(--bg-soft, rgba(15, 23, 42, 0.04));
+    font-size: 11.5px;
+}
+.v47-hide-vi .v47-vi-line,
+.v47-hide-vi .v47-comic-vi {
+    display: none !important;
+}
+</style>
+
+
+<style id="v48TacticalArenaStyle">
+.v48-arena-wrap {
+    padding: 10px 12px 24px !important;
+    gap: 10px !important;
+}
+.v48-split {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.v48-hud {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+.v48-stat-box {
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--bg-soft, rgba(15, 23, 42, 0.06));
+    border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+    text-align: center;
+}
+.v48-stat-val { font-size: 14px; font-weight: 800; }
+.v48-stat-lbl { font-size: 10px; opacity: 0.72; }
+
+/* MOBA 3-Lane Map */
+.v48-rift {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.92));
+    border: 1.5px solid rgba(56, 189, 248, 0.3);
+    color: #f8fafc;
+}
+.v48-lane {
+    display: grid;
+    grid-template-columns: 74px 1fr 1fr 1fr;
+    gap: 5px;
+    align-items: center;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.v48-lane.selected {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+}
+.v48-lane.threat {
+    border-color: #f43f5e;
+    box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.35);
+}
+.v48-zone {
+    padding: 6px 4px;
+    border-radius: 9px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.v48-zone.ally { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.18); }
+.v48-zone.enemy { border-color: rgba(244, 63, 94, 0.55); background: rgba(244, 63, 94, 0.18); }
+.v48-zone.clash { border-color: rgba(245, 158, 11, 0.65); background: rgba(245, 158, 11, 0.2); }
+
+.v48-skills {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+}
+.v48-skill-btn {
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border, rgba(148, 163, 184, 0.25));
+    background: var(--bg-soft, rgba(15, 23, 42, 0.05));
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.v48-skill-btn.ult {
+    border-color: rgba(245, 158, 11, 0.65);
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(239, 68, 68, 0.12));
+}
+.v48-skill-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* 5x5 Tactical Word Chess Board */
+.v48-chess-board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    padding: 8px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    border: 1.5px solid rgba(139, 92, 246, 0.38);
+    max-width: 360px;
+    width: 100%;
+    margin: 0 auto;
+}
+.v48-cell {
+    aspect-ratio: 1 / 1;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    position: relative;
+    border: 1.5px solid rgba(148, 163, 184, 0.18);
+    transition: transform 0.12s ease, box-shadow 0.15s ease;
+    user-select: none;
+}
+.v48-cell.light { background: rgba(255, 255, 255, 0.09); }
+.v48-cell.dark { background: rgba(15, 23, 42, 0.65); }
+.v48-cell.selected { border-color: #38bdf8; box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.55); transform: scale(1.03); }
+.v48-cell.valid { border-color: #10b981; background: rgba(16, 185, 129, 0.24) !important; }
+.v48-cell.capture { border-color: #f43f5e; background: rgba(244, 63, 94, 0.3) !important; animation: pulse 1.2s infinite; }
+.v48-cell-lbl { font-size: 8.5px; font-weight: 800; color: #e2e8f0; margin-top: -2px; }
+.v48-cell.ally-p { color: #38bdf8; text-shadow: 0 2px 8px rgba(56, 189, 248, 0.5); }
+.v48-cell.enemy-p { color: #fb7185; text-shadow: 0 2px 8px rgba(251, 113, 133, 0.5); }
+
+/* Question Battle Card */
+.v48-q-card {
+    padding: 12px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(59, 130, 246, 0.45);
+    background: var(--bg-soft, rgba(15, 23, 42, 0.06));
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.v48-log {
+    font-size: 11.5px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: rgba(15, 23, 42, 0.08);
+    border-left: 3px solid #38bdf8;
+    line-height: 1.45;
+}
+
+@media (orientation: landscape) and (max-height: 580px) {
+    .v48-split {
+        display: grid !important;
+        grid-template-columns: 50% 50% !important;
+        gap: 10px !important;
+        align-items: start !important;
+    }
+    .v48-chess-board { max-width: 280px; }
+}
+@media (min-width: 760px) {
+    .v48-split {
+        display: grid;
+        grid-template-columns: 50% 50%;
+        gap: 12px;
+        align-items: start;
+    }
+}
+</style>
+
+
+<style id="v49PokeYgoStyle">
+/* Pokémon Turn-Based Stage */
+.v49-poke-stage {
+    border-radius: 16px;
+    padding: 12px;
+    background: linear-gradient(180deg, #0f172a 0%, #1e293b 52%, #064e3b 100%);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.v49-mon-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 11px;
+    border-radius: 13px;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.v49-mon-sprite {
+    font-size: 38px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+}
+.v49-hp-track {
+    width: 100%;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    margin-top: 4px;
+}
+.v49-hp-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.3s ease;
+}
+
+/* Yu-Gi-Oh! Duel Field & Cards */
+.v49-ygo-field {
+    border-radius: 16px;
+    padding: 10px;
+    background: linear-gradient(135deg, #1e1b4b, #312e81, #0f172a);
+    border: 1.5px solid rgba(250, 204, 21, 0.4);
+    color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.v49-ygo-slot {
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1.5px dashed rgba(250, 204, 21, 0.38);
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.v49-ygo-slot.filled {
+    border-style: solid;
+    border-color: rgba(250, 204, 21, 0.72);
+    background: linear-gradient(135deg, rgba(120, 53, 15, 0.42), rgba(30, 41, 59, 0.85));
+}
+.v49-ygo-hand {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+.v49-ygo-card {
+    padding: 9px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(250, 204, 21, 0.45);
+    background: linear-gradient(145deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.96));
+    color: #f8fafc;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.v49-ygo-card.spell { border-color: rgba(16, 185, 129, 0.65); background: linear-gradient(145deg, rgba(6, 78, 59, 0.85), rgba(15, 23, 42, 0.95)); }
+.v49-ygo-card.trap { border-color: rgba(236, 72, 153, 0.65); background: linear-gradient(145deg, rgba(131, 24, 67, 0.85), rgba(15, 23, 42, 0.95)); }
+.v49-ygo-card:disabled { opacity: 0.45; cursor: not-allowed; }
+</style>
+
 </head>
 <body>
 
@@ -7124,7 +7525,7 @@ body.dark .v40-vp-pill.active, [data-theme="obsidian"] .v40-vp-pill.active, [dat
                     <div class="row-between" style="gap:6px;flex-wrap:wrap;">
                         <div>
                             <h3 class="title-sm">✨ Khám Phá &amp; Luyện Thực Chiến</h3>
-                            <p class="muted-xs">Shorts 30 giây • Báo song ngữ A2–C1 • Sách kinh điển • Dịch câu AI</p>
+                            <p class="muted-xs">Phim hoạt hình • Kho truyện song ngữ • Shorts • Báo A2–C1 • Sách kinh điển</p>
                         </div>
                     </div>
                     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -7141,6 +7542,14 @@ body.dark .v40-vp-pill.active, [data-theme="obsidian"] .v40-vp-pill.active, [dat
                                 <div style="font-size:12.5px;font-weight:800;">Gia sư Emma</div>
                                 <div class="muted-xs" style="font-size:10.5px;">6 chế độ AI &amp; Giọng nói</div>
                             </div>
+                        </button>
+                        <button type="button" class="v39-list-card" style="padding:10px;grid-column:1 / -1;background:linear-gradient(135deg,rgba(124,58,237,0.18),rgba(14,165,233,0.16));border-color:rgba(139,92,246,0.45);" onclick="v49OpenArena('poke')">
+                            <span style="font-size:22px;">⚔️</span>
+                            <div style="text-align:left;min-width:0;flex:1;">
+                                <div style="font-size:13px;font-weight:800;">Đấu Trường Game Tiếng Anh <span class="pill pill-gold" style="font-size:9px;padding:1px 5px;">4 Chế Độ</span></div>
+                                <div class="muted-xs" style="font-size:10.5px;">⚡ Pokémon Đấu Thú • 🃏 Yu-Gi-Oh! Đấu Bài • ⚔️ LoL 3 Đường • ♟️ Cờ 5×5</div>
+                            </div>
+                            <span style="font-size:13px;font-weight:800;opacity:0.85;">Chơi ›</span>
                         </button>
                     </div>
                 </div>
@@ -7166,6 +7575,61 @@ body.dark .v40-vp-pill.active, [data-theme="obsidian"] .v40-vp-pill.active, [dat
                         </div>
                     </div>
                     <div id="v40ArticlesBox" class="stack-sm"></div>
+                </div>
+
+
+
+                <!-- V47: Kho Truyện Chữ Tiên Hiệp & Manhua / Manhwa Song Ngữ -->
+                <div id="v47NovelsCard" class="card stack-sm">
+                    <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                        <div>
+                            <h3 class="title-sm">⚔️ Truyện Chữ Tiên Hiệp &amp; Manhua / Manhwa Song Ngữ</h3>
+                            <p class="muted-xs">Đại Quản Gia Là Ma Hoàng • Mục Thần Ký • Tiên Nghịch • Solo Leveling • Vừa học vừa đọc</p>
+                        </div>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-xs btn-jade" data-v47-nf="all" onclick="v47FilterNovels('all')">Tất cả</button>
+                            <button type="button" class="btn btn-xs" data-v47-nf="Tiên Hiệp" onclick="v47FilterNovels('Tiên Hiệp')">Tiên Hiệp</button>
+                            <button type="button" class="btn btn-xs" data-v47-nf="Manhwa" onclick="v47FilterNovels('Manhwa')">Manhwa</button>
+                            <button type="button" class="btn btn-xs" data-v47-nf="Manhua" onclick="v47FilterNovels('Manhua')">Manhua</button>
+                        </div>
+                    </div>
+                    <div id="v47NovelsGrid" class="v46-grid"></div>
+                </div>
+
+                <!-- V46: Kho Phim Hoạt Hình Song Ngữ -->
+                <div id="v46CartoonsCard" class="card stack-sm">
+                    <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                        <div>
+                            <h3 class="title-sm">🎬 Kho Phim Hoạt Hình Song Ngữ</h3>
+                            <p class="muted-xs">10 bộ hoạt hình kinh điển • Phụ đề song ngữ • Shadowing • Quiz</p>
+                        </div>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-xs btn-jade" data-v46-cf="all" onclick="v46FilterCartoons('all')">Tất cả</button>
+                            <button type="button" class="btn btn-xs" data-v46-cf="A1-A2" onclick="v46FilterCartoons('A1-A2')">A1–A2</button>
+                            <button type="button" class="btn btn-xs" data-v46-cf="B1" onclick="v46FilterCartoons('B1')">B1</button>
+                            <button type="button" class="btn btn-xs" data-v46-cf="B2" onclick="v46FilterCartoons('B2')">B2</button>
+                        </div>
+                    </div>
+                    <div id="v46CartoonsGrid" class="v46-grid"></div>
+                </div>
+
+                <!-- V46: Kho Truyện Song Ngữ Đa Thể Loại -->
+                <div id="v46StoriesCard" class="card stack-sm">
+                    <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                        <div>
+                            <h3 class="title-sm">📖 Kho Truyện Song Ngữ</h3>
+                            <p class="muted-xs">10 truyện hấp dẫn • Nghe đọc từng câu • Chạm từ tra nghĩa • Quiz</p>
+                        </div>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-xs btn-jade" data-v46-sf="all" onclick="v46FilterStories('all')">Tất cả</button>
+                            <button type="button" class="btn btn-xs" data-v46-sf="Cổ tích" onclick="v46FilterStories('Cổ tích')">Cổ tích</button>
+                            <button type="button" class="btn btn-xs" data-v46-sf="Trinh thám" onclick="v46FilterStories('Trinh thám')">Trinh thám</button>
+                            <button type="button" class="btn btn-xs" data-v46-sf="Đời thường" onclick="v46FilterStories('Đời thường')">Đời thường</button>
+                            <button type="button" class="btn btn-xs" data-v46-sf="Khoa học VT" onclick="v46FilterStories('Khoa học VT')">KHVT</button>
+                            <button type="button" class="btn btn-xs" data-v46-sf="Truyền cảm hứng" onclick="v46FilterStories('Truyền cảm hứng')">Cảm hứng</button>
+                        </div>
+                    </div>
+                    <div id="v46StoriesGrid" class="v46-grid"></div>
                 </div>
 
                 <!-- Sách Kinh Điển Song Ngữ -->
@@ -30101,7 +30565,10 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
             <div style="font-size:14.5px;font-weight:800;">👩‍🏫 Emma • Gia sư AI</div>
             <div class="muted-xs" style="font-size:10.5px;">Tới lượt bạn • Luyện 4 kỹ năng</div>
         </div>
-        <button type="button" class="btn btn-xs btn-ghost" onclick="v40ResetEmmaChat()">↺ Mới</button>
+        <div style="display:flex;gap:5px;align-items:center;">
+            <button id="v47EmmaSpeedBtn" type="button" class="btn btn-xs" onclick="v47CycleEmmaSpeed()" title="Tốc độ giọng nói Emma">⚡ 1.1×</button>
+            <button type="button" class="btn btn-xs btn-ghost" onclick="v40ResetEmmaChat()">↺ Mới</button>
+        </div>
     </div>
     <div id="v40EmmaBody" class="v39-scroll-area" style="gap:10px;"></div>
     <div style="padding:9px 12px 10px;border-top:1px solid var(--border,rgba(128,128,128,0.22));display:flex;gap:7px;align-items:center;flex-shrink:0;background:var(--surface,rgba(16,19,28,0.96));">
@@ -30924,13 +31391,17 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
         } catch (e) {}
 
         if (!replyEn) {
-            replyEn = `Great effort! To make "${text}" sound more natural for IELTS, try connecting your idea with a clear reason using "because" or ", which enables...". What example would you add next?`;
-            replyVi = 'Rất tốt! Để câu tự nhiên chuẩn IELTS hơn, bạn có thể mở rộng thêm lý do hoặc hệ quả bằng ", which enables...". Bạn muốn thêm ví dụ nào tiếp theo? (Thêm Gemini API Key để Emma chấm sâu từng lỗi)';
+            const smart = (typeof window.v47GenerateSmartEmmaReply === 'function')
+                ? window.v47GenerateSmartEmmaReply(text, v40EmmaHistory)
+                : { en: `Nice point about "${text}"! Tell me a bit more about it.`, vi: 'Ý hay đấy! Kể thêm chi tiết cho Emma nghe nhé.' };
+            replyEn = smart.en;
+            replyVi = smart.vi;
         }
 
         v40EmmaHistory.push({ role: 'emma', en: replyEn, vi: replyVi });
         renderEmmaView();
-        if (typeof speakSentenceNative === 'function') speakSentenceNative(replyEn, false);
+        if (typeof window.v47SpeakFast === 'function') window.v47SpeakFast(replyEn);
+        else if (typeof speakSentenceNative === 'function') speakSentenceNative(replyEn, false);
         if (btn) btn.disabled = false;
     };
 
@@ -32409,6 +32880,2347 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
                 }
             }
         };
+    }
+})();
+</script>
+
+
+<script id="v46CartoonsAndStoriesEngine">
+(function () {
+    const V46_CARTOONS = [
+        {
+            id: 'ct_peppa',
+            ytId: 'e3Y2_t3W4S0',
+            emoji: '🐷',
+            level: 'A1',
+            filterLv: 'A1-A2',
+            title: 'Peppa Pig: Muddy Puddles & Family Day',
+            viTitle: 'Heo Peppa: Vũng Bùn & Ngày Cuối Tuần',
+            channel: 'Hoạt hình giao tiếp • A1',
+            topic: 'Hoạt hình • Gia đình • A1',
+            duration: '05:10',
+            color: 'linear-gradient(135deg,#ec4899,#f472b6)',
+            lines: [
+                { t: 2, en: 'It is raining today, so Peppa and George cannot play outside.', vi: 'Hôm nay trời đang mưa nên Peppa và George không thể ra ngoài chơi.' },
+                { t: 7, en: 'Look! The rain is stopping and the sun is coming out.', vi: 'Nhìn kìa! Mưa đang tạnh dần và mặt trời đang ló rạng.' },
+                { t: 12, en: 'Peppa loves jumping up and down in muddy puddles.', vi: 'Peppa cực kỳ thích nhảy lên nhảy xuống trong những vũng bùn.' },
+                { t: 17, en: 'If you jump in muddy puddles, you must wear your boots.', vi: 'Nếu con nhảy vào vũng bùn, con bắt buộc phải đi ủng đấy nhé.' },
+                { t: 22, en: 'George wants to jump too, so Peppa checks if the puddle is safe.', vi: 'George cũng muốn nhảy, nên Peppa kiểm tra xem vũng bùn có an toàn không.' },
+                { t: 28, en: 'Everyone laughs together because it is only mud and washes off easily.', vi: 'Cả nhà cùng cười vang vì đó chỉ là bùn thôi và giặt rất dễ sạch.' }
+            ]
+        },
+        {
+            id: 'ct_zootopia',
+            ytId: 'c6rP-YP4c5I',
+            emoji: '🐰',
+            level: 'A2',
+            filterLv: 'A1-A2',
+            title: 'Zootopia: Try Everything & Never Give Up',
+            viTitle: 'Phi Vụ Động Trời: Thử Mọi Điều & Không Bỏ Cuộc',
+            channel: 'Disney Animation • A2',
+            topic: 'Hoạt hình • Động lực • A2',
+            duration: '03:22',
+            color: 'linear-gradient(135deg,#2563eb,#06b6d4)',
+            lines: [
+                { t: 2, en: 'I messed up tonight and I lost another fight, but I will not give up.', vi: 'Tối nay tôi đã làm hỏng chuyện và lại thua thêm một trận, nhưng tôi sẽ không bỏ cuộc.' },
+                { t: 8, en: 'Birds do not just fly; they fall down and then get up again.', vi: 'Loài chim đâu chỉ biết bay ngay; chúng cũng ngã xuống rồi lại đứng dậy.' },
+                { t: 14, en: 'Nobody learns without getting it wrong a few times first.', vi: 'Chẳng ai học giỏi được mà không mắc sai lầm vài lần trước đó.' },
+                { t: 20, en: 'I want to try everything, even though I could fail along the way.', vi: 'Tôi muốn thử sức với mọi điều, dù có thể vấp ngã trên hành trình.' },
+                { t: 26, en: 'Keep on making those new mistakes because each one teaches you something.', vi: 'Hãy cứ mạnh dạn mắc những sai lầm mới vì mỗi lần đều dạy bạn một bài học.' },
+                { t: 32, en: 'Real change starts the moment you refuse to let fear decide your future.', vi: 'Sự thay đổi thật sự bắt đầu ngay khi bạn không để nỗi sợ quyết định tương lai.' }
+            ]
+        },
+        {
+            id: 'ct_nemo',
+            ytId: '0Hkn-LSh7es',
+            emoji: '🐠',
+            level: 'A2',
+            filterLv: 'A1-A2',
+            title: 'Finding Nemo: Just Keep Swimming',
+            viTitle: 'Đi Tìm Nemo: Cứ Bơi Đi Đừng Dừng Lại',
+            channel: 'Pixar Classics • A2',
+            topic: 'Hoạt hình • Kiên trì • A2',
+            duration: '04:05',
+            color: 'linear-gradient(135deg,#0284c7,#38bdf8)',
+            lines: [
+                { t: 2, en: 'When life gets you down, do you know what you have got to do?', vi: 'Khi cuộc sống khiến bạn chán nản, bạn biết mình phải làm gì không?' },
+                { t: 7, en: 'Just keep swimming, just keep swimming, one small stroke at a time.', vi: 'Cứ bơi tiếp đi, cứ bơi tiếp đi, từng nhịp nhỏ một thôi.' },
+                { t: 13, en: 'The ocean looks huge and scary when you feel completely lost.', vi: 'Đại dương trông thật bao la và đáng sợ khi bạn thấy mình lạc lối.' },
+                { t: 19, en: 'You cannot control every wave, but you can choose to keep moving forward.', vi: 'Bạn không thể điều khiển mọi cơn sóng, nhưng bạn có thể chọn tiếp tục tiến về phía trước.' },
+                { t: 25, en: 'Having a cheerful friend beside you makes dark waters feel much brighter.', vi: 'Có một người bạn lạc quan bên cạnh khiến vùng nước tối tăm trở nên sáng sủa hơn hẳn.' },
+                { t: 31, en: 'Every tiny effort brings you closer to the people you love.', vi: 'Mỗi nỗ lực nhỏ bé đều đưa bạn đến gần hơn với những người bạn yêu thương.' }
+            ]
+        },
+        {
+            id: 'ct_toystory',
+            ytId: 'DNZUKm0ApEM',
+            emoji: '🤠',
+            level: 'A2',
+            filterLv: 'A1-A2',
+            title: 'Toy Story: You Have Got a Friend in Me',
+            viTitle: 'Câu Chuyện Đồ Chơi: Cậu Luôn Có Tớ Làm Bạn',
+            channel: 'Pixar Classics • A2',
+            topic: 'Hoạt hình • Tình bạn • A2',
+            duration: '03:45',
+            color: 'linear-gradient(135deg,#d97706,#f59e0b)',
+            lines: [
+                { t: 2, en: 'When the road looks rough ahead and you are miles away from home.', vi: 'Khi con đường phía trước gập ghềnh và cậu ở cách xa mái ấm hàng dặm.' },
+                { t: 8, en: 'Just remember what your old pal said: you have got a friend in me.', vi: 'Hãy nhớ lời người bạn cũ từng nói: cậu luôn có tớ ở bên làm bạn.' },
+                { t: 14, en: 'If you have got troubles, I have got them too, and we will solve them together.', vi: 'Nếu cậu gặp rắc rối, tớ cũng gánh cùng, và chúng ta sẽ giải quyết cùng nhau.' },
+                { t: 20, en: 'Some other folks might be a little bit smarter or stronger than I am.', vi: 'Có thể nhiều người khác thông minh hơn hoặc mạnh mẽ hơn tớ một chút.' },
+                { t: 26, en: 'But none of them will ever care about you the way a true friend does.', vi: 'Nhưng chẳng ai trong số họ quan tâm đến cậu như một người bạn thực thụ đâu.' },
+                { t: 32, en: 'As the years go by, real friendship never dies or fades away.', vi: 'Dù năm tháng trôi qua, tình bạn chân thành sẽ không bao giờ phai nhạt.' }
+            ]
+        },
+        {
+            id: 'ct_kungfupanda',
+            ytId: 'eR8b64G1G1g',
+            emoji: '🐼',
+            level: 'B1',
+            filterLv: 'B1',
+            title: 'Kung Fu Panda: There Is No Secret Ingredient',
+            viTitle: 'Kung Fu Panda: Không Hề Có Công Thức Bí Mật Nào',
+            channel: 'DreamWorks • B1',
+            topic: 'Hoạt hình • Tự tin • B1',
+            duration: '04:40',
+            color: 'linear-gradient(135deg,#b91c1c,#f97316)',
+            lines: [
+                { t: 2, en: 'To make something truly special, you just have to believe it is special.', vi: 'Để biến một thứ trở nên thật sự đặc biệt, bạn chỉ cần tin rằng nó đặc biệt.' },
+                { t: 8, en: 'Po opened the Dragon Scroll expecting magic words, yet it was completely blank.', vi: 'Po mở Bí Kíp Thần Long ra mong chờ phép màu, nhưng nó lại hoàn toàn trống trơn.' },
+                { t: 14, en: 'Its golden surface only reflected his own face looking back at him.', vi: 'Bề mặt vàng óng của nó chỉ phản chiếu chính gương mặt cậu đang nhìn lại.' },
+                { t: 20, en: 'Yesterday is history, tomorrow is a mystery, but today is a gift.', vi: 'Hôm qua là lịch sử, ngày mai là điều bí ẩn, còn hôm nay chính là món quà.' },
+                { t: 26, en: 'That is why we call this very moment the present.', vi: 'Đó là lý do người ta gọi khoảnh khắc này là "hiện tại" (present).' },
+                { t: 32, en: 'True mastery comes when you stop copying others and embrace your own strengths.', vi: 'Sự tinh thông thực sự đến khi bạn ngừng bắt chước người khác và phát huy điểm mạnh của mình.' }
+            ]
+        },
+        {
+            id: 'ct_insideout',
+            ytId: 'seMwpP0yeu4',
+            emoji: '🧠',
+            level: 'B1',
+            filterLv: 'B1',
+            title: 'Inside Out: Why Sadness Actually Matters',
+            viTitle: 'Những Mảnh Ghép Cảm Xúc: Vì Sao Nỗi Buồn Lại Quan Trọng',
+            channel: 'Pixar Psychology • B1',
+            topic: 'Hoạt hình • Tâm lý • B1',
+            duration: '05:15',
+            color: 'linear-gradient(135deg,#7c3aed,#3b82f6)',
+            lines: [
+                { t: 2, en: 'For years, Joy tried to keep Riley happy every single minute of the day.', vi: 'Suốt nhiều năm, Vui Vẻ luôn cố giữ cho Riley hạnh phúc từng phút mỗi ngày.' },
+                { t: 8, en: 'She thought Sadness only ruined good memories and slowed everyone down.', vi: 'Cô ấy nghĩ Buồn Bã chỉ làm hỏng ký ức đẹp và kéo lùi mọi người lại.' },
+                { t: 14, en: 'However, when Bing Bong lost his rocket, cheering him up did not work at all.', vi: 'Tuy nhiên, khi Bing Bong mất chiếc tên lửa, việc cố làm cậu vui lên chẳng hề hiệu quả.' },
+                { t: 20, en: 'Sadness simply sat beside him, listened quietly, and validated his pain.', vi: 'Buồn Bã chỉ đơn giản ngồi bên cạnh, lặng lẽ lắng nghe và công nhận nỗi đau của cậu.' },
+                { t: 26, en: 'Crying signaled to Riley’s parents that she needed comfort and understanding.', vi: 'Tiếng khóc đã báo hiệu cho bố mẹ Riley biết rằng cô bé cần sự vỗ về và thấu hiểu.' },
+                { t: 32, en: 'Growing up means realizing that joy and sadness can live inside the same memory.', vi: 'Trưởng thành là nhận ra niềm vui và nỗi buồn có thể cùng tồn tại trong một ký ức.' }
+            ]
+        },
+        {
+            id: 'ct_ratatouille',
+            ytId: 'NgsQ8mVkN8w',
+            emoji: '👨‍🍳',
+            level: 'B1',
+            filterLv: 'B1',
+            title: 'Ratatouille: Anyone Can Cook',
+            viTitle: 'Chú Chuột Đầu Bếp: Ai Cũng Có Thể Nấu Ăn',
+            channel: 'Pixar Classics • B1',
+            topic: 'Hoạt hình • Đam mê • B1',
+            duration: '04:30',
+            color: 'linear-gradient(135deg,#9f1239,#fb7185)',
+            lines: [
+                { t: 2, en: 'Not everyone can become a great artist, but a great artist can come from anywhere.', vi: 'Không phải ai cũng thành nghệ sĩ vĩ đại, nhưng một nghệ sĩ vĩ đại có thể đến từ bất cứ đâu.' },
+                { t: 8, en: 'Remy refused to settle for scraps because he dreamed of creating real flavor.', vi: 'Remy từ chối sống tạm bợ với đồ thừa vì chú mơ ước tạo ra hương vị đích thực.' },
+                { t: 14, en: 'If you focus solely on what you left behind, you will never see what lies ahead.', vi: 'Nếu bạn chỉ mãi nhìn vào những gì đã bỏ lại, bạn sẽ chẳng bao giờ thấy điều phía trước.' },
+                { t: 20, en: 'A single bite of honest, carefully cooked food carried the critic back to childhood.', vi: 'Chỉ một miếng ăn chân thành, nấu bằng cả tâm huyết đã đưa nhà phê bình trở về tuổi thơ.' },
+                { t: 26, en: 'Defending something new always takes more courage than mocking it.', vi: 'Bảo vệ một điều mới mẻ luôn đòi hỏi nhiều dũng khí hơn là chê bai nó.' },
+                { t: 32, en: 'Passion combined with daily craft turns humble ingredients into unforgettable art.', vi: 'Đam mê kết hợp với sự rèn giũa hằng ngày biến nguyên liệu bình dị thành nghệ thuật khó quên.' }
+            ]
+        },
+        {
+            id: 'ct_lionking',
+            ytId: 'lFzVJEksoDY',
+            emoji: '🦁',
+            level: 'B1',
+            filterLv: 'B1',
+            title: 'The Lion King: Remember Who You Are',
+            viTitle: 'Vua Sư Tử: Hãy Nhớ Con Là Ai',
+            channel: 'Disney Classics • B1',
+            topic: 'Hoạt hình • Trưởng thành • B1',
+            duration: '04:55',
+            color: 'linear-gradient(135deg,#b45309,#eab308)',
+            lines: [
+                { t: 2, en: 'Yes, the past can hurt, and running away feels easier at first.', vi: 'Đúng vậy, quá khứ có thể rất đau đớn, và chạy trốn ban đầu có vẻ dễ dàng hơn.' },
+                { t: 8, en: 'But the way I see it, you can either run from it or learn from it.', vi: 'Nhưng theo cách ta nhìn, con có thể chọn chạy trốn nó hoặc học từ chính nó.' },
+                { t: 14, en: 'Look harder into the water, and you will see your father lives in you.', vi: 'Hãy nhìn kỹ hơn xuống mặt nước, con sẽ thấy cha luôn sống trong chính con.' },
+                { t: 20, en: 'Being brave does not mean looking for trouble; it means facing what you must.', vi: 'Dũng cảm không phải là đi tìm rắc rối; mà là đối diện với điều mình buộc phải làm.' },
+                { t: 26, en: 'Simba finally stopped hiding and returned to take his rightful place.', vi: 'Simba cuối cùng đã ngừng trốn chạy và trở về đảm nhận vị trí xứng đáng của mình.' },
+                { t: 32, en: 'Every leader discovers their strength the day they accept responsibility.', vi: 'Mọi người dẫn đầu đều khám phá sức mạnh của mình vào ngày họ chấp nhận trách nhiệm.' }
+            ]
+        },
+        {
+            id: 'ct_spirited',
+            ytId: 'ByXuk9QqQkk',
+            emoji: '🐉',
+            level: 'B2',
+            filterLv: 'B2',
+            title: 'Spirited Away: Courage in a Strange World',
+            viTitle: 'Vùng Đất Linh Hồn: Bản Lĩnh Ở Thế Giới Lạ',
+            channel: 'Studio Ghibli • B2',
+            topic: 'Anime • Phiêu lưu • B2',
+            duration: '05:25',
+            color: 'linear-gradient(135deg,#0f766e,#14b8a6)',
+            lines: [
+                { t: 2, en: 'Once you have met someone truly important, you never really forget them.', vi: 'Một khi đã gặp gỡ ai đó thật sự quan trọng, bạn sẽ không bao giờ thực sự quên họ.' },
+                { t: 8, en: 'It just takes a while for your memories to return when you need them most.', vi: 'Chỉ là ký ức cần một chút thời gian để quay về đúng lúc bạn cần chúng nhất.' },
+                { t: 14, en: 'Chihiro entered the spirit bathhouse terrified, yet refused to surrender her name.', vi: 'Chihiro bước vào nhà tắm linh hồn đầy sợ hãi, nhưng nhất quyết không đánh mất tên mình.' },
+                { t: 20, en: 'Hard work and quiet kindness slowly transformed fear into steady resilience.', vi: 'Sự chăm chỉ và lòng tốt thầm lặng dần biến nỗi sợ thành bản lĩnh vững vàng.' },
+                { t: 26, en: 'Do not look back until you have crossed through the tunnel into daylight.', vi: 'Đừng ngoái đầu nhìn lại cho đến khi bước hẳn qua đường hầm ra ngoài ánh sáng.' },
+                { t: 32, en: 'Leaving childhood behind is frightening, yet it unlocks a braver version of yourself.', vi: 'Rời xa tuổi thơ thật đáng sợ, nhưng nó mở khóa một phiên bản dũng cảm hơn của chính bạn.' }
+            ]
+        },
+        {
+            id: 'ct_spiderverse',
+            ytId: 'g4Hbz2jLxvQ',
+            emoji: '🕷️',
+            level: 'B2',
+            filterLv: 'B2',
+            title: 'Spider-Verse: Taking the Leap of Faith',
+            viTitle: 'Người Nhện Vũ Trụ Mới: Bước Nhảy Của Niềm Tin',
+            channel: 'Sony Animation • B2',
+            topic: 'Hoạt hình • Vượt giới hạn • B2',
+            duration: '04:50',
+            color: 'linear-gradient(135deg,#991b1b,#4f46e5)',
+            lines: [
+                { t: 2, en: 'Miles asked how he would ever know when he was finally ready for the mission.', vi: 'Miles hỏi làm sao cậu biết được khi nào mình thật sự sẵn sàng cho nhiệm vụ.' },
+                { t: 8, en: 'Peter answered honestly: you will never feel completely ready; it is a leap of faith.', vi: 'Peter trả lời thẳng thắn: cậu sẽ không bao giờ thấy sẵn sàng hoàn toàn đâu; đó là bước nhảy niềm tin.' },
+                { t: 14, en: 'Waiting for certainty only guarantees that you stay frozen on the rooftop forever.', vi: 'Chờ đợi sự chắc chắn tuyệt đối chỉ khiến bạn mãi chôn chân trên nóc tòa nhà.' },
+                { t: 20, en: 'Anyone can wear the mask when they choose to protect the people around them.', vi: 'Bất kỳ ai cũng có thể mang chiếc mặt nạ khi họ chọn bảo vệ những người xung quanh.' },
+                { t: 26, en: 'You cannot copy your mentor’s exact style; you must swing in your own rhythm.', vi: 'Bạn không thể sao chép nguyên xi phong cách của thầy; bạn phải tạo nhịp điệu của riêng mình.' },
+                { t: 32, en: 'The moment Miles trusted himself, falling turned effortlessly into flying.', vi: 'Khoảnh khắc Miles tin vào chính mình, cú rơi tự do lập tức hóa thành cú bay lượn.' }
+            ]
+        }
+    ];
+
+    const V46_STORIES = [
+        {
+            id: 'st_tortoise',
+            emoji: '🐢',
+            genre: 'Cổ tích',
+            level: 'A1',
+            readTime: '2 phút',
+            bg: 'linear-gradient(135deg,#059669,#34d399)',
+            title: 'The Tortoise and the Hare',
+            viTitle: 'Rùa và Thỏ — Chậm Mà Chắc',
+            lines: [
+                { en: 'A speedy hare constantly bragged about how fast he could run across the meadow.', vi: 'Một chú thỏ nhanh nhẹn lúc nào cũng khoe khoang mình chạy nhanh nhất đồng cỏ.' },
+                { en: 'Tired of his boasting, a calm tortoise politely challenged him to a race.', vi: 'Mệt mỏi trước sự khoác lác đó, một chú rùa điềm tĩnh lịch sự thách thỏ thi chạy.' },
+                { en: 'The hare laughed out loud and dashed far ahead as soon as the race began.', vi: 'Thỏ cười phá lên rồi phóng vút đi bỏ xa phía trước ngay khi cuộc đua bắt đầu.' },
+                { en: 'Certain of an easy victory, the hare lay down under a shady tree and fell asleep.', vi: 'Chắc mẩm phần thắng dễ dàng, thỏ nằm xuống dưới gốc cây râm mát và ngủ thiếp đi.' },
+                { en: 'Meanwhile, the tortoise kept walking steadily without stopping for even a single minute.', vi: 'Trong khi đó, rùa vẫn bước đi đều đặn không dừng lại dù chỉ một phút.' },
+                { en: 'When the hare finally woke up, the tortoise was already crossing the finish line.', vi: 'Khi thỏ giật mình tỉnh dậy, rùa đã bước qua vạch đích mất rồi.' }
+            ],
+            quiz: { q: 'What is the main lesson of this story?', opts: ['Steady consistency beats overconfidence', 'Sleeping before races helps you win', 'Fast runners never lose'], ans: 0 }
+        },
+        {
+            id: 'st_wolf',
+            emoji: '🐺',
+            genre: 'Cổ tích',
+            level: 'A2',
+            readTime: '2 phút',
+            bg: 'linear-gradient(135deg,#475569,#94a3b8)',
+            title: 'The Boy Who Cried Wolf',
+            viTitle: 'Cậu Bé Chăn Cừu & Giá Trị Lòng Tin',
+            lines: [
+                { en: 'A young shepherd boy grew bored watching his village sheep on a quiet hillside.', vi: 'Một cậu bé chăn cừu thấy buồn chán khi trông đàn cừu của làng trên sườn đồi yên ắng.' },
+                { en: 'To entertain himself, he shouted "Wolf! Wolf!" as loudly as he could.', vi: 'Để tiêu khiển, cậu hét thật to "Sói! Có sói!" hết sức bình sinh.' },
+                { en: 'Kind villagers dropped their tools and sprinted up the hill, only to find him laughing.', vi: 'Dân làng tốt bụng bỏ cả nông cụ chạy lên đồi, chỉ để thấy cậu đang cười khoái chí.' },
+                { en: 'He played the exact same prank a second time, leaving everyone frustrated and annoyed.', vi: 'Cậu bày đúng trò đùa ấy thêm lần thứ hai khiến mọi người vừa bực bội vừa thất vọng.' },
+                { en: 'The next afternoon, a real gray wolf crept out of the forest toward the flock.', vi: 'Chiều hôm sau, một con sói xám thật sự lén lút từ rừng tiến về phía đàn cừu.' },
+                { en: 'Although the boy screamed for help, nobody believed a liar even when he told the truth.', vi: 'Dù cậu bé gào khóc cầu cứu, chẳng ai còn tin kẻ hay nói dối ngay cả khi cậu nói thật.' }
+            ],
+            quiz: { q: 'Why did the villagers ignore the boy the third time?', opts: ['They lost trust after his false alarms', 'They were too far away to hear', 'They liked the wolf'], ans: 0 }
+        },
+        {
+            id: 'st_ruby',
+            emoji: '💎',
+            genre: 'Trinh thám',
+            level: 'B1',
+            readTime: '3 phút',
+            bg: 'linear-gradient(135deg,#991b1b,#dc2626)',
+            title: 'The Missing Ruby at Midnight',
+            viTitle: 'Viên Hồng Ngọc Biến Mất Lúc Nửa Đêm',
+            lines: [
+                { en: 'During a stormy gala dinner, the lights flickered out for exactly twelve seconds.', vi: 'Giữa bữa tiệc tối trong đêm mưa bão, đèn bỗng vụt tắt đúng mười hai giây.' },
+                { en: 'When power returned, the museum’s crimson ruby had vanished from its glass case.', vi: 'Khi điện bật lại, viên hồng ngọc đỏ rực của bảo tàng đã biến mất khỏi tủ kính.' },
+                { en: 'Detective Minh noticed that the glass had not been smashed; someone had used a key.', vi: 'Thám tử Minh nhận ra tủ kính không hề bị đập vỡ; ai đó đã dùng chìa khóa mở.' },
+                { en: 'All three suspects claimed they had been standing near the balcony admiring the rain.', vi: 'Cả ba nghi phạm đều khai họ đứng gần ban công ngắm mưa lúc đó.' },
+                { en: 'Yet only the curator’s left shoe carried fine white chalk dust from the display pedestal.', vi: 'Nhưng chỉ có chiếc giày trái của người quản lý dính bụi phấn trắng từ bệ trưng bày.' },
+                { en: 'Confronted with the silent clue, he surrendered the ruby hidden inside his silk handkerchief.', vi: 'Đối mặt với manh mối không thể chối cãi, ông ta đành giao nộp viên ngọc giấu trong khăn lụa.' }
+            ],
+            quiz: { q: 'Which clue revealed the real culprit?', opts: ['White chalk dust on his left shoe', 'Broken glass on the floor', 'A loud alarm bell'], ans: 0 }
+        },
+        {
+            id: 'st_baker',
+            emoji: '🕵️',
+            genre: 'Trinh thám',
+            level: 'B2',
+            readTime: '3 phút',
+            bg: 'linear-gradient(135deg,#1e293b,#4f46e5)',
+            title: 'The Locked Study of Baker Street',
+            viTitle: 'Căn Phòng Khóa Kín Phố Baker',
+            lines: [
+                { en: 'A banker’s confidential ledger disappeared from a study bolted firmly from the inside.', vi: 'Cuốn sổ cái tuyệt mật của chủ ngân hàng biến mất khỏi phòng đọc chốt chặt từ bên trong.' },
+                { en: 'The police insisted the thief must have escaped through the narrow chimney.', vi: 'Cảnh sát khẳng định tên trộm chắc chắn đã tẩu thoát qua ống khói hẹp.' },
+                { en: 'Inspecting the fireplace, the investigator found untouched cobwebs spanning the entire flue.', vi: 'Kiểm tra lò sưởi, nhà điều tra thấy mạng nhện còn nguyên vẹn giăng kín miệng ống khói.' },
+                { en: 'Next, he examined the brass bolt and spotted a faint wax scratch along its underside.', vi: 'Tiếp đó, ông soi chốt đồng và phát hiện một vết sáp mờ chạy dọc mặt dưới.' },
+                { en: 'Using a thin thread looped under the door, the clerk had slid the bolt shut from outside.', vi: 'Dùng sợi chỉ mảnh luồn dưới khe cửa, viên thư ký đã kéo chốt khóa lại từ bên ngoài.' },
+                { en: 'Once the impossible is eliminated, whatever remains—however clever—must be the truth.', vi: 'Khi đã loại bỏ điều bất khả thi, thứ còn lại dù tinh vi đến đâu chắc chắn là sự thật.' }
+            ],
+            quiz: { q: 'How did the detective prove nobody used the chimney?', opts: ['The cobwebs inside were untouched', 'There was a fire burning', 'The chimney was sealed with brick'], ans: 0 }
+        },
+        {
+            id: 'st_hanoi_coffee',
+            emoji: '☕',
+            genre: 'Đời thường',
+            level: 'A2',
+            readTime: '2 phút',
+            bg: 'linear-gradient(135deg,#92400e,#d97706)',
+            title: 'Coffee at 7 AM in Hanoi',
+            viTitle: 'Ly Cà Phê 7 Giờ Sáng Ở Hà Nội',
+            lines: [
+                { en: 'Every Sunday morning, the old street corner smells of roasted coffee and warm baguettes.', vi: 'Mỗi sáng Chủ nhật, góc phố cũ lại thơm nức mùi cà phê rang và bánh mì nóng giòn.' },
+                { en: 'Locals sit on tiny plastic stools, chatting softly while motorbikes glide past.', vi: 'Người dân ngồi trên những chiếc ghế nhựa nhỏ, trò chuyện rôm rả khi xe máy lướt qua.' },
+                { en: 'An elderly vendor pours thick dark coffee slowly over sweet condensed milk.', vi: 'Bà chủ quán lớn tuổi rót chậm rãi dòng cà phê đen đậm lên lớp sữa đặc ngọt ngào.' },
+                { en: 'A tourist nearby smiles in surprise after taking his very first icy sip.', vi: 'Một du khách ngồi cạnh mỉm cười bất ngờ ngay sau ngụm cà phê đá đầu tiên.' },
+                { en: 'He asks how to say "delicious" in Vietnamese and repeats "rất ngon" proudly.', vi: 'Anh ấy hỏi cách nói "ngon" bằng tiếng Việt rồi tự hào lặp lại "rất ngon".' },
+                { en: 'Sometimes a simple morning cup connects strangers faster than any guidebook ever could.', vi: 'Đôi khi chỉ một ly cà phê sáng giản dị lại kết nối người lạ nhanh hơn mọi cuốn cẩm nang.' }
+            ],
+            quiz: { q: 'What surprised the tourist in the story?', opts: ['The rich taste of his first iced coffee', 'The cold winter snow', 'The silence of the city'], ans: 0 }
+        },
+        {
+            id: 'st_last_train',
+            emoji: '🚆',
+            genre: 'Đời thường',
+            level: 'B1',
+            readTime: '3 phút',
+            bg: 'linear-gradient(135deg,#1d4ed8,#3b82f6)',
+            title: 'The Last Train Home',
+            viTitle: 'Chuyến Tàu Cuối Về Nhà',
+            lines: [
+                { en: 'After an exhausting exam week, Linh sprinted onto the platform with thirty seconds to spare.', vi: 'Sau tuần thi kiệt sức, Linh chạy nước rút lên sân ga khi chỉ còn đúng ba mươi giây.' },
+                { en: 'The carriage was nearly empty except for a tired musician holding a worn violin case.', vi: 'Toa tàu gần như trống không, chỉ có một nhạc công mệt mỏi ôm hộp đàn violin sờn cũ.' },
+                { en: 'Outside the dark window, city lights blurred into ribbons of gold and emerald.', vi: 'Ngoài khung cửa kính tối đen, ánh đèn thành phố nhòe thành những dải vàng và lục bảo.' },
+                { en: 'Linh opened her notebook to review vocabulary, feeling overwhelmed by her goals.', vi: 'Linh mở sổ ôn từ vựng, lòng thoáng thấy choáng ngợp trước những mục tiêu lớn.' },
+                { en: 'The musician smiled and said every masterpiece starts with awkward daily scales.', vi: 'Người nhạc công mỉm cười bảo rằng mọi kiệt tác đều bắt đầu từ những nốt luyện ngón vụng về.' },
+                { en: 'By the time the train reached her station, her shoulders felt remarkably lighter.', vi: 'Khi tàu dừng ở ga của cô, đôi vai Linh bỗng thấy nhẹ nhõm đến lạ thường.' }
+            ],
+            quiz: { q: 'What encouragement did the musician give Linh?', opts: ['Every masterpiece starts with daily practice', 'She should stop studying at night', 'Music is easier than English'], ans: 0 }
+        },
+        {
+            id: 'st_europa',
+            emoji: '🛸',
+            genre: 'Khoa học VT',
+            level: 'B2',
+            readTime: '3 phút',
+            bg: 'linear-gradient(135deg,#0f172a,#0284c7)',
+            title: 'The Signal from Europa',
+            viTitle: 'Tín Hiệu Từ Mặt Trăng Europa',
+            lines: [
+                { en: 'At 3:14 AM, the deep-space antenna picked up a repeating pulse beneath Europa’s frozen crust.', vi: 'Lúc 3 giờ 14 phút sáng, ăng-ten không gian sâu thu được một nhịp sóng lặp lại dưới lớp băng Europa.' },
+                { en: 'At first, Dr. Elena dismissed the pattern as ordinary tidal friction from Jupiter.', vi: 'Ban đầu, Tiến sĩ Elena gạt đi và cho rằng đó chỉ là ma sát thủy triều từ Sao Mộc.' },
+                { en: 'Then her algorithm mapped the intervals: prime numbers—two, three, five, seven, eleven.', vi: 'Rồi thuật toán của cô giải mã khoảng cách nhịp: toàn là số nguyên tố—2, 3, 5, 7, 11.' },
+                { en: 'Nature rarely counts in primes, so the control room fell completely silent.', vi: 'Tự nhiên hiếm khi đếm theo số nguyên tố, khiến cả phòng điều khiển lặng phắc.' },
+                { en: 'Instead of panicking, the team transmitted the next prime number—thirteen—back into the dark.', vi: 'Thay vì hoảng loạn, cả nhóm phát trả số nguyên tố tiếp theo—13—vào màn đêm vũ trụ.' },
+                { en: 'Eighty minutes later, a bright, unmistakable "seventeen" echoed across their monitors.', vi: 'Tám mươi phút sau, một tín hiệu "17" rõ ràng vang lên trên mọi màn hình.' }
+            ],
+            quiz: { q: 'Why did the control room go silent?', opts: ['The pulse intervals formed prime numbers', 'The antenna lost power', 'Jupiter blocked the signal'], ans: 0 }
+        },
+        {
+            id: 'st_library',
+            emoji: '🌌',
+            genre: 'Khoa học VT',
+            level: 'B2',
+            readTime: '3 phút',
+            bg: 'linear-gradient(135deg,#581c87,#7c3aed)',
+            title: 'The Library of Forgotten Memories',
+            viTitle: 'Thư Viện Ký Ức Bị Lãng Quên',
+            lines: [
+                { en: 'In the year 2094, citizens could archive painful memories inside glowing crystal spheres.', vi: 'Năm 2094, người dân có thể cất giữ ký ức đau buồn vào những quả cầu pha lê phát sáng.' },
+                { en: 'Kai visited the midnight vault hoping to erase the memory of his failed startup.', vi: 'Kai ghé thăm hầm lưu trữ lúc nửa đêm với mong muốn xóa sạch ký ức lần khởi nghiệp thất bại.' },
+                { en: 'The archivist warned him that removing a failure also erases every lesson attached to it.', vi: 'Người thủ thư cảnh báo rằng xóa bỏ một thất bại cũng sẽ xóa luôn mọi bài học đi kèm.' },
+                { en: 'Before sealing the crystal, Kai replayed the memory one final time on the glass screen.', vi: 'Trước khi niêm phong quả cầu, Kai phát lại ký ức đó lần cuối trên màn hình thủy tinh.' },
+                { en: 'Watching calmly, he noticed not only his mistakes, but also how fiercely his friends stood by him.', vi: 'Nhìn lại thật bình tĩnh, anh thấy không chỉ sai lầm mà cả cách bạn bè đã sát cánh bên mình.' },
+                { en: 'Kai walked out empty-handed, choosing to keep his scars as a compass for what comes next.', vi: 'Kai bước ra tay không, chọn giữ lại những vết sẹo làm la bàn cho chặng đường phía trước.' }
+            ],
+            quiz: { q: 'Why did Kai decide to keep his memory?', opts: ['It held valuable lessons and true friendship', 'The vault was closed', 'The archive fee was too high'], ans: 0 }
+        },
+        {
+            id: 'st_bamboo',
+            emoji: '🎋',
+            genre: 'Truyền cảm hứng',
+            level: 'B1',
+            readTime: '2 phút',
+            bg: 'linear-gradient(135deg,#15803d,#22c55e)',
+            title: 'The Bamboo Tree’s Five Years',
+            viTitle: 'Năm Năm Thầm Lặng Của Cây Tre',
+            lines: [
+                { en: 'A farmer planted a rare bamboo seed and watered the bare soil every morning.', vi: 'Người nông dân gieo một hạt giống tre quý và tưới nước cho mảnh đất trống mỗi sáng.' },
+                { en: 'Year one passed, then year two, three, and four—yet not even a tiny green shoot appeared.', vi: 'Năm thứ nhất qua đi, rồi năm hai, năm ba, năm bốn—vẫn chẳng thấy nổi một mầm xanh nhỏ.' },
+                { en: 'Neighbors teased him for wasting precious time on dirt that looked completely lifeless.', vi: 'Hàng xóm trêu chọc ông phí hoài thời gian quý báu vào mảnh đất trông như vô hồn.' },
+                { en: 'Then, in the fifth spring, the bamboo suddenly shot up twenty meters in just six weeks.', vi: 'Thế rồi vào mùa xuân thứ năm, cây tre bất ngờ vút cao hai mươi mét chỉ trong sáu tuần.' },
+                { en: 'Did it grow twenty meters in six weeks, or in five years of invisible root building?', vi: 'Nó cao hai mươi mét trong sáu tuần, hay nhờ suốt năm năm âm thầm nuôi bộ rễ sâu?' },
+                { en: 'Learning a language works the exact same way: invisible daily roots fuel sudden fluency.', vi: 'Học ngoại ngữ cũng hệt như vậy: bộ rễ luyện tập thầm lặng mỗi ngày nuôi dưỡng sự trôi chảy bứt phá.' }
+            ],
+            quiz: { q: 'What was happening during the first four years?', opts: ['The bamboo was growing deep underground roots', 'The seed was dead', 'The farmer forgot to water it'], ans: 0 }
+        },
+        {
+            id: 'st_pot',
+            emoji: '🏺',
+            genre: 'Truyền cảm hứng',
+            level: 'A2',
+            readTime: '2 phút',
+            bg: 'linear-gradient(135deg,#0f766e,#06b6d4)',
+            title: 'The Cracked Water Pot',
+            viTitle: 'Chiếc Bình Nứt & Những Bông Hoa Ven Đường',
+            lines: [
+                { en: 'A water bearer carried two large clay pots hanging from a wooden pole across his shoulders.', vi: 'Người gánh nước mang hai chiếc bình đất sét lớn treo hai đầu đòn gánh trên vai.' },
+                { en: 'One pot was flawless, while the other had a thin crack and leaked half its water daily.', vi: 'Một chiếc bình hoàn hảo, còn chiếc kia có vết nứt mảnh nên ngày nào cũng rò mất nửa bình nước.' },
+                { en: 'After two years, the cracked pot apologized in shame for being imperfect.', vi: 'Sau hai năm, chiếc bình nứt xấu hổ xin lỗi vì sự khiếm khuyết của mình.' },
+                { en: 'The bearer smiled warmly and asked it to look down at the wildflowers along its side of the path.', vi: 'Người gánh nước mỉm cười hiền hậu và bảo nó nhìn xuống dải hoa dại dọc bên đường của nó.' },
+                { en: 'Knowing about the flaw, he had planted flower seeds there, and the pot watered them every day.', vi: 'Biết rõ vết nứt ấy, ông đã gieo hạt hoa dọc lối đó và chiếc bình đã tưới mát chúng mỗi ngày.' },
+                { en: 'Our weaknesses often become unexpected gifts when placed in the right hands.', vi: 'Điểm yếu của ta thường hóa thành món quà bất ngờ khi được đặt đúng chỗ.' }
+            ],
+            quiz: { q: 'How did the water bearer turn the crack into a strength?', opts: ['He planted flower seeds along that side of the path', 'He threw the cracked pot away', 'He filled it with sand'], ans: 0 }
+        }
+    ];
+
+    let v46ActiveCartoonFilter = 'all';
+    let v46ActiveStoryFilter = 'all';
+
+    function esc46(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderV46Cartoons() {
+        const grid = document.getElementById('v46CartoonsGrid');
+        if (!grid) return;
+        const list = V46_CARTOONS.filter(c => v46ActiveCartoonFilter === 'all' || c.filterLv === v46ActiveCartoonFilter);
+        grid.innerHTML = list.map(c => {
+            const idx = V46_CARTOONS.indexOf(c);
+            return `
+                <button type="button" class="v46-item-card" onclick="v46OpenCartoon(${idx})">
+                    <div class="v46-poster" style="background:${c.color};">
+                        <span class="v46-poster-emoji">${c.emoji}</span>
+                        <span class="v46-poster-lv">${c.level}</span>
+                    </div>
+                    <div class="v46-meta">
+                        <div class="v46-title">${esc46(c.title)}</div>
+                        <div class="v46-sub">${esc46(c.viTitle)}</div>
+                        <div class="v46-tags">
+                            <span class="v46-tag">🎬 ${c.duration}</span>
+                            <span class="v46-tag">🎧 Song ngữ</span>
+                            <span class="v46-tag">6 chế độ</span>
+                        </div>
+                    </div>
+                </button>`;
+        }).join('');
+    }
+
+    function renderV46Stories() {
+        const grid = document.getElementById('v46StoriesGrid');
+        if (!grid) return;
+        const list = V46_STORIES.filter(s => v46ActiveStoryFilter === 'all' || s.genre === v46ActiveStoryFilter);
+        grid.innerHTML = list.map(s => {
+            const idx = V46_STORIES.indexOf(s);
+            return `
+                <button type="button" class="v46-item-card" onclick="v46OpenStory(${idx})">
+                    <div class="v46-poster" style="background:${s.bg};">
+                        <span class="v46-poster-emoji">${s.emoji}</span>
+                        <span class="v46-poster-lv">${s.level}</span>
+                    </div>
+                    <div class="v46-meta">
+                        <div class="v46-title">${esc46(s.title)}</div>
+                        <div class="v46-sub">${esc46(s.viTitle)}</div>
+                        <div class="v46-tags">
+                            <span class="v46-tag">${esc46(s.genre)}</span>
+                            <span class="v46-tag">⏱ ${esc46(s.readTime)}</span>
+                            <span class="v46-tag">🎧 Audio + Quiz</span>
+                        </div>
+                    </div>
+                </button>`;
+        }).join('');
+    }
+
+    window.v46FilterCartoons = function (lv) {
+        v46ActiveCartoonFilter = lv;
+        document.querySelectorAll('[data-v46-cf]').forEach(b => {
+            b.classList.toggle('btn-jade', b.dataset.v46Cf === lv);
+        });
+        renderV46Cartoons();
+    };
+
+    window.v46FilterStories = function (genre) {
+        v46ActiveStoryFilter = genre;
+        document.querySelectorAll('[data-v46-sf]').forEach(b => {
+            b.classList.toggle('btn-jade', b.dataset.v46Sf === genre);
+        });
+        renderV46Stories();
+    };
+
+    function seedV46CartoonsToStore() {
+        try {
+            const raw = (typeof lsGet === 'function') ? lsGet('v39_custom_videos_v1', '[]') : (localStorage.getItem('v39_custom_videos_v1') || '[]');
+            const curV = JSON.parse(raw || '[]');
+            const ids = new Set(curV.map(x => x.id));
+            let changed = false;
+            V46_CARTOONS.forEach(c => {
+                if (!ids.has(c.id)) { curV.push(c); ids.add(c.id); changed = true; }
+            });
+            if (changed) {
+                if (typeof lsSet === 'function') lsSet('v39_custom_videos_v1', JSON.stringify(curV));
+                else localStorage.setItem('v39_custom_videos_v1', JSON.stringify(curV));
+            }
+        } catch (e) {}
+    }
+
+    window.v46OpenCartoon = function (idx) {
+        const c = V46_CARTOONS[idx];
+        if (!c) return;
+        seedV46CartoonsToStore();
+        if (typeof window.v39OpenVideoModeSheet === 'function') {
+            window.v39OpenVideoModeSheet(c.id);
+        } else if (typeof window.v39StartVideoSession === 'function') {
+            window.v39StartVideoSession('sub', 'medium');
+        }
+    };
+
+    window.v46OpenStory = function (idx) {
+        const s = V46_STORIES[idx];
+        if (!s) return;
+        const modal = document.getElementById('v40ReaderModal');
+        const titleEl = document.getElementById('v40ReaderTitle');
+        const metaEl = document.getElementById('v40ReaderMeta');
+        const bodyEl = document.getElementById('v40ReaderBody');
+        if (!modal || !bodyEl) return;
+
+        if (titleEl) titleEl.textContent = s.title;
+        if (metaEl) metaEl.textContent = `📖 ${s.genre} • ${s.level} • ${s.readTime} • ${s.viTitle}`;
+
+        const linesHtml = s.lines.map((ln, i) => `
+            <div class="v39-sub-line" style="padding:12px;margin-bottom:8px;border-radius:12px;border:1px solid var(--border,rgba(148,163,184,0.22));background:var(--bg-soft,rgba(15,23,42,0.04));">
+                <div class="row-between" style="gap:8px;align-items:flex-start;">
+                    <div style="font-size:15px;font-weight:700;line-height:1.55;flex:1;">${esc46(ln.en)}</div>
+                    <button type="button" class="btn btn-xs" style="flex-shrink:0;" onclick="if(typeof speakText==='function')speakText(${JSON.stringify(ln.en)})">🔊</button>
+                </div>
+                <div class="muted-xs" style="font-size:13px;margin-top:6px;line-height:1.5;">${esc46(ln.vi)}</div>
+            </div>`).join('');
+
+        const quizHtml = s.quiz ? `
+            <div class="card stack-sm" style="margin-top:12px;padding:12px;">
+                <div style="font-size:13px;font-weight:800;">🎯 Mini Quiz Kiểm Tra Đọc Hiểu</div>
+                <div style="font-size:13px;font-weight:600;">${esc46(s.quiz.q)}</div>
+                <div class="stack-xs">
+                    ${s.quiz.opts.map((opt, oi) => `
+                        <button type="button" class="btn btn-sm" style="justify-content:flex-start;text-align:left;"
+                            onclick="v46CheckStoryQuiz(this, ${oi === s.quiz.ans})">${String.fromCharCode(65 + oi)}. ${esc46(opt)}</button>
+                    `).join('')}
+                </div>
+            </div>` : '';
+
+        bodyEl.innerHTML = `
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-xs btn-jade" onclick="v46ReadWholeStory(${idx})">▶ Đọc cả truyện (Audio)</button>
+                <button type="button" class="btn btn-xs" onclick="try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}">⏹ Dừng đọc</button>
+            </div>
+            ${linesHtml}
+            ${quizHtml}`;
+
+        modal.classList.remove('hidden');
+        bodyEl.scrollTop = 0;
+    };
+
+    window.v46CheckStoryQuiz = function (btn, isRight) {
+        if (isRight) {
+            btn.classList.add('btn-jade');
+            if (typeof toast === 'function') toast('🎉 Chính xác! +15 EXP đọc truyện song ngữ!', 'jade');
+            if (typeof addExp === 'function') try { addExp(15); } catch (e) {}
+        } else {
+            btn.style.borderColor = '#ef4444';
+            if (typeof toast === 'function') toast('Chưa đúng rồi — đọc lại đoạn trên và thử lại nhé!', 'gold');
+        }
+    };
+
+    window.v46ReadWholeStory = function (idx) {
+        const s = V46_STORIES[idx];
+        if (!s) return;
+        const fullText = s.lines.map(l => l.en).join(' ');
+        if (typeof speakText === 'function') {
+            speakText(fullText);
+        } else if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(fullText);
+            u.lang = 'en-US';
+            u.rate = 0.94;
+            window.speechSynthesis.speak(u);
+        }
+        if (typeof toast === 'function') toast(`🎧 Đang đọc "${s.title}"...`, 'jade');
+    };
+
+    // Also register cartoons into v39Videos on load so Video YT tab automatically includes them too!
+    function bootV46() {
+        seedV46CartoonsToStore();
+        if (typeof window.v39RenderVideoList === 'function') {
+            try { window.v39RenderVideoList(); } catch (e) {}
+        }
+        renderV46Cartoons();
+        renderV46Stories();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(bootV46, 220));
+    } else {
+        setTimeout(bootV46, 220);
+    }
+})();
+</script>
+
+
+<script id="v47EmmaAndNovelsEngine">
+(function () {
+    // =========================================================================
+    // PART A: FAST NATURAL VOICE + SMART NON-REPEATING CONVERSATIONAL EMMA
+    // =========================================================================
+    const V47_SPEEDS = [0.9, 1.05, 1.15, 1.3];
+    let v47SpeedIdx = 2; // default 1.15x crisp natural pace
+    let v47LastReplyKey = '';
+    let v47TurnCounter = 0;
+
+    window.v47GetSpeechRate = function () { return V47_SPEEDS[v47SpeedIdx] || 1.15; };
+
+    window.v47CycleEmmaSpeed = function () {
+        v47SpeedIdx = (v47SpeedIdx + 1) % V47_SPEEDS.length;
+        const rate = V47_SPEEDS[v47SpeedIdx];
+        const btn = document.getElementById('v47EmmaSpeedBtn');
+        if (btn) btn.textContent = `⚡ ${rate}×`;
+        if (typeof toast === 'function') toast(`🔊 Tốc độ giọng Emma: ${rate}×`, 'jade');
+    };
+
+    window.v47SpeakFast = function (text) {
+        if (!text) return;
+        try {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const u = new SpeechSynthesisUtterance(String(text));
+                u.lang = 'en-US';
+                u.rate = window.v47GetSpeechRate();
+                u.pitch = 1.02;
+                const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+                const pref = voices.find(v => /Samantha|Google US English|Karen|Daniel|en-US/i.test(v.name || '') && /^en/i.test(v.lang || ''))
+                    || voices.find(v => /^en/i.test(v.lang || ''));
+                if (pref) u.voice = pref;
+                window.speechSynthesis.speak(u);
+                return;
+            }
+        } catch (e) {}
+        if (typeof speakSentenceNative === 'function') speakSentenceNative(text, false);
+    };
+
+    function pickNonRepeating(pool, tag) {
+        for (let i = 0; i < pool.length; i++) {
+            const idx = (v47TurnCounter + i) % pool.length;
+            const key = tag + '_' + idx;
+            if (key !== v47LastReplyKey) {
+                v47LastReplyKey = key;
+                v47TurnCounter++;
+                return pool[idx];
+            }
+        }
+        v47TurnCounter++;
+        return pool[0];
+    }
+
+    window.v47GenerateSmartEmmaReply = function (rawText, history) {
+        const text = String(rawText || '').trim();
+        const low = text.toLowerCase();
+        const words = text.split(/\s+/).filter(Boolean);
+
+        // 1. Affection / playful / compliments ("I love you", "miss you", "cute", "thanks")
+        if (/\b(love you|i love|miss you|cute|marry|handsome|beautiful|sweet|crush)\b/.test(low)) {
+            return pickNonRepeating([
+                {
+                    en: "Haha, thank you! You just made my day. In casual English, you can also say 'Appreciate you!' or 'You're the best!' — so what topic do you want to practice next?",
+                    vi: "Haha, cảm ơn bạn nhé! Nghe vui quá. Trong giao tiếp tự nhiên, bạn cũng có thể nói 'Appreciate you!' hoặc 'You're the best!' — mình luyện chủ đề nào tiếp nhỉ?"
+                },
+                {
+                    en: "Aww, that's super sweet of you! By the way, 'I'm really fond of...' is a great phrase for talking about things or people you like. What's something else you love doing?",
+                    vi: "Dễ thương quá! Nhân tiện, cụm 'I'm really fond of...' dùng để nói thích điều gì đó rất tự nhiên. Bạn còn thích làm gì vào thời gian rảnh nữa?"
+                }
+            ], 'love');
+        }
+
+        // 2. Greetings / checking in
+        if (/^(hi|hello|hey|good morning|good evening|chào|xin chào|yo|sup)\b/.test(low)) {
+            return pickNonRepeating([
+                {
+                    en: "Hey there! Great to see you. How's your energy today—ready for a quick 2-minute chat or some IELTS speaking practice?",
+                    vi: "Chào bạn! Rất vui được gặp lại. Hôm nay năng lượng bạn thế nào—muốn tán gẫu nhanh 2 phút hay luyện nói IELTS nào?"
+                },
+                {
+                    en: "Hello! Welcome back. Tell me one interesting thing that happened to you today, even if it's tiny.",
+                    vi: "Xin chào! Kể mình nghe một điều thú vị xảy ra với bạn hôm nay đi, dù là chuyện nhỏ thôi."
+                }
+            ], 'greet');
+        }
+
+        // 3. Home / house / family / room
+        if (/\b(home|house|hometown|family|room|bedroom|apartment|nhà)\b/.test(low)) {
+            return pickNonRepeating([
+                {
+                    en: "Home is the best place to recharge! Do you live in a quiet neighborhood or a busy city area? Try answering in one full sentence.",
+                    vi: "Nhà đúng là nơi nạp lại năng lượng tuyệt nhất! Bạn đang sống ở khu yên tĩnh hay thành phố nhộn nhịp? Thử trả lời bằng một câu đầy đủ xem nào."
+                },
+                {
+                    en: "Nice! Speaking of home, if an examiner asks 'What do you like most about your home?', you could say 'I love how cozy and peaceful it feels after a long day.' What's your favorite spot at home?",
+                    vi: "Hay đấy! Nếu giám khảo hỏi bạn thích điều gì nhất ở nhà mình, bạn có thể nói 'I love how cozy and peaceful it feels...'. Góc yêu thích nhất ở nhà bạn là đâu?"
+                }
+            ], 'home');
+        }
+
+        // 4. Tired / sleepy / stressed / bored
+        if (/\b(tired|sleepy|bored|stressed|exhausted|sad|mệt|buồn|chán)\b/.test(low)) {
+            return pickNonRepeating([
+                {
+                    en: "I hear you—sounds like you've had a long day. Take a slow breath! In Band 7.5 English, you can say 'I'm completely drained today.' What's been keeping you so busy?",
+                    vi: "Mình hiểu mà—nghe có vẻ bạn vừa trải qua một ngày dài. Trong tiếng Anh Band 7.5, bạn có thể nói 'I'm completely drained today' (kiệt sức hoàn toàn). Hôm nay bạn bận việc gì thế?"
+                },
+                {
+                    en: "Totally fair! When I feel worn out, a short break or a fun cartoon helps a lot. Do you usually unwind with music, games, or reading novels?",
+                    vi: "Bình thường thôi! Lúc mệt rã rời thì nghỉ một chút hoặc xem hoạt hình rất dễ chịu. Bạn thường xả stress bằng nhạc, game hay đọc truyện?"
+                }
+            ], 'tired');
+        }
+
+        // 5. Study / IELTS / Work / Tech / Code / AI
+        if (/\b(study|ielts|english|exam|work|job|code|ai|tech|university|school|học)\b/.test(low)) {
+            return pickNonRepeating([
+                {
+                    en: "Love that focus! Which skill feels trickiest right now—thinking fast when speaking, catching fast listening audio, or building natural vocabulary?",
+                    vi: "Thích tinh thần tập trung này! Kỹ năng nào bạn thấy khó nhằn nhất hiện tại—phản xạ nói nhanh, nghe bắt tốc độ hay mở rộng từ vựng tự nhiên?"
+                },
+                {
+                    en: "That's a strong goal. A great phrase to describe steady progress is 'pay off in the long run'. What's your target deadline or milestone?",
+                    vi: "Mục tiêu rất rõ ràng! Cụm từ hay để nói về thành quả bền bỉ là 'pay off in the long run' (đem lại kết quả xứng đáng về lâu dài). Mốc mục tiêu của bạn là khi nào?"
+                }
+            ], 'study');
+        }
+
+        // 6. Novels / Manhua / Cartoons / Movies / Games
+        if (/\b(novel|manga|manhua|manhwa|anime|cartoon|movie|film|game|story|truyện|phim)\b/.test(low)) {
+            return pickNonRepeating([
+                {
+                    en: "Oh, awesome taste! Reading stories or watching animations in English is one of the fastest ways to absorb real idioms. Who is your favorite character and why?",
+                    vi: "Gu cực chất! Đọc truyện hoặc xem hoạt hình bằng tiếng Anh là cách ngấm thành ngữ cực nhanh. Nhân vật bạn thích nhất là ai và vì sao?"
+                },
+                {
+                    en: "I'm a big fan of epic stories too! Try describing the plot in two sentences using 'At first...' and 'However, everything changes when...'.",
+                    vi: "Mình cũng mê mấy bộ truyện kịch tính lắm! Thử tóm tắt cốt truyện trong hai câu dùng 'At first...' và 'However, everything changes when...' xem sao."
+                }
+            ], 'story');
+        }
+
+        // 7. Questions asked by the user
+        if (text.endsWith('?') || /^(what|why|how|where|when|who|can you|do you|are you)\b/.test(low)) {
+            return pickNonRepeating([
+                {
+                    en: "Great question! Honestly, the fastest way is short daily speaking turns like right now—no pressure, just real sentences. How does that sound to you?",
+                    vi: "Câu hỏi hay đấy! Thật ra cách nhanh nhất chính là luyện nói từng đoạn ngắn mỗi ngày như lúc này—không áp lực, chỉ cần nói câu thật tự nhiên. Bạn thấy sao?"
+                },
+                {
+                    en: "Good one! Let's flip it to practice your speaking too: if someone asked you that exact question, how would you answer in 1–2 sentences?",
+                    vi: "Hỏi hay lắm! Mình đảo ngược lại để bạn luyện phản xạ luôn nhé: nếu có người hỏi bạn đúng câu đó, bạn sẽ trả lời trong 1–2 câu thế nào?"
+                }
+            ], 'question');
+        }
+
+        // 8. Very short 1–2 word answers
+        if (words.length <= 2) {
+            return pickNonRepeating([
+                {
+                    en: `Got it—"${text}"! Let's stretch that into a natural sentence: try starting with "Actually, I really enjoy..." or "Right now, I'm thinking about...". Go ahead!`,
+                    vi: `Hiểu rồi—"${text}"! Giờ thử kéo dài thành một câu tự nhiên bằng cách mở đầu với "Actually, I really enjoy..." hoặc "Right now, I'm thinking about..." nhé!`
+                },
+                {
+                    en: `Short and punchy! If you were explaining "${text}" to a foreign friend, what's one extra detail you would share?`,
+                    vi: `Ngắn gọn súc tích! Nếu bạn đang kể về "${text}" cho một người bạn nước ngoài, bạn sẽ thêm chi tiết thú vị nào nữa?`
+                },
+                {
+                    en: `Interesting choice! Why did "${text}" pop into your head first? Give me a quick reason using "because".`,
+                    vi: `Lựa chọn thú vị đấy! Sao "${text}" lại nảy ra trong đầu bạn đầu tiên? Cho mình một lý do nhanh có dùng "because" nhé.`
+                }
+            ], 'short');
+        }
+
+        // 9. Longer conversational sentences — give varied natural feedback & follow-up
+        return pickNonRepeating([
+            {
+                en: `That came across really clearly! To sound even smoother, you could weave in a connector like "on top of that" or "what really stands out is...". What happens next in your story?`,
+                vi: `Câu của bạn truyền đạt rất rõ ràng! Để nghe mượt như người bản xứ hơn, bạn có thể chèn thêm "on top of that" (hơn thế nữa) hoặc "what really stands out is...". Tiếp theo thế nào kể mình nghe nhé?`
+            },
+            {
+                en: `Nice sentence! I like how direct your expression is. If you wanted to give a specific example to back that up, what would you say?`,
+                vi: `Câu hay đấy! Mình thích cách diễn đạt thẳng thắn của bạn. Nếu cần đưa ra một ví dụ cụ thể để làm rõ ý đó, bạn sẽ nói sao?`
+            },
+            {
+                en: `Well said! Your meaning is 100% clear. Quick challenge: can you rephrase that same idea using a slightly more vivid verb or adjective?`,
+                vi: `Nói chuẩn lắm! Ý nghĩa rõ ràng 100%. Thử thách nhanh: bạn diễn đạt lại đúng ý đó bằng một động từ hoặc tính từ sinh động hơn được không?`
+            },
+            {
+                en: `That makes total sense! Let's keep the conversation rolling—how do you think most people in Vietnam feel about this?`,
+                vi: `Rất hợp lý! Mình tiếp mạch trò chuyện nhé—bạn nghĩ đa số mọi người ở Việt Nam cảm nhận thế nào về điều này?`
+            }
+        ], 'general');
+    };
+
+    // =========================================================================
+    // PART B: KHO TRUYỆN CHỮ TIÊN HIỆP & MANHUA / MANHWA SONG NGỮ
+    // =========================================================================
+    const V47_NOVELS = [
+        {
+            id: 'nv_demonic_emperor',
+            type: 'Tiên Hiệp',
+            isComic: false,
+            emoji: '👑',
+            level: 'B1–B2',
+            bg: 'linear-gradient(135deg,#7f1d1d,#b91c1c,#f59e0b)',
+            title: 'Demonic Emperor (Đại Quản Gia Là Ma Hoàng)',
+            viTitle: 'Trác Phàm • Trùng Sinh Làm Quản Gia Lạc Gia',
+            chapters: [
+                {
+                    name: 'Ch. 1: Rebirth of the Demonic Emperor',
+                    viName: 'Chương 1: Ma Hoàng Trùng Sinh',
+                    vocab: [
+                        { word: 'sovereign', ipa: '/ˈsɒv.rɪn/', meaning: 'Bậc quân vương, đế tôn', example: 'The Demonic Sovereign refused to bow to any sect.' },
+                        { word: 'ambush', ipa: '/ˈæm.bʊʃ/', meaning: 'Phục kích', example: 'Seven emperors staged a deadly ambush at dawn.' },
+                        { word: 'unyielding', ipa: '/ʌnˈjiːl.dɪŋ/', meaning: 'Bất khuất, không khuất phục', example: 'Zhuo Fan kept an unyielding will even in a mortal body.' },
+                        { word: 'ruthless', ipa: '/ˈruːθ.ləs/', meaning: 'Tàn nhẫn, quyết đoán tuyệt đối', example: 'In the cultivation world, ruthless strategy beats blind strength.' }
+                    ],
+                    lines: [
+                        { en: 'Betrayed by his closest disciple and surrounded by seven great emperors, the Demonic Sovereign Zhuo Yifan shattered his own cultivation rather than surrender the sacred scroll.', vi: 'Bị đệ tử thân tín phản bội và bảy đại đế vây công, Ma Hoàng Trác Nhất Phàm tự hủy tu vi chứ nhất quyết không giao bí tịch.' },
+                        { en: 'When his eyes snapped open again, the roaring inferno had vanished—replaced by the cold floorboards of a modest estate in the mortal realm.', vi: 'Khi đôi mắt hắn bật mở trở lại, biển lửa gào thét đã biến mất—thay vào đó là nền gạch lạnh lẽo của một gia tộc nhỏ ở phàm giới.' },
+                        { en: 'His soul had merged with a battered servant named Zhuo Fan, bound by a mysterious heart-demon oath to protect the declining Luo Clan.', vi: 'Linh hồn hắn đã dung hợp vào tên gia đinh trọng thương Trác Phàm, bị trói buộc bởi một tâm ma thề phải bảo vệ Lạc gia đang suy tàn.' },
+                        { en: 'A chilling smirk curved across his lips: "A weak body means nothing when you possess an emperor’s schemes and three thousand years of ruthless wisdom."', vi: 'Một nụ cười lạnh lẽo thoáng hiện trên khóe môi hắn: "Thân xác yếu ớt chẳng là gì khi trong tay ta có mưu lược Đế tôn và ba nghìn năm trí tuệ tàn nhẫn."' },
+                        { en: 'Before sunset, the arrogant young masters who mocked the Luo Clan would learn that awakening a fallen sovereign was their gravest mistake.', vi: 'Trước khi mặt trời lặn, đám công tử ngạo mạn từng khinh thường Lạc gia sẽ phải hiểu rằng đánh thức một Ma Hoàng sa cơ là sai lầm chí mạng nhất đời chúng.' }
+                    ]
+                },
+                {
+                    name: 'Ch. 2: The Butler’s Vow to the Luo Clan',
+                    viName: 'Chương 2: Lời Thề Đại Quản Gia Lạc Gia',
+                    vocab: [
+                        { word: 'leverage', ipa: '/ˈlev.ər.ɪdʒ/', meaning: 'Đòn bẩy, lợi thế mặc cả', example: 'Information is the sharpest leverage in a clan war.' },
+                        { word: 'scheming', ipa: '/ˈskiː.mɪŋ/', meaning: 'Đầy mưu mô, tính toán sâu xa', example: 'Behind his polite butler smile lay a scheming mind.' },
+                        { word: 'meridian', ipa: '/məˈrɪd.i.ən/', meaning: 'Kinh mạch', example: 'He refined his blocked meridians with ancient demonic arts.' },
+                        { word: 'faction', ipa: '/ˈfæk.ʃən/', meaning: 'Phe phái, thế lực', example: 'Rival factions underestimated the small Luo estate.' }
+                    ],
+                    lines: [
+                        { en: 'Luo Yunshang watched in disbelief as her once-timid servant stood calmly before a dozen armed mercenaries without blinking.', vi: 'Lạc Vân Thường sững sờ nhìn tên gia đinh vốn rụt rè nay đứng điềm nhiên trước hàng chục sát thủ vũ trang mà không chớp mắt.' },
+                        { en: '"If you want the Luo Clan to survive this storm," Zhuo Fan said quietly, "hand me full authority as Chief Butler and never question my methods."', vi: '"Nếu tiểu thư muốn Lạc gia sống sót qua cơn bão này," Trác Phàm trầm giọng nói, "hãy giao toàn quyền Đại Quản Gia cho ta và đừng bao giờ chất vấn thủ đoạn của ta."' },
+                        { en: 'He did not rely on brute force; instead, he turned two rival factions against each other using a single forged letter and razor-sharp leverage.', vi: 'Hắn không dựa vào vũ lực thô bạo; trái lại, hắn khiến hai thế lực thù địch tự cắn xé nhau chỉ bằng một bức mật thư giả và đòn bẩy sắc bén.' },
+                        { en: 'By midnight, while the enemies bled in the courtyard, Zhuo Fan sat peacefully refining his meridians beneath the pale moonlight.', vi: 'Đến nửa đêm, khi kẻ địch đổ máu ngoài sân viện, Trác Phàm vẫn ung dung ngồi đả thông kinh mạch dưới ánh trăng nhạt.' },
+                        { en: '"Mercy is a luxury for the strong," he murmured. "First, I will build an empire from these ashes; then, I will settle my debt with the heavens."', vi: '"Lòng nhân từ là thứ xa xỉ chỉ dành cho kẻ mạnh," hắn khẽ lẩm bẩm. "Trước tiên ta sẽ dựng nên đế chế từ đống tro tàn này; sau đó mới tính sổ với cửu thiên."' }
+                    ]
+                },
+                {
+                    name: 'Ch. 3: Outsmarting the Aristocrats',
+                    viName: 'Chương 3: Đấu Trí Với Thất Thế Gia',
+                    vocab: [
+                        { word: 'arrogance', ipa: '/ˈær.ə.ɡəns/', meaning: 'Sự ngạo mạn', example: 'Their arrogance blinded them to the trap.' },
+                        { word: 'negotiation', ipa: '/nɪˌɡəʊ.ʃiˈeɪ.ʃən/', meaning: 'Cuộc đàm phán', example: 'Every word in the negotiation was a calculated move.' },
+                        { word: 'outmaneuver', ipa: '/ˌaʊt.məˈnuː.vər/', meaning: 'Đánh bại bằng mưu kế cao tay hơn', example: 'Zhuo Fan outmaneuvered the grand elder effortlessly.' }
+                    ],
+                    lines: [
+                        { en: 'Inside the grand banquet hall, the seven noble houses expected the young butler to kneel and beg for protection.', vi: 'Trong đại sảnh yến tiệc, bảy đại thế gia đinh ninh tên đại quản gia trẻ tuổi sẽ quỳ xuống cầu xin che chở.' },
+                        { en: 'Instead, Zhuo Fan poured himself a cup of tea, smiling gently as he laid their secret trade violations directly onto the table.', vi: 'Trái lại, Trác Phàm tự rót cho mình chén trà, mỉm cười nhẹ nhàng rồi đặt thẳng bằng chứng giao dịch mờ ám của họ lên bàn.' },
+                        { en: 'Within ten minutes, arrogance melted into cold sweat; the hunter had become the prey in his own negotiation.', vi: 'Chỉ trong mười phút, vẻ ngạo mạn tan thành mồ hôi lạnh; kẻ đi săn đã hóa thành con mồi ngay trên bàn đàm phán của chính mình.' },
+                        { en: 'He walked out with three vital resource mines and a silent reputation that shook the entire Tianyu Empire.', vi: 'Hắn bước ra với ba mỏ tài nguyên trọng yếu cùng danh tiếng ngầm khiến cả Thiên Vũ đế quốc phải chấn động.' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'nv_herding_gods',
+            type: 'Tiên Hiệp',
+            isComic: false,
+            emoji: '🐂',
+            level: 'B1–B2',
+            bg: 'linear-gradient(135deg,#065f46,#0d9488,#eab308)',
+            title: 'Tales of Herding Gods (Mục Thần Ký)',
+            viTitle: 'Tần Mục • Tàn Lão Thôn & Đại Khư Thần Bí',
+            chapters: [
+                {
+                    name: 'Ch. 1: The Boy Raised by Nine Elders',
+                    viName: 'Chương 1: Thiếu Niên Của Tàn Lão Thôn',
+                    vocab: [
+                        { word: 'ruins', ipa: '/ˈruː.ɪnz/', meaning: 'Phế tích, vùng đất hoang tàn', example: 'Darkness swallows the Great Ruins every dusk.' },
+                        { word: 'eccentric', ipa: '/ɪkˈsen.trɪk/', meaning: 'Kỳ dị, lập dị nhưng tài hoa', example: 'Nine eccentric elders raised Qin Mu like their own grandson.' },
+                        { word: 'forbid', ipa: '/fəˈbɪd/', meaning: 'Cấm đoán', example: 'Granny Si strictly forbade him from stepping into the dark.' },
+                        { word: 'craftsmanship', ipa: '/ˈkrɑːfts.mən.ʃɪp/', meaning: 'Tay nghề bậc thầy', example: 'Every elder passed down peerless craftsmanship.' }
+                    ],
+                    lines: [
+                        { en: 'Deep inside the perilous Great Ruins, where sunlight died early and ancient stone statues whispered in the dark, stood a tiny hamlet called Disabled Elderly Village.', vi: 'Sâu trong vùng Đại Khư hiểm ác, nơi ánh nắng tắt sớm và những tượng đá cổ thì thầm trong bóng tối, có một ngôi làng nhỏ mang tên Tàn Lão Thôn.' },
+                        { en: 'Here, an orphan named Qin Mu was raised by nine eccentric elders—a blind spearman, a mute blacksmith, a deaf painter, a butcher, and a gentle granny.', vi: 'Tại đây, cậu bé mồ côi Tần Mục lớn lên dưới bàn tay chín vị trưởng lão kỳ dị—ông Mù dùng thương, ông Câm rèn sắt, ông Điếc vẽ tranh, Đồ Tể và Tư Bà Bà hiền hậu.' },
+                        { en: '"Remember our iron rule, Mu’er," Granny Si warned as twilight stained the river crimson. "Never step outside the stone statues once darkness falls."', vi: '"Nhớ kỹ thiết luật, Mục nhi," Tư Bà Bà dặn dò khi hoàng hôn nhuộm đỏ mặt sông. "Tuyệt đối không bước ra ngoài vòng tượng đá khi bóng tối buông xuống."' },
+                        { en: 'To outsiders they looked like broken old folks, yet every single elder was a legendary grandmaster hiding from a turbulent world.', vi: 'Trong mắt người ngoài họ chỉ là những ông bà già tàn tật, nhưng mỗi vị đều là đại tông sư truyền kỳ đang ẩn mình khỏi thế sự.' },
+                        { en: 'Under their playful yet ruthless training, Qin Mu learned to run faster than wild beasts and blend blade, medicine, and calligraphy into one fearless spirit.', vi: 'Dưới sự huấn luyện vừa vui nhộn vừa khắc nghiệt của họ, Tần Mục chạy nhanh hơn mãnh thú và dung hợp đao pháp, y thuật lẫn thư họa vào khí phách bất khuất.' }
+                    ]
+                },
+                {
+                    name: 'Ch. 2: Awakening the Overlord Body',
+                    viName: 'Chương 2: Thức Tỉnh Bá Thể Huyền Thoại',
+                    vocab: [
+                        { word: 'overlord', ipa: '/ˈəʊ.və.lɔːd/', meaning: 'Bá chủ, kẻ đứng trên vạn người', example: 'Village Chief claimed Qin Mu possessed the Overlord Body.' },
+                        { word: 'conviction', ipa: '/kənˈvɪk.ʃən/', meaning: 'Niềm tin sắt đá', example: 'Unshakable conviction turned an ordinary boy into a prodigy.' },
+                        { word: 'shatter', ipa: '/ˈʃæt.ər/', meaning: 'Đập tan, phá vỡ', example: 'His vital energy shattered the invisible barrier.' }
+                    ],
+                    lines: [
+                        { en: 'When the elders discovered Qin Mu had a mortal "Ordinary Body" unable to open normal spirit gates, they refused to crush his dream.', vi: 'Khi các trưởng lão phát hiện Tần Mục chỉ mang "Phàm Thể" không mở nổi linh thai thông thường, họ nhất quyết không dập tắt ước mơ của cậu.' },
+                        { en: 'With a mischievous wink, the Village Chief declared solemnly: "Ordinary? Nonsense! You possess the rarest Overlord Body in history!"', vi: 'Với cái nháy mắt tinh quái, Thôn Trưởng trịnh trọng tuyên bố: "Phàm thể gì chứ? Vớ vẩn! Cháu mang Bá Thể hiếm có bậc nhất lịch sử đấy!"' },
+                        { en: 'Believing that noble lie with pure conviction, Qin Mu forged a completely original cultivation path that combined all four divine beasts.', vi: 'Tin trọn vào lời nói dối đầy yêu thương ấy bằng niềm tin sắt đá, Tần Mục tự sáng tạo ra con đường tu luyện độc nhất dung hợp cả tứ linh.' },
+                        { en: 'On the night his first spirit barrier shattered like thunder, even the elders realized the boy had turned their white lie into terrifying reality.', vi: 'Đêm mà bích chướng linh thai đầu tiên của cậu vỡ tan như sấm dậy, ngay cả các trưởng lão cũng bàng hoàng khi cậu biến lời nói dối thành sự thật kinh thiên.' }
+                    ]
+                },
+                {
+                    name: 'Ch. 3: Stepping Out of the Great Ruins',
+                    viName: 'Chương 3: Rời Khỏi Đại Khư Ra Biển Lớn',
+                    vocab: [
+                        { word: 'horizon', ipa: '/həˈraɪ.zən/', meaning: 'Chân trời, tầm nhìn mới', example: 'A vast horizon waited beyond the misty mountains.' },
+                        { word: 'herd', ipa: '/hɜːd/', meaning: 'Chăn dắt (ẩn dụ dẫn dắt thần linh)', example: 'To herd the gods means refusing to kneel before fate.' }
+                    ],
+                    lines: [
+                        { en: 'Carrying a pig-slaying knife, a pouch of herbs, and the blessings of nine elders, Qin Mu finally walked beyond the mist of the Great Ruins.', vi: 'Mang theo thanh đao mổ lợn, túi thảo dược và lời chúc phúc của chín trưởng lão, Tần Mục cuối cùng bước ra khỏi màn sương Đại Khư.' },
+                        { en: 'The outside empire was vast, dazzling, and filled with proud sects who worshipped distant gods as untouchable rulers.', vi: 'Đế quốc bên ngoài rộng lớn, rực rỡ và đầy rẫy tông môn kiêu ngạo tôn thờ thần linh như chúa tể không thể chạm tới.' },
+                        { en: 'Qin Mu smiled brightly at the towering horizon: "If the gods forget the people, then someone has to teach them a lesson—and herd them back in line."', vi: 'Tần Mục mỉm cười rạng rỡ nhìn chân trời cao vợi: "Nếu thần linh quên mất con người, vậy phải có kẻ dạy cho họ một bài học—và chăn dắt họ về đúng quỹ đạo."' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'nv_renegade_immortal',
+            type: 'Tiên Hiệp',
+            isComic: false,
+            emoji: '🔮',
+            level: 'B2',
+            bg: 'linear-gradient(135deg,#1e1b4b,#4338ca,#06b6d4)',
+            title: 'Renegade Immortal (Tiên Nghịch)',
+            viTitle: 'Vương Lâm • Thiên Nghịch Châu & Con Đường Nghịch Thiên',
+            chapters: [
+                {
+                    name: 'Ch. 1: The Mortal Who Defied Heaven',
+                    viName: 'Chương 1: Phàm Nhân Nghịch Thiên',
+                    vocab: [
+                        { word: 'defy', ipa: '/dɪˈfaɪ/', meaning: 'Chống lại, nghịch lại', example: 'To cultivate immortality is to defy the natural order.' },
+                        { word: 'mediocre', ipa: '/ˌmiː.diˈəʊ.kər/', meaning: 'Tầm thường, bình phàm', example: 'The elders dismissed Wang Lin for his mediocre talent.' },
+                        { word: 'perseverance', ipa: '/ˌpɜː.sɪˈvɪə.rəns/', meaning: 'Sự kiên trì bền bỉ', example: 'Silent perseverance carried him past every genius.' }
+                    ],
+                    lines: [
+                        { en: 'Born to a humble carpenter in a quiet mountain village, Wang Lin possessed neither noble blood nor dazzling cultivation talent.', vi: 'Sinh ra trong gia đình thợ mộc bình dị nơi sơn thôn yên ả, Vương Lâm không có huyết mạch cao quý lẫn tư chất tu tiên chói lọi.' },
+                        { en: 'When the Heng Yue Sect rejected him as mediocre, his parents hid their tears and smiled so their son would never feel ashamed.', vi: 'Khi Hằng Nhạc Phái từ chối cậu vì tư chất tầm thường, cha mẹ cậu giấu đi nước mắt và mỉm cười để con trai không phải mặc cảm.' },
+                        { en: 'Staring at the steep cliffs ahead, Wang Lin whispered a quiet vow: "If heaven refuses to grant me a path, I will carve one with my own hands."', vi: 'Nhìn chằm chằm vách núi dựng đứng phía trước, Vương Lâm khẽ thề trong lòng: "Nếu trời không ban cho ta con đường, ta sẽ tự tay mở lấy."' },
+                        { en: 'In the immortal world, genius shines brightly for a season, yet quiet perseverance endures across ten thousand years.', vi: 'Trong giới tu chân, thiên tài có thể tỏa sáng một thời, nhưng sự kiên trì thầm lặng mới trường tồn qua vạn năm.' }
+                    ]
+                },
+                {
+                    name: 'Ch. 2: The Heaven-Defying Bead',
+                    viName: 'Chương 2: Kỳ Duyên Thiên Nghịch Châu',
+                    vocab: [
+                        { word: 'artifact', ipa: '/ˈɑː.tɪ.fækt/', meaning: 'Pháp bảo, cổ vật', example: 'The cracked stone bead was a supreme ancient artifact.' },
+                        { word: 'solitude', ipa: '/ˈsɒl.ɪ.tjuːd/', meaning: 'Sự cô độc tĩnh lặng', example: 'He embraced solitude to comprehend the Dao.' }
+                    ],
+                    lines: [
+                        { en: 'At the bottom of a forgotten ravine, Wang Lin picked up a weathered stone bead etched with faint clouds that seemed to breathe.', vi: 'Dưới đáy khe núi bị lãng quên, Vương Lâm nhặt được một viên đá cũ kỹ khắc vân mây mờ ảo dường như đang hít thở.' },
+                        { en: 'Inside its hidden pocket realm, time flowed ten times slower, allowing him to refine spiritual dew while the outside world slept.', vi: 'Bên trong không gian ẩn giấu của nó, thời gian trôi chậm gấp mười lần, cho phép cậu luyện hóa linh dịch khi cả thế gian đang say ngủ.' },
+                        { en: 'Yet every blessing came with a price: jealous rivals soon hunted him relentlessly, forcing the gentle boy to grow cold, sharp, and self-reliant.', vi: 'Nhưng mọi cơ duyên đều có cái giá của nó: những kẻ ghen tị nhanh chóng truy sát gắt gao, buộc chàng trai hiền lành phải trở nên lạnh lùng, sắc bén và tự lập.' }
+                    ]
+                },
+                {
+                    name: 'Ch. 3: Walking the Solitary Dao',
+                    viName: 'Chương 3: Độc Hành Trên Đạo Lộ',
+                    vocab: [
+                        { word: 'ephemeral', ipa: '/ɪˈfem.ər.əl/', meaning: 'Phù du, thoáng qua', example: 'Mortal empires rise and fall like ephemeral mist.' },
+                        { word: 'transcend', ipa: '/trænˈsend/', meaning: 'Siêu thoát, vượt lên trên', example: 'He sought to transcend life, death, and destiny.' }
+                    ],
+                    lines: [
+                        { en: 'Centuries later, white hair drifted across Wang Lin’s shoulders as rain fell softly over a mortal town he once knew.', vi: 'Nhiều thế kỷ sau, mái tóc bạc phất phơ trên vai Vương Lâm khi cơn mưa lất phất rơi xuống thị trấn phàm nhân xưa cũ.' },
+                        { en: 'Power had taught him that immortality was not about ruling others, but about protecting the fleeting warmth of the people he loved.', vi: 'Sức mạnh đã dạy hắn rằng trường sinh không phải để thống trị kẻ khác, mà để bảo vệ chút hơi ấm mong manh của những người hắn yêu thương.' },
+                        { en: 'Stepping smoothly into the falling rain, he walked onward—defying fate itself to transcend the cycle of life and death.', vi: 'Nhẹ bước vào màn mưa rơi, hắn tiếp tục tiến về phía trước—nghịch chuyển số mệnh để siêu thoát khỏi vòng luân hồi sinh tử.' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'nv_solo_leveling',
+            type: 'Manhwa',
+            isComic: true,
+            emoji: '🗡️',
+            level: 'A2–B1',
+            bg: 'linear-gradient(135deg,#0f172a,#312e81,#7c3aed)',
+            title: 'Solo Leveling (Tôi Thăng Cấp Một Mình)',
+            viTitle: 'Manhwa Comic • Sung Jinwoo & Hệ Thống Thăng Cấp',
+            chapters: [
+                {
+                    name: 'Ep. 1: The Double Dungeon',
+                    viName: 'Tập 1: Hầm Ngục Kép',
+                    vocab: [
+                        { word: 'dungeon', ipa: '/ˈdʌn.dʒən/', meaning: 'Hầm ngục', example: 'A hidden gate opened inside the low-rank dungeon.' },
+                        { word: 'commandment', ipa: '/kəˈmɑːnd.mənt/', meaning: 'Điều răn, quy tắc bắt buộc', example: 'Solving the three commandments was the only way to survive.' },
+                        { word: 'relentless', ipa: '/rɪˈlent.ləs/', meaning: 'Không ngừng nghỉ, khắc nghiệt', example: 'Daily quests demanded relentless discipline.' }
+                    ],
+                    lines: [
+                        { scene: 'PANEL 1 • E-RANK GATE', en: 'Sung Jinwoo: "Everyone calls me the Weakest Hunter of All Mankind—yet I still enter every gate to pay my mother’s hospital bills."', vi: 'Sung Jinwoo: "Ai cũng gọi tôi là Thợ Săn Yếu Nhất Nhân Loại—nhưng tôi vẫn bước vào mọi cánh cổng để trả viện phí cho mẹ."' },
+                        { scene: 'PANEL 2 • THE GIANT STATUE', en: 'Narrator: Suddenly, the stone doors slammed shut. A colossal statue smiled eerily as crimson light filled the temple.', vi: 'Dẫn chuyện: Đột nhiên, cánh cửa đá đóng sầm lại. Bức tượng khổng lồ nở nụ cười rợn người khi ánh sáng đỏ rực tràn ngập đền thờ.' },
+                        { scene: 'PANEL 3 • SYSTEM AWAKENING', en: 'System Window: [You have completed all requirements of the Secret Quest: Courage of the Weak. Will you accept the power to level up?]', vi: 'Cửa sổ Hệ Thống: [Bạn đã hoàn thành điều kiện Nhiệm Vụ Ẩn: Dũng Khí Kẻ Yếu. Bạn có chấp nhận sức mạnh thăng cấp không?]' },
+                        { scene: 'PANEL 4 • ACCEPT', en: 'Sung Jinwoo: "If this is my one chance to stop being helpless... I accept!"', vi: 'Sung Jinwoo: "Nếu đây là cơ hội duy nhất để không còn bất lực nữa... Tôi chấp nhận!"' }
+                    ]
+                },
+                {
+                    name: 'Ep. 2: "Arise" — Shadow Monarch',
+                    viName: 'Tập 2: "Đứng Dậy" — Chúa Tể Bóng Tối',
+                    vocab: [
+                        { word: 'monarch', ipa: '/ˈmɒn.ɑːk/', meaning: 'Quân vương, chúa tể', example: 'He awakened as the Shadow Monarch.' },
+                        { word: 'arise', ipa: '/əˈraɪz/', meaning: 'Trỗi dậy, đứng dậy', example: 'With one whispered command—"Arise"—the shadows obeyed.' }
+                    ],
+                    lines: [
+                        { scene: 'PANEL 1 • RED KNIGHT IGRIS', en: 'Narrator: After a brutal duel against the crimson-plumed knight Igris, Jinwoo stood breathless amid shattered armor.', vi: 'Dẫn chuyện: Sau trận quyết đấu nghẹt thở với kỵ sĩ giáp đỏ Igris, Jinwoo đứng thở dốc giữa mảnh giáp vỡ nát.' },
+                        { scene: 'PANEL 2 • SHADOW EXTRACTION', en: 'System Window: [Job Change Complete: Necromancer → Shadow Monarch. Choose your extraction command word.]', vi: 'Cửa sổ Hệ Thống: [Chuyển Chức Thành Công: Tử Linh Sư → Chúa Tể Bóng Tối. Hãy chọn khẩu lệnh trích xuất bóng.]' },
+                        { scene: 'PANEL 3 • THE COMMAND', en: 'Sung Jinwoo: "Arise." — Instantly, purple-black smoke surged across the hall as fallen knights knelt before their new king.', vi: 'Sung Jinwoo: "Đứng dậy." — Lập tức, làn khói tím đen cuộn trào khắp đại sảnh khi các kỵ sĩ ngã xuống quỳ rạp trước vị vua mới.' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'nv_orv',
+            type: 'Manhwa',
+            isComic: true,
+            emoji: '📱',
+            level: 'B1–B2',
+            bg: 'linear-gradient(135deg,#0f172a,#0369a1,#38bdf8)',
+            title: 'Omniscient Reader (Toàn Trí Độc Giả)',
+            viTitle: 'Manhwa Comic • Kim Dokja & Kịch Bản Sinh Tồn',
+            chapters: [
+                {
+                    name: 'Ep. 1: The Novel Became Reality',
+                    viName: 'Tập 1: Tiểu Thuyết Hóa Hiện Thực',
+                    vocab: [
+                        { word: 'omniscient', ipa: '/ɒmˈnɪs.i.ənt/', meaning: 'Toàn trí, biết hết mọi chuyện', example: 'Only one reader knew the ending of the ten-year web novel.' },
+                        { word: 'scenario', ipa: '/sɪˈnɑː.ri.əʊ/', meaning: 'Kịch bản, tình huống', example: 'The first survival scenario began at 7:00 PM sharp.' }
+                    ],
+                    lines: [
+                        { scene: 'PANEL 1 • SUBWAY CAR 3807', en: 'Kim Dokja: "For ten years, I was the sole reader of a three-thousand-chapter web novel called Ways of Survival."', vi: 'Kim Dokja: "Suốt mười năm, tôi là độc giả duy nhất của bộ tiểu thuyết mạng ba nghìn chương mang tên Con Đường Sinh Tồn."' },
+                        { scene: 'PANEL 2 • 7:00 PM SHARP', en: 'Narrator: The subway screeched to a halt. A floating hologram flickered above the panicked commuters: [Free service of the planetary system has ended.]', vi: 'Dẫn chuyện: Tàu điện ngầm phanh kít dừng lại. Màn hình ảo nhấp nháy trên đầu hành khách hoảng loạn: [Dịch vụ miễn phí của hệ thống hành tinh đã kết thúc.]' },
+                        { scene: 'PANEL 3 • THE ONLY READER', en: 'Kim Dokja: "Everyone thinks the world just ended—but I am the only person alive who already knows how this story unfolds."', vi: 'Kim Dokja: "Mọi người nghĩ thế giới vừa tận thế—nhưng tôi là người duy nhất còn sống biết trước cốt truyện này diễn biến ra sao."' }
+                    ]
+                },
+                {
+                    name: 'Ep. 2: Changing the Ending',
+                    viName: 'Tập 2: Viết Lại Kết Cục',
+                    vocab: [
+                        { word: 'protagonist', ipa: '/prəˈtæɡ.ə.nɪst/', meaning: 'Nhân vật chính', example: 'He decided to team up with the cold protagonist.' },
+                        { word: 'rewrite', ipa: '/ˌriːˈraɪt/', meaning: 'Viết lại, thay đổi hoàn toàn', example: 'Together they vowed to rewrite the tragic ending.' }
+                    ],
+                    lines: [
+                        { scene: 'PANEL 1 • BROKEN BRIDGE', en: 'Yoo Joonghyuk: "Who are you? How do you know my future moves?"', vi: 'Yoo Joonghyuk: "Ngươi là ai? Sao ngươi biết trước bước đi tương lai của ta?"' },
+                        { scene: 'PANEL 2 • THE PROMISE', en: 'Kim Dokja: "Let’s become companions. You have the strength to survive, and I have the knowledge to rewrite the ending nobody liked."', vi: 'Kim Dokja: "Hãy trở thành đồng đội đi. Cậu có sức mạnh để sinh tồn, còn tôi có tri thức để viết lại cái kết mà chẳng ai mong muốn."' }
+                    ]
+                }
+            ]
+        },
+        {
+            id: 'nv_btth',
+            type: 'Manhua',
+            isComic: true,
+            emoji: '🔥',
+            level: 'A2–B1',
+            bg: 'linear-gradient(135deg,#9a3412,#ea580c,#facc15)',
+            title: 'Battle Through the Heavens (Đấu Phá Thương Khung)',
+            viTitle: 'Manhua Comic • Tiêu Viêm & Ước Hẹn Ba Năm',
+            chapters: [
+                {
+                    name: 'Ep. 1: The Three-Year Agreement',
+                    viName: 'Tập 1: Ước Hẹn Ba Năm',
+                    vocab: [
+                        { word: 'humiliation', ipa: '/hjuːˌmɪl.iˈeɪ.ʃən/', meaning: 'Sự sỉ nhục', example: 'He turned public humiliation into fierce motivation.' },
+                        { word: 'pledge', ipa: '/pledʒ/', meaning: 'Lời thề cam kết', example: 'Xiao Yan made a three-year pledge in front of the whole clan.' }
+                    ],
+                    lines: [
+                        { scene: 'PANEL 1 • XIAO CLAN HALL', en: 'Narrator: Once hailed as a once-in-a-century prodigy, Xiao Yan mysteriously lost his Dou Qi for three painful years.', vi: 'Dẫn chuyện: Từng được ca tụng là thiên tài trăm năm có một, Tiêu Viêm bỗng mất sạch Đấu Khí suốt ba năm đằng đẵng.' },
+                        { scene: 'PANEL 2 • BROKEN ENGAGEMENT', en: 'Xiao Yan: "Thirty years east of the river, thirty years west—never bully a young man simply because he is poor today!"', vi: 'Tiêu Viêm: "Ba mươi năm Hà Đông, ba mươi năm Hà Tây—đừng bao giờ khinh thường thiếu niên chỉ vì hôm nay nghèo khó!"' },
+                        { scene: 'PANEL 3 • THE PLEDGE', en: 'Xiao Yan: "Three years from now, I will climb Misty Cloud Mountain myself to restore my family’s honor."', vi: 'Tiêu Viêm: "Ba năm sau, ta sẽ đích thân lên Vân Lam Tông lấy lại danh dự cho gia tộc."' }
+                    ]
+                },
+                {
+                    name: 'Ep. 2: The Ring of Yao Lao',
+                    viName: 'Tập 2: Chiếc Nhẫn Của Dược Lão',
+                    vocab: [
+                        { word: 'alchemy', ipa: '/ˈæl.kə.mi/', meaning: 'Luyện đan thuật', example: 'Yao Lao was the greatest master of alchemy on the continent.' },
+                        { word: 'mentor', ipa: '/ˈmen.tɔːr/', meaning: 'Sư phụ, người dẫn dắt', example: 'A wise mentor sees potential where others see failure.' }
+                    ],
+                    lines: [
+                        { scene: 'PANEL 1 • BLACK RING GLOWS', en: 'Yao Lao: "Haha, kid! Your Dou Qi wasn’t lost—I simply borrowed it to wake up from my long slumber!"', vi: 'Dược Lão: "Haha, nhóc con! Đấu Khí của cháu đâu có mất—lão phu chỉ mượn tạm để tỉnh dậy sau giấc ngủ dài thôi!"' },
+                        { scene: 'PANEL 2 • NEW JOURNEY', en: 'Yao Lao: "Bow and call me Master, and I will teach you supreme alchemy and the Flame Mantra that shakes the heavens."', vi: 'Dược Lão: "Bái ta làm sư phụ đi, ta sẽ truyền cho cháu luyện đan thuật tối thượng và Phần Quyết chấn động thương khung."' }
+                    ]
+                }
+            ]
+        }
+    ];
+
+    let v47ActiveNovelFilter = 'all';
+    let v47CurNovelIdx = 0;
+    let v47CurChIdx = 0;
+    let v47HideVi = false;
+
+    function esc47(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderV47Novels() {
+        const grid = document.getElementById('v47NovelsGrid');
+        if (!grid) return;
+        const list = V47_NOVELS.filter(n => v47ActiveNovelFilter === 'all' || n.type === v47ActiveNovelFilter);
+        grid.innerHTML = list.map(n => {
+            const idx = V47_NOVELS.indexOf(n);
+            return `
+                <button type="button" class="v46-item-card" onclick="v47OpenNovel(${idx}, 0)">
+                    <div class="v46-poster" style="background:${n.bg};">
+                        <span class="v46-poster-emoji">${n.emoji}</span>
+                        <span class="v46-poster-lv">${n.level}</span>
+                    </div>
+                    <div class="v46-meta">
+                        <div class="v46-title">${esc47(n.title)}</div>
+                        <div class="v46-sub">${esc47(n.viTitle)}</div>
+                        <div class="v46-tags">
+                            <span class="v46-tag">${n.isComic ? '💬 Comic ' : '📖 '}${esc47(n.type)}</span>
+                            <span class="v46-tag">${n.chapters.length} chương</span>
+                            <span class="v46-tag">🔊 + SRS</span>
+                        </div>
+                    </div>
+                </button>`;
+        }).join('');
+    }
+
+    window.v47FilterNovels = function (type) {
+        v47ActiveNovelFilter = type;
+        document.querySelectorAll('[data-v47-nf]').forEach(b => {
+            b.classList.toggle('btn-jade', b.dataset.v47Nf === type);
+        });
+        renderV47Novels();
+    };
+
+    window.v47ToggleNovelBi = function () {
+        v47HideVi = !v47HideVi;
+        const body = document.getElementById('v40ReaderBody');
+        if (body) body.classList.toggle('v47-hide-vi', v47HideVi);
+        const btn = document.getElementById('v47NovelBiBtn');
+        if (btn) btn.textContent = v47HideVi ? '👁️ Hiện tiếng Việt' : '🙈 Ẩn tiếng Việt';
+    };
+
+    window.v47ImportChapterVocab = function (nIdx, chIdx) {
+        const n = V47_NOVELS[nIdx];
+        const ch = n && n.chapters[chIdx];
+        if (!ch || !ch.vocab) return;
+        let added = 0;
+        if (typeof VOCAB_DATABASE !== 'undefined' && Array.isArray(VOCAB_DATABASE)) {
+            ch.vocab.forEach(w => {
+                if (!VOCAB_DATABASE.some(v => String(v.word || '').toLowerCase() === w.word.toLowerCase())) {
+                    VOCAB_DATABASE.unshift({ word: w.word, pos: 'vocab', ipa: w.ipa, level: n.level, meaning: w.meaning, example: w.example });
+                    added++;
+                }
+            });
+            if (typeof renderFlashcard === 'function') try { renderFlashcard(); } catch (e) {}
+        }
+        if (typeof toast === 'function') toast(`📥 Đã lưu ${added || ch.vocab.length} từ vựng "${ch.viName}" vào SRS Thẻ!`, 'jade');
+    };
+
+    window.v47ReadWholeChapter = function (nIdx, chIdx) {
+        const ch = V47_NOVELS[nIdx] && V47_NOVELS[nIdx].chapters[chIdx];
+        if (!ch) return;
+        const txt = ch.lines.map(l => l.en).join(' ');
+        window.v47SpeakFast(txt);
+        if (typeof toast === 'function') toast(`🎧 Đang đọc "${ch.name}" (${window.v47GetSpeechRate()}×)...`, 'jade');
+    };
+
+    window.v47OpenNovel = function (nIdx, chIdx) {
+        const n = V47_NOVELS[nIdx];
+        if (!n) return;
+        v47CurNovelIdx = nIdx;
+        v47CurChIdx = chIdx || 0;
+        const ch = n.chapters[v47CurChIdx];
+        const modal = document.getElementById('v40ReaderModal');
+        const titleEl = document.getElementById('v40ReaderTitle');
+        const metaEl = document.getElementById('v40ReaderMeta');
+        const bodyEl = document.getElementById('v40ReaderBody');
+        if (!modal || !bodyEl || !ch) return;
+
+        if (titleEl) titleEl.textContent = n.title;
+        if (metaEl) metaEl.textContent = `${n.emoji} ${n.type} • ${n.level} • ${ch.viName}`;
+
+        const chTabsHtml = `
+            <div class="v47-ch-bar">
+                ${n.chapters.map((cItem, ci) => `
+                    <button type="button" class="btn btn-xs ${ci === v47CurChIdx ? 'btn-jade' : ''}" style="flex-shrink:0;"
+                        onclick="v47OpenNovel(${nIdx}, ${ci})">${esc47(cItem.viName)}</button>
+                `).join('')}
+            </div>`;
+
+        const controlsHtml = `
+            <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-xs btn-jade" onclick="v47ReadWholeChapter(${nIdx}, ${v47CurChIdx})">▶ Đọc cả chương</button>
+                <button type="button" class="btn btn-xs" onclick="v47CycleEmmaSpeed()">⚡ Đổi tốc độ</button>
+                <button id="v47NovelBiBtn" type="button" class="btn btn-xs" onclick="v47ToggleNovelBi()">${v47HideVi ? '👁️ Hiện tiếng Việt' : '🙈 Ẩn tiếng Việt'}</button>
+                <button type="button" class="btn btn-xs" onclick="try{window.speechSynthesis&&window.speechSynthesis.cancel();}catch(e){}">⏹ Dừng</button>
+            </div>`;
+
+        const contentHtml = n.isComic
+            ? ch.lines.map(ln => `
+                <div class="v47-comic-panel">
+                    <div class="v47-comic-scene" style="background:${n.bg};">
+                        <span>${esc47(ln.scene || 'SCENE')}</span>
+                        <button type="button" class="btn btn-xs" style="background:rgba(0,0,0,0.35);color:#fff;border:none;" onclick="v47SpeakFast(${JSON.stringify(ln.en)})">🔊 Nghe</button>
+                    </div>
+                    <div class="v47-comic-bubble">${esc47(ln.en)}</div>
+                    <div class="v47-comic-vi">${esc47(ln.vi)}</div>
+                </div>`).join('')
+            : ch.lines.map(ln => `
+                <div class="v39-sub-line" style="padding:12px;margin-bottom:8px;border-radius:12px;border:1px solid var(--border,rgba(148,163,184,0.22));background:var(--bg-soft,rgba(15,23,42,0.04));">
+                    <div class="row-between" style="gap:8px;align-items:flex-start;">
+                        <div style="font-size:15px;font-weight:700;line-height:1.6;flex:1;">${esc47(ln.en)}</div>
+                        <button type="button" class="btn btn-xs" style="flex-shrink:0;" onclick="v47SpeakFast(${JSON.stringify(ln.en)})">🔊</button>
+                    </div>
+                    <div class="muted-xs v47-vi-line" style="font-size:13px;margin-top:6px;line-height:1.55;">${esc47(ln.vi)}</div>
+                </div>`).join('');
+
+        const vocabHtml = (ch.vocab && ch.vocab.length) ? `
+            <div class="card stack-sm" style="margin-top:12px;padding:12px;">
+                <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                    <div style="font-size:13px;font-weight:800;">✨ Từ vựng đắt giá trong chương</div>
+                    <button type="button" class="btn btn-xs btn-gold" onclick="v47ImportChapterVocab(${nIdx}, ${v47CurChIdx})">📥 Lưu hết vào SRS</button>
+                </div>
+                <div class="v47-vocab-strip">
+                    ${ch.vocab.map(w => `
+                        <div class="v47-vocab-chip" onclick="v47SpeakFast(${JSON.stringify(w.word)})" style="cursor:pointer;">
+                            <div style="font-weight:800;">🔊 ${esc47(w.word)} <span class="muted-xs">${esc47(w.ipa)}</span></div>
+                            <div class="muted-xs" style="margin-top:2px;">${esc47(w.meaning)}</div>
+                        </div>`).join('')}
+                </div>
+            </div>` : '';
+
+        const nextBtnHtml = (v47CurChIdx < n.chapters.length - 1)
+            ? `<button type="button" class="btn btn-jade" style="width:100%;margin-top:10px;" onclick="v47OpenNovel(${nIdx}, ${v47CurChIdx + 1})">Đọc tiếp: ${esc47(n.chapters[v47CurChIdx + 1].viName)} →</button>`
+            : '';
+
+        bodyEl.classList.toggle('v47-hide-vi', v47HideVi);
+        bodyEl.innerHTML = chTabsHtml + controlsHtml + contentHtml + vocabHtml + nextBtnHtml;
+        modal.classList.remove('hidden');
+        bodyEl.scrollTop = 0;
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(renderV47Novels, 240));
+    } else {
+        setTimeout(renderV47Novels, 240);
+    }
+})();
+</script>
+
+
+<!-- V48 Fullscreen Overlay: Tactical English Strategy Arena (MOBA 3-Lane & Word Chess 5x5) -->
+<div id="v48ArenaModal" class="v39-overlay hidden">
+    <div class="v39-top-bar">
+        <button type="button" class="btn btn-xs" onclick="v48CloseArena()">← Quay lại</button>
+        <div style="min-width:0;text-align:center;flex:1;">
+            <div style="font-size:13.5px;font-weight:800;">⚔️ Đấu Trường Chiến Thuật</div>
+            <div id="v48ArenaRankLine" class="muted-xs" style="font-size:10.5px;">Hạng: Đồng I • 0 Thắng</div>
+        </div>
+        <button type="button" class="btn btn-xs btn-ghost" onclick="v49RestartCurrent()">↺ Chơi lại</button>
+    </div>
+    <div id="v49ModeStrip" style="display:flex;gap:5px;padding:6px 10px;overflow-x:auto;border-bottom:1px solid var(--border,rgba(148,163,184,0.2));flex-shrink:0;scrollbar-width:none;">
+        <button id="v49TabPoke" type="button" class="btn btn-xs btn-jade" style="flex:1 0 auto;" onclick="v49SwitchMode('poke')">⚡ Pokémon</button>
+        <button id="v49TabYgo" type="button" class="btn btn-xs" style="flex:1 0 auto;" onclick="v49SwitchMode('ygo')">🃏 Yu-Gi-Oh!</button>
+        <button id="v48TabMoba" type="button" class="btn btn-xs" style="flex:1 0 auto;" onclick="v49SwitchMode('moba')">⚔️ LoL 3 Đường</button>
+        <button id="v48TabChess" type="button" class="btn btn-xs" style="flex:1 0 auto;" onclick="v49SwitchMode('chess')">♟️ Cờ 5×5</button>
+    </div>
+    <div id="v48ArenaBody" class="v39-scroll-area v48-arena-wrap"></div>
+</div>
+
+
+<script id="v48TacticalArenaEngine">
+(function () {
+    const V48_QBANK = [
+        // Vocab / Meaning (Q - Fast Strike)
+        { cat: 'vocab', q: 'Từ "resilient" mang nghĩa sát nhất là gì?', audio: 'resilient', opts: ['Kiên cường, phục hồi nhanh', 'Dễ vỡ, mong manh', 'Lười biếng, trì hoãn', 'Đắt đỏ, xa xỉ'], ans: 0, exp: 'resilient (adj): kiên cường, có khả năng phục hồi nhanh sau khó khăn.' },
+        { cat: 'vocab', q: 'Từ "ambush" trong chiến thuật nghĩa là gì?', audio: 'ambush', opts: ['Phục kích bất ngờ', 'Đầu hàng rút lui', 'Xây dựng pháo đài', 'Ký hiệp ước hòa bình'], ans: 0, exp: 'ambush (n/v): cuộc phục kích / mai phục bất ngờ.' },
+        { cat: 'vocab', q: 'Đồng nghĩa mạnh nhất với "crucial" (Band 7.5)?', audio: 'crucial', opts: ['Vital / Pivotal', 'Trivial / Minor', 'Optional / Extra', 'Temporary'], ans: 0, exp: 'crucial = vital = pivotal: mang tính sống còn, then chốt.' },
+        { cat: 'vocab', q: '"Mitigate" thường đi với "risk" hoặc "damage" — nghĩa là gì?', audio: 'mitigate', opts: ['Giảm nhẹ, làm dịu bớt', 'Phóng đại thêm', 'Bỏ mặc hoàn toàn', 'Tăng tốc đột ngột'], ans: 0, exp: 'mitigate (v): giảm nhẹ hậu quả / rủi ro (IELTS Band 8.0).' },
+        { cat: 'vocab', q: 'Từ "outmaneuver" trong đấu trí nghĩa là gì?', audio: 'outmaneuver', opts: ['Đánh bại bằng mưu lược cao tay hơn', 'Chạy chậm hơn đối thủ', 'Hết năng lượng giữa trận', 'Mắc bẫy của kẻ địch'], ans: 0, exp: 'outmaneuver (v): đánh bại đối thủ nhờ chiến thuật khôn khéo hơn.' },
+        { cat: 'vocab', q: 'Nghĩa chính xác của "unyielding"?', audio: 'unyielding', opts: ['Bất khuất, không chịu khuất phục', 'Dễ thay đổi lập trường', 'Sợ hãi rút lui', 'Thiếu kinh nghiệm'], ans: 0, exp: 'unyielding (adj): cứng rắn, bất khuất, không nhượng bộ.' },
+        { cat: 'vocab', q: 'Từ "leverage" (n/v) trong đàm phán & chiến lược nghĩa là gì?', audio: 'leverage', opts: ['Đòn bẩy / tận dụng lợi thế', 'Sự thất bại nặng nề', 'Khoản nợ quá hạn', 'Hàng rào ngăn cách'], ans: 0, exp: 'leverage: đòn bẩy hoặc tận dụng tối đa lợi thế sẵn có.' },
+        { cat: 'vocab', q: 'Đồng nghĩa với "ubiquitous" (xuất hiện khắp nơi)?', audio: 'ubiquitous', opts: ['Omnipresent', 'Scarce', 'Obsolete', 'Fragile'], ans: 0, exp: 'ubiquitous = omnipresent: phổ biến khắp mọi nơi (vd: smartphones are ubiquitous).' },
+
+        // Grammar (W - Skill 2 / Counter)
+        { cat: 'grammar', q: 'Chọn câu ĐÚNG ngữ pháp IELTS:', audio: 'Not only did she defend the mid lane, but she also destroyed the enemy turret.', opts: ['Not only did she defend mid, but she also took the turret.', 'Not only she defended mid, but also took turret.', 'Not only did she defended mid, she took the turret.', 'Not only she did defend mid, and took turret.'], ans: 0, exp: 'Đảo ngữ chuẩn với "Not only + trợ động từ (did) + S + V nguyên mẫu".' },
+        { cat: 'grammar', q: 'Điền đúng: "Had we pushed earlier, we ___ won the match."', audio: 'Had we pushed earlier, we would have won the match.', opts: ['would have', 'will have', 'would', 'had'], ans: 0, exp: 'Câu điều kiện loại 3 đảo ngữ: Had + S + V3, S + would have + V3.' },
+        { cat: 'grammar', q: 'Chọn dạng đúng: "Despite ___ outnumbered, our team held the tower."', audio: 'Despite being outnumbered, our team held the tower.', opts: ['being', 'they were', 'was', 'to be'], ans: 0, exp: 'Sau "Despite" dùng Danh từ hoặc V-ing (Despite being outnumbered).' },
+        { cat: 'grammar', q: 'Sửa lỗi: "The number of players who prefers strategy games are rising."', audio: 'The number of players who prefer strategy games is rising.', opts: ['prefer ... is rising', 'prefers ... is rising', 'prefer ... are rising', 'preferring ... rising'], ans: 0, exp: '"players who prefer" (số nhiều) + "The number of ..." luôn đi với động từ số ít (is rising).' },
+        { cat: 'grammar', q: 'Điền chuẩn: "It is high time you ___ your vocabulary daily."', audio: 'It is high time you reviewed your vocabulary daily.', opts: ['reviewed', 'review', 'will review', 'have reviewed'], ans: 0, exp: 'Cấu trúc "It is high time + S + V2/ed" (đã đến lúc ai đó phải làm gì).' },
+
+        // Collocation / Paraphrase (E & R - Shield & Ultimate)
+        { cat: 'colloc', q: 'Collocation chuẩn Band 8.0 cho "giành lại thế chủ động":', audio: 'regain the upper hand', opts: ['regain the upper hand', 'take the high arm', 'win the top finger', 'catch the big hand'], ans: 0, exp: 'gain / regain the upper hand: giành lại lợi thế, thế chủ động.' },
+        { cat: 'colloc', q: 'Cách nói tự nhiên nhất cho "cân nhắc kỹ mọi hậu quả":', audio: 'weigh the consequences carefully', opts: ['weigh the consequences carefully', 'measure the results heavy', 'count the endings strong', 'look the outcomes big'], ans: 0, exp: 'weigh the consequences / pros and cons: cân nhắc kỹ lưỡng.' },
+        { cat: 'colloc', q: 'Paraphrase Band 8.0 cho "very important for long-term success":', audio: 'indispensable to sustainable success', opts: ['indispensable to sustainable success', 'very big for long time win', 'super nice to keep winning', 'helpful for a lot of days'], ans: 0, exp: 'indispensable to sustainable success: không thể thiếu cho thành công bền vững.' },
+        { cat: 'colloc', q: 'Cụm từ chuẩn nghĩa là "lật ngược tình thế ngoạn mục":', audio: 'turn the tide of the battle', opts: ['turn the tide of the battle', 'flip the water of fighting', 'change the wave of war', 'push the sea of match'], ans: 0, exp: 'turn the tide (of sth): lật ngược tình thế (rất hay dùng cả trong game lẫn bài viết!).' },
+        { cat: 'colloc', q: 'Cụm từ chuẩn nghĩa là "giải quyết tận gốc vấn đề":', audio: 'address the root cause', opts: ['address the root cause', 'talk to the tree reason', 'fix the bottom thing', 'solve the floor problem'], ans: 0, exp: 'address / tackle the root cause: giải quyết nguyên nhân gốc rễ.' }
+    ];
+
+    let v48Mode = 'moba';
+    let v48Wins = Number(localStorage.getItem('v48_arena_wins') || '0');
+    let v48ActiveQ = null; // { qObj, onSuccess, onFail, title }
+    let v48LastQIdx = -1;
+
+    // --- MOBA STATE ---
+    let moba = null;
+    function initMoba() {
+        moba = {
+            allyHp: 100,
+            enemyHp: 100,
+            mana: 40,
+            gold: 50,
+            atkBonus: 0,
+            shieldOn: false,
+            streak: 0,
+            selectedLane: 1, // 0=Top, 1=Mid, 2=Bot
+            threatLane: 1,
+            lanes: [
+                { name: 'Đường Trên', icon: '🏔️', pos: 0, allyTurret: 40, enemyTurret: 40 }, // pos: -1 (near ally), 0 (river), +1 (near enemy)
+                { name: 'Đường Giữa', icon: '⚡', pos: 0, allyTurret: 40, enemyTurret: 40 },
+                { name: 'Đường Dưới', icon: '🌊', pos: 0, allyTurret: 40, enemyTurret: 40 }
+            ],
+            log: '⚔️ Trận đấu bắt đầu! Chọn 1 đường rồi tung chiêu Q/W/E/R bằng cách trả lời tiếng Anh để phá Nhà Chính địch!',
+            over: false
+        };
+        v48ActiveQ = null;
+    }
+
+    // --- WORD CHESS 5x5 STATE ---
+    let chess = null;
+    function initChess() {
+        // 5x5 board: r=0 is enemy backline, r=4 is ally backline
+        const b = Array.from({ length: 5 }, () => Array(5).fill(null));
+        b[0][1] = { side: 'E', type: 'R', icon: '♜', name: 'Xe Địch' };
+        b[0][2] = { side: 'E', type: 'K', icon: '♛', name: 'Tướng Địch' };
+        b[0][3] = { side: 'E', type: 'N', icon: '♞', name: 'Mã Địch' };
+        b[1][1] = { side: 'E', type: 'P', icon: '♟️', name: 'Tốt Địch' };
+        b[1][3] = { side: 'E', type: 'P', icon: '♟️', name: 'Tốt Địch' };
+
+        b[4][1] = { side: 'A', type: 'R', icon: '♜', name: 'Xe' };
+        b[4][2] = { side: 'A', type: 'K', icon: '👑', name: 'Vua' };
+        b[4][3] = { side: 'A', type: 'N', icon: '♞', name: 'Mã' };
+        b[3][2] = { side: 'A', type: 'B', icon: '♝', name: 'Tượng' };
+
+        chess = {
+            board: b,
+            treasure: { r: 2, c: 2, taken: false },
+            sel: null, // {r, c}
+            validMoves: [],
+            score: 0,
+            turns: 0,
+            log: '♟️ Chạm vào quân cờ Xanh của bạn (👑 Vua, ♜ Xe, ♞ Mã, ♝ Tượng) → chọn ô phát sáng → giải câu tiếng Anh để đi quân hoặc ăn Tướng Địch (♛)!',
+            over: false
+        };
+        v48ActiveQ = null;
+    }
+
+    function getRankName(w) {
+        if (w >= 20) return 'Thách Đấu 🏆';
+        if (w >= 12) return 'Cao Thủ 💎';
+        if (w >= 7) return 'Kim Cương 💠';
+        if (w >= 4) return 'Bạch Kim 🔷';
+        if (w >= 2) return 'Vàng 🥇';
+        if (w >= 1) return 'Bạc 🥈';
+        return 'Đồng I 🥉';
+    }
+
+    function updateRankHeader() {
+        const el = document.getElementById('v48ArenaRankLine');
+        if (el) el.textContent = `Hạng: ${getRankName(v48Wins)} • ${v48Wins} trận thắng`;
+    }
+
+    function pickQuestion(preferredCat) {
+        const pool = preferredCat ? V48_QBANK.filter(x => x.cat === preferredCat) : V48_QBANK;
+        const list = pool.length ? pool : V48_QBANK;
+        let idx = Math.floor(Math.random() * list.length);
+        if (idx === v48LastQIdx && list.length > 1) idx = (idx + 1) % list.length;
+        v48LastQIdx = idx;
+        const base = list[idx];
+        // Shuffle options while preserving correct answer
+        const pairs = base.opts.map((t, i) => ({ t, ok: i === base.ans }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+        }
+        return {
+            q: base.q,
+            audio: base.audio,
+            opts: pairs.map(p => p.t),
+            ans: pairs.findIndex(p => p.ok),
+            exp: base.exp
+        };
+    }
+
+    function speakArena(txt) {
+        if (typeof window.v47SpeakFast === 'function') window.v47SpeakFast(txt);
+        else if (typeof speakText === 'function') speakText(txt);
+    }
+
+    function recordWin(expAmt) {
+        v48Wins++;
+        try { localStorage.setItem('v48_arena_wins', String(v48Wins)); } catch (e) {}
+        updateRankHeader();
+        if (typeof addExp === 'function') try { addExp(expAmt); } catch (e) {}
+        if (typeof toast === 'function') toast(`🏆 CHIẾN THẮNG! +${expAmt} EXP • Hạng: ${getRankName(v48Wins)}`, 'jade');
+    }
+
+    // =========================================================================
+    // MOBA LOGIC
+    // =========================================================================
+    window.v48SelectLane = function (idx) {
+        if (!moba || moba.over || v48ActiveQ) return;
+        moba.selectedLane = idx;
+        renderArena();
+    };
+
+    window.v48BuyItem = function (item) {
+        if (!moba || moba.over || v48ActiveQ) return;
+        if (item === 'sword' && moba.gold >= 60) {
+            moba.gold -= 60;
+            moba.atkBonus += 8;
+            moba.log = '🗡️ Đã mua Kiếm Vô Cực (+8 sát thương vĩnh viễn mọi chiêu thức)!';
+            renderArena();
+        } else if (item === 'potion' && moba.gold >= 40) {
+            moba.gold -= 40;
+            moba.allyHp = Math.min(100, moba.allyHp + 20);
+            moba.mana = Math.min(100, moba.mana + 30);
+            moba.log = '🧪 Đã uống Bình Hồi Phục (+20 HP Nhà Chính & +30 Mana)!';
+            renderArena();
+        } else {
+            if (typeof toast === 'function') toast('Chưa đủ Vàng — trả lời đúng để kiếm thêm Vàng nhé!', 'gold');
+        }
+    };
+
+    window.v48CastSkill = function (skill) {
+        if (!moba || moba.over || v48ActiveQ) return;
+        const costs = { Q: 0, W: 20, E: 15, R: 45 };
+        if (moba.mana < costs[skill]) {
+            if (typeof toast === 'function') toast(`Cần ${costs[skill]} Mana để tung chiêu ${skill}! Dùng chiêu Q để hồi Mana.`, 'gold');
+            return;
+        }
+        const catMap = { Q: 'vocab', W: 'grammar', E: 'colloc', R: 'colloc' };
+        const labelMap = {
+            Q: '⚔️ Chiêu Q: Đòn Đánh Từ Vựng',
+            W: '🔥 Chiêu W: Liên Hoàn Ngữ Pháp (×2 DMG + Hồi Trụ)',
+            E: '🛡️ Chiêu E: Khiên Phản Công (+25 Vàng)',
+            R: '⚡ CHIÊU CUỐI R: THIÊN LÔI 3 ĐƯỜNG (30 DMG AOE)'
+        };
+        const qObj = pickQuestion(catMap[skill]);
+        v48ActiveQ = {
+            title: `${labelMap[skill]} • ${moba.lanes[moba.selectedLane].name}`,
+            qObj,
+            onSuccess: () => {
+                moba.mana = Math.min(100, moba.mana - costs[skill] + (skill === 'Q' ? 18 : 8));
+                moba.streak++;
+                const lane = moba.lanes[moba.selectedLane];
+                const bonus = moba.atkBonus + (moba.streak >= 3 ? 5 : 0);
+
+                if (skill === 'Q') {
+                    const dmg = 16 + bonus;
+                    moba.gold += 25;
+                    lane.pos = Math.min(1, lane.pos + 1);
+                    applyLaneDamage(lane, dmg);
+                    moba.log = `✅ Chính xác! ${lane.name} đẩy mạnh, gây ${dmg} sát thương (+25 Vàng, +18 Mana). ${qObj.exp}`;
+                } else if (skill === 'W') {
+                    const dmg = 26 + bonus;
+                    moba.gold += 35;
+                    lane.allyTurret = Math.min(40, lane.allyTurret + 10);
+                    lane.pos = Math.min(1, lane.pos + 1);
+                    applyLaneDamage(lane, dmg);
+                    moba.log = `🔥 Liên Hoàn Ngữ Pháp chí mạng ${dmg} sát thương & hồi 10 HP trụ! ${qObj.exp}`;
+                } else if (skill === 'E') {
+                    moba.shieldOn = true;
+                    moba.gold += 45;
+                    const dmg = 14 + bonus;
+                    applyLaneDamage(lane, dmg);
+                    moba.log = `🛡️ Khiên Phản Công kích hoạt (chặn đòn địch lượt này) + cướp 45 Vàng! ${qObj.exp}`;
+                } else if (skill === 'R') {
+                    const dmg = 22 + bonus;
+                    moba.gold += 50;
+                    moba.lanes.forEach(ln => { ln.pos = Math.min(1, ln.pos + 1); applyLaneDamage(ln, dmg); });
+                    moba.log = `⚡ CHIÊU CUỐI GIÁNG XUỐNG CẢ 3 ĐƯỜNG! Mỗi đường chịu ${dmg} sát thương! ${qObj.exp}`;
+                }
+                checkMobaTurnEnd();
+            },
+            onFail: () => {
+                moba.streak = 0;
+                moba.mana = Math.max(0, moba.mana - Math.floor(costs[skill] / 2));
+                moba.log = `❌ Tung chiêu hụt! Đáp án đúng: "${qObj.opts[qObj.ans]}" — ${qObj.exp}`;
+                checkMobaTurnEnd();
+            }
+        };
+        renderArena();
+    };
+
+    function applyLaneDamage(lane, dmg) {
+        if (lane.enemyTurret > 0) {
+            const rem = dmg - lane.enemyTurret;
+            lane.enemyTurret = Math.max(0, lane.enemyTurret - dmg);
+            if (rem > 0) moba.enemyHp = Math.max(0, moba.enemyHp - rem);
+        } else {
+            moba.enemyHp = Math.max(0, moba.enemyHp - dmg);
+        }
+    }
+
+    function checkMobaTurnEnd() {
+        v48ActiveQ = null;
+        if (moba.enemyHp <= 0) {
+            moba.over = true;
+            moba.log = '🏆 VICTORY! Nhà Chính địch đã nổ tung! Bạn làm chủ toàn bản đồ bằng tiếng Anh!';
+            recordWin(50);
+            renderArena();
+            return;
+        }
+        // Enemy AI pushes threatened lane
+        const tl = moba.lanes[moba.threatLane];
+        if (moba.shieldOn) {
+            moba.shieldOn = false;
+            moba.log += ` • 🛡️ Khiên đã chặn hoàn toàn đợt công của địch ở ${tl.name}!`;
+        } else {
+            const eDmg = 12;
+            tl.pos = Math.max(-1, tl.pos - 1);
+            if (tl.allyTurret > 0) {
+                const rem = eDmg - tl.allyTurret;
+                tl.allyTurret = Math.max(0, tl.allyTurret - eDmg);
+                if (rem > 0) moba.allyHp = Math.max(0, moba.allyHp - rem);
+            } else {
+                moba.allyHp = Math.max(0, moba.allyHp - eDmg);
+            }
+            moba.log += ` • 👹 Địch phản công ${tl.name} (-${eDmg} HP)!`;
+        }
+        moba.threatLane = Math.floor(Math.random() * 3);
+        if (moba.allyHp <= 0) {
+            moba.over = true;
+            moba.log = '💀 DEFEAT! Nhà Chính thất thủ — bấm "Chơi lại" để phục thù ngay!';
+        }
+        renderArena();
+    }
+
+    // =========================================================================
+    // WORD CHESS 5x5 LOGIC
+    // =========================================================================
+    function getValidChessMoves(r, c) {
+        const p = chess.board[r][c];
+        if (!p) return [];
+        const moves = [];
+        const inB = (nr, nc) => nr >= 0 && nr < 5 && nc >= 0 && nc < 5;
+        const addSlide = (dirs) => {
+            dirs.forEach(([dr, dc]) => {
+                let nr = r + dr, nc = c + dc;
+                while (inB(nr, nc)) {
+                    const target = chess.board[nr][nc];
+                    if (!target) { moves.push({ r: nr, c: nc, cap: false }); }
+                    else {
+                        if (target.side !== p.side) moves.push({ r: nr, c: nc, cap: true });
+                        break;
+                    }
+                    nr += dr; nc += dc;
+                }
+            });
+        };
+        if (p.type === 'R') addSlide([[1,0],[-1,0],[0,1],[0,-1]]);
+        else if (p.type === 'B') addSlide([[1,1],[1,-1],[-1,1],[-1,-1]]);
+        else if (p.type === 'K') {
+            for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+                if (!dr && !dc) continue;
+                const nr = r + dr, nc = c + dc;
+                if (inB(nr, nc)) {
+                    const t = chess.board[nr][nc];
+                    if (!t || t.side !== p.side) moves.push({ r: nr, c: nc, cap: !!t });
+                }
+            }
+        } else if (p.type === 'N') {
+            [[2,1],[2,-1],[-2,1],[-2,-1],[1,2],[1,-2],[-1,2],[-1,-2]].forEach(([dr, dc]) => {
+                const nr = r + dr, nc = c + dc;
+                if (inB(nr, nc)) {
+                    const t = chess.board[nr][nc];
+                    if (!t || t.side !== p.side) moves.push({ r: nr, c: nc, cap: !!t });
+                }
+            });
+        } else if (p.type === 'P') {
+            const dir = p.side === 'E' ? 1 : -1;
+            if (inB(r + dir, c) && !chess.board[r + dir][c]) moves.push({ r: r + dir, c, cap: false });
+            [-1, 1].forEach(dc => {
+                if (inB(r + dir, c + dc) && chess.board[r + dir][c + dc] && chess.board[r + dir][c + dc].side !== p.side) {
+                    moves.push({ r: r + dir, c: c + dc, cap: true });
+                }
+            });
+        }
+        return moves;
+    }
+
+    window.v48ClickCell = function (r, c) {
+        if (!chess || chess.over || v48ActiveQ) return;
+        const cell = chess.board[r][c];
+        // Check if clicking a valid destination
+        const mv = chess.validMoves.find(m => m.r === r && m.c === c);
+        if (chess.sel && mv) {
+            const mover = chess.board[chess.sel.r][chess.sel.c];
+            const target = chess.board[r][c];
+            const fromR = chess.sel.r, fromC = chess.sel.c;
+            const qObj = pickQuestion(target ? 'colloc' : 'vocab');
+            v48ActiveQ = {
+                title: target ? `⚔️ Ăn quân ${target.name} (${target.icon}) bằng ${mover.name}` : `♟️ Di chuyển ${mover.name} tới ô (${r + 1},${c + 1})`,
+                qObj,
+                onSuccess: () => {
+                    chess.board[r][c] = mover;
+                    chess.board[fromR][fromC] = null;
+                    chess.sel = null;
+                    chess.validMoves = [];
+                    chess.turns++;
+                    let msg = `✅ Nước đi thành công! ${qObj.exp}`;
+                    if (target) {
+                        chess.score += target.type === 'K' ? 100 : 30;
+                        msg = `💥 Đã ăn ${target.name} (+${target.type === 'K' ? 100 : 30} điểm)! ${qObj.exp}`;
+                    }
+                    if (!chess.treasure.taken && r === chess.treasure.r && c === chess.treasure.c) {
+                        chess.treasure.taken = true;
+                        chess.score += 40;
+                        msg += ' • 💎 Nhặt Kho Báu Trung Tâm (+40 điểm)!';
+                    }
+                    chess.log = msg;
+                    v48ActiveQ = null;
+                    // Check win (Enemy King captured or no enemies left)
+                    const enemies = [];
+                    for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) if (chess.board[i][j]?.side === 'E') enemies.push(chess.board[i][j]);
+                    if (!enemies.some(e => e.type === 'K') || enemies.length === 0) {
+                        chess.over = true;
+                        chess.log = `🏆 CHIẾU HẾT! Bạn đã hạ Tướng Địch sau ${chess.turns} nước với ${chess.score} điểm!`;
+                        recordWin(60);
+                        renderArena();
+                        return;
+                    }
+                    runEnemyChessTurn();
+                },
+                onFail: () => {
+                    chess.sel = null;
+                    chess.validMoves = [];
+                    chess.log = `❌ Nước đi bị hóa giải! Đáp án đúng: "${qObj.opts[qObj.ans]}" — ${qObj.exp}`;
+                    v48ActiveQ = null;
+                    runEnemyChessTurn();
+                }
+            };
+            renderArena();
+            return;
+        }
+
+        // Otherwise select an ally piece
+        if (cell && cell.side === 'A') {
+            chess.sel = { r, c };
+            chess.validMoves = getValidChessMoves(r, c);
+            chess.log = `♟️ Đang chọn ${cell.name} (${cell.icon}) — chạm ô xanh để đi hoặc ô đỏ để ăn quân địch!`;
+            renderArena();
+        }
+    };
+
+    function runEnemyChessTurn() {
+        const allMoves = [];
+        for (let r = 0; r < 5; r++) {
+            for (let c = 0; c < 5; c++) {
+                if (chess.board[r][c]?.side === 'E') {
+                    getValidChessMoves(r, c).forEach(m => allMoves.push({ fr: r, fc: c, tr: m.r, tc: m.c, cap: m.cap }));
+                }
+            }
+        }
+        if (!allMoves.length) { renderArena(); return; }
+        // Prioritize capturing ally pieces (especially King)
+        allMoves.sort((a, b) => (b.cap ? 10 : 0) - (a.cap ? 10 : 0));
+        const pick = allMoves[0].cap ? allMoves[0] : allMoves[Math.floor(Math.random() * allMoves.length)];
+        const ep = chess.board[pick.fr][pick.fc];
+        const eaten = chess.board[pick.tr][pick.tc];
+        chess.board[pick.tr][pick.tc] = ep;
+        chess.board[pick.fr][pick.fc] = null;
+        if (eaten) {
+            chess.log += ` • 👹 ${ep.name} vừa ăn ${eaten.name} của bạn!`;
+            if (eaten.type === 'K') {
+                chess.over = true;
+                chess.log = '💀 Vua của bạn đã bị chiếu hết! Bấm "Ván mới" để đấu lại ngay!';
+            }
+        } else {
+            chess.log += ` • 👹 ${ep.name} tiến quân tới ô (${pick.tr + 1},${pick.tc + 1}).`;
+        }
+        renderArena();
+    }
+
+    // =========================================================================
+    // SHARED QUESTION ANSWER HANDLER & RENDERER
+    // =========================================================================
+    window.v48AnswerQ = function (optIdx) {
+        if (!v48ActiveQ) return;
+        const ok = (optIdx === v48ActiveQ.qObj.ans);
+        if (ok) v48ActiveQ.onSuccess();
+        else v48ActiveQ.onFail();
+    };
+
+    window.v48Restart = function () {
+        if (v48Mode === 'moba') initMoba();
+        else initChess();
+        renderArena();
+    };
+
+    window.v48SwitchArenaMode = function (mode) {
+        v48Mode = mode;
+        document.getElementById('v48TabMoba')?.classList.toggle('btn-jade', mode === 'moba');
+        document.getElementById('v48TabChess')?.classList.toggle('btn-jade', mode === 'chess');
+        if (mode === 'moba' && !moba) initMoba();
+        if (mode === 'chess' && !chess) initChess();
+        v48ActiveQ = null;
+        renderArena();
+    };
+
+    window.v48OpenArena = function (mode) {
+        updateRankHeader();
+        if (!moba) initMoba();
+        if (!chess) initChess();
+        v48Mode = mode || 'moba';
+        document.getElementById('v48TabMoba')?.classList.toggle('btn-jade', v48Mode === 'moba');
+        document.getElementById('v48TabChess')?.classList.toggle('btn-jade', v48Mode === 'chess');
+        document.getElementById('v48ArenaModal')?.classList.remove('hidden');
+        renderArena();
+    };
+
+    window.v48CloseArena = function () {
+        document.getElementById('v48ArenaModal')?.classList.add('hidden');
+    };
+
+    function renderQPanel() {
+        if (!v48ActiveQ) return '';
+        const q = v48ActiveQ.qObj;
+        return `
+            <div class="v48-q-card">
+                <div class="row-between" style="gap:6px;">
+                    <span style="font-size:11.5px;font-weight:800;color:#38bdf8;">${v48ActiveQ.title}</span>
+                    <button type="button" class="btn btn-xs" onclick="if(typeof v47SpeakFast==='function')v47SpeakFast(${JSON.stringify(q.audio)})">🔊 Nghe</button>
+                </div>
+                <div style="font-size:14px;font-weight:800;line-height:1.45;">${q.q}</div>
+                <div class="stack-xs">
+                    ${q.opts.map((o, i) => `
+                        <button type="button" class="btn btn-sm" style="justify-content:flex-start;text-align:left;white-space:normal;line-height:1.35;"
+                            onclick="v48AnswerQ(${i})"><b>${String.fromCharCode(65 + i)}.</b>&nbsp;${o}</button>
+                    `).join('')}
+                </div>
+            </div>`;
+    }
+
+    function renderArena() {
+        const body = document.getElementById('v48ArenaBody');
+        if (!body) return;
+
+        if (v48Mode === 'moba') {
+            const leftCol = `
+                <div class="stack-sm">
+                    <div class="v48-hud">
+                        <div class="v48-stat-box">
+                            <div class="v48-stat-val" style="color:#10b981;">🏰 ${moba.allyHp}/100</div>
+                            <div class="v48-stat-lbl">Nhà Chính Ta</div>
+                        </div>
+                        <div class="v48-stat-box">
+                            <div class="v48-stat-val" style="color:#38bdf8;">💧 ${moba.mana} • 💰 ${moba.gold}</div>
+                            <div class="v48-stat-lbl">Mana • Vàng (+${moba.atkBonus} DMG)</div>
+                        </div>
+                        <div class="v48-stat-box">
+                            <div class="v48-stat-val" style="color:#f43f5e;">👹 ${moba.enemyHp}/100</div>
+                            <div class="v48-stat-lbl">Nhà Chính Địch</div>
+                        </div>
+                    </div>
+
+                    <div class="v48-rift">
+                        <div class="row-between" style="font-size:11px;opacity:0.9;">
+                            <span>🗺️ Bản đồ 3 Đường (Chạm để chọn đường đánh)</span>
+                            <span style="color:#fb7185;font-weight:800;">⚠️ Địch sắp đẩy: ${moba.lanes[moba.threatLane].name}</span>
+                        </div>
+                        ${moba.lanes.map((ln, idx) => `
+                            <div class="v48-lane ${moba.selectedLane === idx ? 'selected' : ''} ${moba.threatLane === idx ? 'threat' : ''}" onclick="v48SelectLane(${idx})">
+                                <div style="font-size:11px;font-weight:800;">${ln.icon} ${ln.name}</div>
+                                <div class="v48-zone ${ln.pos === -1 ? 'clash' : 'ally'}">🛡️ ${ln.allyTurret}</div>
+                                <div class="v48-zone ${ln.pos === 0 ? 'clash' : ''}">${ln.pos === 0 ? '⚔️ Giao tranh' : '🌊 Sông'}</div>
+                                <div class="v48-zone ${ln.pos === 1 ? 'clash' : 'enemy'}">🏰 ${ln.enemyTurret}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="v48-log">${moba.log}</div>
+                </div>`;
+
+            const rightCol = v48ActiveQ ? renderQPanel() : `
+                <div class="stack-sm">
+                    <div class="v48-skills">
+                        <button type="button" class="v48-skill-btn" ${moba.over ? 'disabled' : ''} onclick="v48CastSkill('Q')">
+                            <div style="font-size:12.5px;font-weight:800;">⚔️ Q • Đánh Thường (0 Mana)</div>
+                            <div class="muted-xs">Từ vựng nhanh • +18 Mana • +25 Vàng</div>
+                        </button>
+                        <button type="button" class="v48-skill-btn" ${moba.over || moba.mana < 20 ? 'disabled' : ''} onclick="v48CastSkill('W')">
+                            <div style="font-size:12.5px;font-weight:800;">🔥 W • Liên Hoàn (20 Mana)</div>
+                            <div class="muted-xs">Ngữ pháp IELTS • 26+ DMG &amp; Hồi 10 HP Trụ</div>
+                        </button>
+                        <button type="button" class="v48-skill-btn" ${moba.over || moba.mana < 15 ? 'disabled' : ''} onclick="v48CastSkill('E')">
+                            <div style="font-size:12.5px;font-weight:800;">🛡️ E • Khiên Phản (15 Mana)</div>
+                            <div class="muted-xs">Collocation • Chặn đòn địch + 45 Vàng</div>
+                        </button>
+                        <button type="button" class="v48-skill-btn ult" ${moba.over || moba.mana < 45 ? 'disabled' : ''} onclick="v48CastSkill('R')">
+                            <div style="font-size:12.5px;font-weight:800;">⚡ R • THIÊN LÔI (45 Mana)</div>
+                            <div class="muted-xs">Paraphrase 8.0 • 22+ DMG cả 3 đường!</div>
+                        </button>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-xs btn-gold" ${moba.over ? 'disabled' : ''} onclick="v48BuyItem('sword')">🗡️ Kiếm Vô Cực (+8 DMG • 60💰)</button>
+                        <button type="button" class="btn btn-xs btn-jade" ${moba.over ? 'disabled' : ''} onclick="v48BuyItem('potion')">🧪 Hồi Phục (+20 HP/+30 Mana • 40💰)</button>
+                        <button type="button" class="btn btn-xs" onclick="v48Restart()">↺ Trận mới</button>
+                    </div>
+                </div>`;
+
+            body.innerHTML = `<div class="v48-split">${leftCol}${rightCol}</div>`;
+        } else {
+            // 5x5 WORD CHESS BOARDGAME
+            const cellsHtml = [];
+            for (let r = 0; r < 5; r++) {
+                for (let c = 0; c < 5; c++) {
+                    const p = chess.board[r][c];
+                    const isSel = chess.sel && chess.sel.r === r && chess.sel.c === c;
+                    const mv = chess.validMoves.find(m => m.r === r && m.c === c);
+                    const isTreas = !chess.treasure.taken && r === chess.treasure.r && c === chess.treasure.c;
+                    const cls = [
+                        'v48-cell',
+                        (r + c) % 2 === 0 ? 'light' : 'dark',
+                        isSel ? 'selected' : '',
+                        mv ? (mv.cap ? 'capture' : 'valid') : '',
+                        p ? (p.side === 'A' ? 'ally-p' : 'enemy-p') : ''
+                    ].join(' ');
+                    const inner = p
+                        ? `<span>${p.icon}</span><span class="v48-cell-lbl">${p.name}</span>`
+                        : (isTreas ? `<span>💎</span><span class="v48-cell-lbl">+40</span>` : '');
+                    cellsHtml.push(`<div class="${cls}" onclick="v48ClickCell(${r},${c})">${inner}</div>`);
+                }
+            }
+            const leftCol = `
+                <div class="stack-sm">
+                    <div class="v48-hud">
+                        <div class="v48-stat-box"><div class="v48-stat-val" style="color:#38bdf8;">⭐ ${chess.score}</div><div class="v48-stat-lbl">Điểm Chiến Thuật</div></div>
+                        <div class="v48-stat-box"><div class="v48-stat-val">♟️ ${chess.turns}</div><div class="v48-stat-lbl">Số Nước Đi</div></div>
+                        <div class="v48-stat-box"><div class="v48-stat-val" style="color:#f43f5e;">♛ Mục tiêu</div><div class="v48-stat-lbl">Ăn Tướng Địch</div></div>
+                    </div>
+                    <div class="v48-chess-board">${cellsHtml.join('')}</div>
+                </div>`;
+
+            const rightCol = `
+                <div class="stack-sm">
+                    <div class="v48-log">${chess.log}</div>
+                    ${v48ActiveQ ? renderQPanel() : `
+                        <div class="card stack-sm" style="padding:11px;">
+                            <div style="font-size:12.5px;font-weight:800;">📖 Luật Cờ Chiến Thuật 5×5</div>
+                            <div class="muted-xs" style="line-height:1.5;">
+                                • <b>👑 Vua</b> đi 1 ô mọi hướng • <b>♜ Xe</b> đi ngang/dọc • <b>♝ Tượng</b> đi chéo • <b>♞ Mã</b> nhảy chữ L.<br>
+                                • Chiếm <b>💎 Ô Kho Báu</b> giữa bàn cờ nhận +40 điểm.<br>
+                                • Trả lời đúng câu tiếng Anh để thực hiện nước đi hoặc hạ <b>♛ Tướng Địch</b>!
+                            </div>
+                            <button type="button" class="btn btn-xs btn-jade" onclick="v48Restart()">↺ Ván cờ mới</button>
+                        </div>`}
+                </div>`;
+
+            body.innerHTML = `<div class="v48-split">${leftCol}${rightCol}</div>`;
+        }
+    }
+})();
+</script>
+
+
+<script id="v49PokeYgoEngine">
+(function () {
+    const V49_QUESTIONS = [
+        { lv: 1, q: 'Nghĩa chính xác của từ "ferocious" (thường tả quái thú)?', audio: 'ferocious', opts: ['Hung dữ, mãnh liệt', 'Hiền lành, nhút nhát', 'Chậm chạp, buồn ngủ', 'Nhỏ bé, yếu ớt'], ans: 0, exp: 'ferocious (adj): hung dữ, dữ tợn (vd: a ferocious dragon).' },
+        { lv: 1, q: 'Từ "evade" trong chiến đấu nghĩa là gì?', audio: 'evade', opts: ['Né tránh đòn tấn công', 'Đứng yên chịu trận', 'Phá hủy vũ khí', 'Gọi thêm đồng đội'], ans: 0, exp: 'evade (v): né tránh, lẩn tránh (evade an attack / evade responsibility).' },
+        { lv: 1, q: 'Từ "vulnerable" mang nghĩa nào?', audio: 'vulnerable', opts: ['Dễ bị tổn thương / yếu điểm', 'Bất khả xâm phạm', 'Cực kỳ nhanh nhẹn', 'Đầy kinh nghiệm'], ans: 0, exp: 'vulnerable (adj): dễ bị tổn thương, dễ bị tấn công.' },
+        { lv: 1, q: 'Từ "summon" trong Yu-Gi-Oh! nghĩa là gì?', audio: 'summon', opts: ['Triệu hồi', 'Giải tán', 'Phong ấn', 'Đánh cắp'], ans: 0, exp: 'summon (v): triệu hồi, triệu tập (summon a monster / summon courage).' },
+        { lv: 1, q: 'Đồng nghĩa mạnh nhất với "immense" (sức mạnh khổng lồ)?', audio: 'immense', opts: ['Colossal / Enormous', 'Tiny / Microscopic', 'Ordinary / Plain', 'Temporary'], ans: 0, exp: 'immense = colossal = enormous: khổng lồ, to lớn.' },
+        { lv: 2, q: 'Chọn câu ĐÚNG ngữ pháp:', audio: 'Scarcely had the dragon appeared when the duel ended.', opts: ['Scarcely had the dragon appeared when the duel ended.', 'Scarcely the dragon had appeared when the duel ended.', 'Scarcely did the dragon appeared than the duel ended.', 'Scarcely had the dragon appear when the duel ended.'], ans: 0, exp: 'Đảo ngữ: Scarcely + had + S + V3 + when + S + V2 (vừa mới ... thì ...).' },
+        { lv: 2, q: 'Điền chuẩn: "Were I to draw Mirror Force, I ___ win this turn."', audio: 'Were I to draw Mirror Force, I would win this turn.', opts: ['would', 'will', 'had', 'am'], ans: 0, exp: 'Đảo ngữ điều kiện loại 2: Were + S + to V, S + would + V.' },
+        { lv: 2, q: 'Collocation chuẩn Band 8.0 cho "tung ra toàn bộ sức mạnh":', audio: 'unleash full potential', opts: ['unleash its full potential', 'open its big power', 'throw its heavy force', 'drop its high energy'], ans: 0, exp: 'unleash full potential / unleash an attack: giải phóng toàn bộ sức mạnh.' },
+        { lv: 2, q: 'Nghĩa của cụm "catch someone off guard"?', audio: 'catch someone off guard', opts: ['Đánh úp khiến đối thủ trở tay không kịp', 'Bảo vệ đồng đội an toàn', 'Bỏ cuộc trước khi thi đấu', 'Đọc trước chiến thuật địch'], ans: 0, exp: 'catch someone off guard: làm ai đó bất ngờ không kịp phòng bị.' },
+        { lv: 2, q: 'Nghĩa của "turn the tables on your opponent"?', audio: 'turn the tables on your opponent', opts: ['Lật ngược thế cờ trước đối thủ', 'Rời khỏi bàn đấu bài', 'Chia lại toàn bộ bộ bài', 'Hòa nhau sau hiệp phụ'], ans: 0, exp: 'turn the tables (on sb): lật ngược tình thế ngoạn mục.' },
+        { lv: 3, q: 'Từ "invincible" (Bất bại) trái nghĩa với từ nào?', audio: 'invincible', opts: ['Defenseless / Vulnerable', 'Unstoppable', 'Supreme', 'Mighty'], ans: 0, exp: 'invincible (bất khả chiến bại) trái nghĩa với defenseless / vulnerable.' },
+        { lv: 3, q: 'Paraphrase Band 8.5 cho "completely destroy the enemy’s plan":', audio: 'thwart the opponent’s strategy entirely', opts: ['thwart the opponent’s strategy entirely', 'make the enemy plan go down', 'stop the bad idea very much', 'break the thinking of enemy'], ans: 0, exp: 'thwart (v): làm phá sản, đập tan kế hoạch của đối phương.' }
+    ];
+
+    let v49CurMode = 'poke';
+    let v49ActiveQ = null;
+    let v49LastIdx = -1;
+
+    function pickQ(minLv) {
+        const pool = minLv ? V49_QUESTIONS.filter(x => x.lv >= minLv) : V49_QUESTIONS;
+        const list = pool.length ? pool : V49_QUESTIONS;
+        let idx = Math.floor(Math.random() * list.length);
+        if (idx === v49LastIdx && list.length > 1) idx = (idx + 1) % list.length;
+        v49LastIdx = idx;
+        const base = list[idx];
+        const pairs = base.opts.map((t, i) => ({ t, ok: i === base.ans }));
+        for (let i = pairs.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+        }
+        return { q: base.q, audio: base.audio, opts: pairs.map(p => p.t), ans: pairs.findIndex(p => p.ok), exp: base.exp };
+    }
+
+    function addArenaWin(expAmt, msg) {
+        const w = Number(localStorage.getItem('v48_arena_wins') || '0') + 1;
+        try { localStorage.setItem('v48_arena_wins', String(w)); } catch (e) {}
+        const el = document.getElementById('v48ArenaRankLine');
+        if (el) el.textContent = `Tổng thắng: ${w} trận • +${expAmt} EXP`;
+        if (typeof addExp === 'function') try { addExp(expAmt); } catch (e) {}
+        if (typeof toast === 'function') toast(msg || `🏆 CHIẾN THẮNG! +${expAmt} EXP!`, 'jade');
+    }
+
+    // =========================================================================
+    // MODE 1: POKÉMON TURN-BASED BATTLE (LEXIMON)
+    // =========================================================================
+    const POKE_ENEMIES = [
+        { name: 'Charizard-X', icon: '🔥🐉', elem: 'Lửa', lv: 18, maxHp: 90, atk: 16 },
+        { name: 'Gyarados', icon: '🌊🐲', elem: 'Nước', lv: 22, maxHp: 100, atk: 18 },
+        { name: 'Raichu', icon: '⚡🐭', elem: 'Điện', lv: 25, maxHp: 95, atk: 19 },
+        { name: 'Rayquaza', icon: '🌪️🐉', elem: 'Rồng', lv: 30, maxHp: 115, atk: 21 }
+    ];
+
+    let poke = null;
+    function initPoke() {
+        const eTpl = POKE_ENEMIES[Math.floor(Math.random() * POKE_ENEMIES.length)];
+        const caught = JSON.parse(localStorage.getItem('v49_pokedex') || '[]');
+        poke = {
+            team: [
+                { name: 'Pikachu', icon: '⚡🐭', elem: 'Điện', strongVs: 'Nước', hp: 85, maxHp: 85, skill: 'Thunderbolt (Sét Đánh)' },
+                { name: 'Charmander', icon: '🔥🦎', elem: 'Lửa', strongVs: 'Rồng', hp: 85, maxHp: 85, skill: 'Flamethrower (Phun Lửa)' },
+                { name: 'Squirtle', icon: '💧🐢', elem: 'Nước', strongVs: 'Lửa', hp: 90, maxHp: 90, skill: 'Hydro Pump (Thủy Pháo)' }
+            ],
+            activeIdx: 0,
+            enemy: { ...eTpl, hp: eTpl.maxHp },
+            balls: 3,
+            caughtCount: caught.length,
+            log: `🌿 Một ${eTpl.name} hoang dã (Hệ ${eTpl.elem}, Lv.${eTpl.lv}) vừa xuất hiện! Chọn chiêu đánh hoặc đổi thú khắc hệ để chiến đấu!`,
+            over: false
+        };
+        v49ActiveQ = null;
+    }
+
+    window.v49PokeSwitch = function (idx) {
+        if (!poke || poke.over || v49ActiveQ) return;
+        if (poke.team[idx].hp <= 0) { if (typeof toast === 'function') toast('Thú này đã hết HP!', 'gold'); return; }
+        poke.activeIdx = idx;
+        const m = poke.team[idx];
+        poke.log = `🔄 Ra trận đi, ${m.name} (Hệ ${m.elem})! ${m.strongVs === poke.enemy.elem ? '⚡ Khắc hệ cực mạnh (×1.5 sát thương)!' : ''}`;
+        renderV49();
+    };
+
+    window.v49PokeAction = function (act) {
+        if (!poke || poke.over || v49ActiveQ) return;
+        const mon = poke.team[poke.activeIdx];
+        if (act === 'catch') {
+            if (poke.balls <= 0) { if (typeof toast === 'function') toast('Hết Pokéball rồi!', 'gold'); return; }
+            const qObj = pickQ(1);
+            v49ActiveQ = {
+                title: `🔴 Ném Pokéball bắt ${poke.enemy.name} (HP địch: ${Math.round(poke.enemy.hp / poke.enemy.maxHp * 100)}%)`,
+                qObj,
+                onSuccess: () => {
+                    poke.balls--;
+                    const hpRatio = poke.enemy.hp / poke.enemy.maxHp;
+                    const chance = hpRatio <= 0.45 ? 0.92 : (hpRatio <= 0.7 ? 0.6 : 0.35);
+                    if (Math.random() <= chance) {
+                        poke.over = true;
+                        const dex = JSON.parse(localStorage.getItem('v49_pokedex') || '[]');
+                        if (!dex.includes(poke.enemy.name)) dex.push(poke.enemy.name);
+                        localStorage.setItem('v49_pokedex', JSON.stringify(dex));
+                        poke.caughtCount = dex.length;
+                        poke.log = `🎉 ĐÃ BẮT ĐƯỢC ${poke.enemy.name} VÀO POKÉDEX! (Bộ sưu tập: ${dex.length} loài) • ${qObj.exp}`;
+                        addArenaWin(55, `🔴 Đã bắt thành công ${poke.enemy.name}! +55 EXP!`);
+                        v49ActiveQ = null;
+                        renderV49();
+                    } else {
+                        poke.log = `🔴 Suýt nữa bắt được! ${poke.enemy.name} vùng thoát khỏi bóng (Hãy đánh yếu HP dưới 45% trước nhé). ${qObj.exp}`;
+                        pokeEnemyTurn();
+                    }
+                },
+                onFail: () => {
+                    poke.balls--;
+                    poke.log = `❌ Ném hụt! Đáp án đúng: "${qObj.opts[qObj.ans]}" — ${qObj.exp}`;
+                    pokeEnemyTurn();
+                }
+            };
+            renderV49();
+            return;
+        }
+
+        const isSpec = act === 'special';
+        const qObj = pickQ(isSpec ? 2 : 1);
+        v49ActiveQ = {
+            title: isSpec ? `💥 ${mon.name} tung ${mon.skill}` : `⚔️ ${mon.name} Đánh Nhanh`,
+            qObj,
+            onSuccess: () => {
+                const mult = (mon.strongVs === poke.enemy.elem) ? 1.5 : 1;
+                const dmg = Math.round((isSpec ? 28 : 18) * mult);
+                poke.enemy.hp = Math.max(0, poke.enemy.hp - dmg);
+                poke.log = `✅ ${mon.name} gây ${dmg} sát thương${mult > 1 ? ' (SIÊU HIỆU QUẢ ×1.5!)' : ''}! ${qObj.exp}`;
+                if (poke.enemy.hp <= 0) {
+                    poke.over = true;
+                    poke.log = `🏆 ${poke.enemy.name} đã bị hạ gục! Đội LexiMon của bạn toàn thắng!`;
+                    addArenaWin(50, `⚡ Thắng trận Pokémon! +50 EXP!`);
+                    v49ActiveQ = null;
+                    renderV49();
+                    return;
+                }
+                pokeEnemyTurn();
+            },
+            onFail: () => {
+                poke.log = `❌ ${mon.name} đánh trượt! Đáp án đúng: "${qObj.opts[qObj.ans]}" — ${qObj.exp}`;
+                pokeEnemyTurn();
+            }
+        };
+        renderV49();
+    };
+
+    function pokeEnemyTurn() {
+        v49ActiveQ = null;
+        const mon = poke.team[poke.activeIdx];
+        const eDmg = Math.max(10, poke.enemy.atk + Math.floor(Math.random() * 6) - 2);
+        mon.hp = Math.max(0, mon.hp - eDmg);
+        poke.log += ` • 👹 ${poke.enemy.name} phản công gây -${eDmg} HP!`;
+        if (mon.hp <= 0) {
+            const aliveIdx = poke.team.findIndex(x => x.hp > 0);
+            if (aliveIdx >= 0) {
+                poke.activeIdx = aliveIdx;
+                poke.log += ` • 🔄 ${mon.name} ngất xỉu! ${poke.team[aliveIdx].name} tự động ra sân!`;
+            } else {
+                poke.over = true;
+                poke.log = '💀 Cả đội thú đã kiệt sức! Bấm "Chơi lại" để phục thù ngay!';
+            }
+        }
+        renderV49();
+    }
+
+    // =========================================================================
+    // MODE 2: YU-GI-OH! CARD DUEL (4000 LP)
+    // =========================================================================
+    const YGO_DECK = [
+        { name: 'Blue-Eyes White Dragon', icon: '🐉', kind: 'monster', atk: 3000, lv: 3, desc: 'Rồng Trắng Mắt Xanh • ATK 3000' },
+        { name: 'Dark Magician', icon: '🧙', kind: 'monster', atk: 2500, lv: 2, desc: 'Phù Thủy Áo Đen • ATK 2500' },
+        { name: 'Red-Eyes Black Dragon', icon: '🔥', kind: 'monster', atk: 2400, lv: 2, desc: 'Rồng Đen Mắt Đỏ • ATK 2400' },
+        { name: 'Celtic Guardian', icon: '⚔️', kind: 'monster', atk: 1600, lv: 1, desc: 'Kiếm Sĩ Cổ Đại • ATK 1600' },
+        { name: 'Kuriboh Shield', icon: '🛡️', kind: 'monster', atk: 1200, lv: 1, desc: 'Linh Thú Phòng Thủ • ATK 1200' },
+        { name: 'Raigeki (Sấm Sét)', icon: '⚡', kind: 'spell', atk: 0, lv: 2, desc: 'Bài Phép: Tiêu diệt ngay quái trên sân địch!' },
+        { name: 'Pot of Greed', icon: '🏺', kind: 'spell', atk: 0, lv: 1, desc: 'Bài Phép: Rút thêm 2 lá bài mới + Hồi 400 LP!' },
+        { name: 'Mirror Force', icon: '🪞', kind: 'trap', atk: 0, lv: 2, desc: 'Bài Bẫy: Phản ngược đòn địch thành 1000 DMG!' }
+    ];
+
+    const YGO_ENEMY_MONS = [
+        { name: 'Summoned Skull', icon: '💀', atk: 2200 },
+        { name: 'Dark Knight Gaia', icon: '🐎', atk: 2000 },
+        { name: 'Cyber Dragon', icon: '🤖', atk: 2400 },
+        { name: 'Shadow Fiend', icon: '👹', atk: 1700 }
+    ];
+
+    let ygo = null;
+    function drawCards(n) {
+        const out = [];
+        for (let i = 0; i < n; i++) out.push({ ...YGO_DECK[Math.floor(Math.random() * YGO_DECK.length)] });
+        return out;
+    }
+
+    function initYgo() {
+        ygo = {
+            allyLp: 4000,
+            enemyLp: 4000,
+            allyMon: null,
+            enemyMon: { ...YGO_ENEMY_MONS[3] },
+            trapSet: false,
+            hand: drawCards(4),
+            attackedThisTurn: false,
+            log: '🃏 IT’S TIME TO DUEL! Chạm 1 lá bài trên tay để Triệu Hồi Quái Thú hoặc Kích Hoạt Bài Phép/Bẫy bằng tiếng Anh!',
+            over: false
+        };
+        v49ActiveQ = null;
+    }
+
+    window.v49YgoPlayCard = function (handIdx) {
+        if (!ygo || ygo.over || v49ActiveQ) return;
+        const card = ygo.hand[handIdx];
+        if (!card) return;
+        const qObj = pickQ(card.lv);
+        v49ActiveQ = {
+            title: `🃏 Kích hoạt: ${card.icon} ${card.name} (${card.desc})`,
+            qObj,
+            onSuccess: () => {
+                ygo.hand.splice(handIdx, 1);
+                if (card.kind === 'monster') {
+                    ygo.allyMon = { name: card.name, icon: card.icon, atk: card.atk };
+                    ygo.log = `✨ TRIỆU HỒI THÀNH CÔNG ${card.icon} ${card.name} (ATK ${card.atk})! Bấm "⚔️ Tấn Công" để chiến đấu! ${qObj.exp}`;
+                } else if (card.name.startsWith('Raigeki')) {
+                    ygo.enemyMon = null;
+                    ygo.log = `⚡ RAIGEKI! Quái thú trên sân địch bị hủy diệt! Giờ bạn có thể Tấn Công Trực Tiếp vào LP địch! ${qObj.exp}`;
+                } else if (card.name.startsWith('Pot of Greed')) {
+                    ygo.hand.push(...drawCards(2));
+                    ygo.allyLp = Math.min(4000, ygo.allyLp + 400);
+                    ygo.log = `🏺 POT OF GREED! Rút thêm 2 lá bài và hồi +400 LP! ${qObj.exp}`;
+                } else if (card.kind === 'trap') {
+                    ygo.trapSet = true;
+                    ygo.log = `🪞 ĐÃ ÚP BÀI BẪY MIRROR FORCE! Đòn đánh tiếp theo của địch sẽ bị phản ngược 1000 DMG! ${qObj.exp}`;
+                }
+                v49ActiveQ = null;
+                renderV49();
+            },
+            onFail: () => {
+                ygo.log = `❌ Triệu hồi thất bại! Đáp án đúng: "${qObj.opts[qObj.ans]}" — ${qObj.exp}`;
+                v49ActiveQ = null;
+                ygoEnemyTurn();
+            }
+        };
+        renderV49();
+    };
+
+    window.v49YgoAttack = function () {
+        if (!ygo || ygo.over || v49ActiveQ) return;
+        if (!ygo.allyMon) { if (typeof toast === 'function') toast('Hãy triệu hồi 1 Quái Thú lên sân trước khi tấn công!', 'gold'); return; }
+        if (ygo.enemyMon) {
+            if (ygo.allyMon.atk >= ygo.enemyMon.atk) {
+                const diff = Math.max(400, ygo.allyMon.atk - ygo.enemyMon.atk);
+                ygo.enemyLp = Math.max(0, ygo.enemyLp - diff);
+                ygo.log = `💥 ${ygo.allyMon.name} (ATK ${ygo.allyMon.atk}) tiêu diệt ${ygo.enemyMon.name} (ATK ${ygo.enemyMon.atk}) và trừ -${diff} LP địch!`;
+                ygo.enemyMon = null;
+            } else {
+                const diff = ygo.enemyMon.atk - ygo.allyMon.atk;
+                ygo.allyLp = Math.max(0, ygo.allyLp - diff);
+                ygo.log = `⚠️ ${ygo.allyMon.name} yếu hơn ${ygo.enemyMon.name} nên bị phá hủy (-${diff} LP)!`;
+                ygo.allyMon = null;
+            }
+        } else {
+            const direct = Math.min(2000, ygo.allyMon.atk);
+            ygo.enemyLp = Math.max(0, ygo.enemyLp - direct);
+            ygo.log = `🔥 DIRECT ATTACK! ${ygo.allyMon.name} đánh thẳng vào đối thủ gây -${direct} LP!`;
+        }
+        if (ygo.enemyLp <= 0) {
+            ygo.over = true;
+            ygo.log = '🏆 YOU WIN THE DUEL! Đối thủ cạn 0 LP — Bạn là Vua Trò Chơi Tiếng Anh!';
+            addArenaWin(60, '🃏 Thắng ván bài Yu-Gi-Oh! +60 EXP!');
+            renderV49();
+            return;
+        }
+        ygoEnemyTurn();
+    };
+
+    function ygoEnemyTurn() {
+        if (!ygo.enemyMon) {
+            ygo.enemyMon = { ...YGO_ENEMY_MONS[Math.floor(Math.random() * YGO_ENEMY_MONS.length)] };
+            ygo.log += ` • 👹 Đối thủ triệu hồi ${ygo.enemyMon.icon} ${ygo.enemyMon.name} (ATK ${ygo.enemyMon.atk})!`;
+        } else if (ygo.trapSet) {
+            ygo.trapSet = false;
+            ygo.enemyMon = null;
+            ygo.enemyLp = Math.max(0, ygo.enemyLp - 1000);
+            ygo.log += ' • 🪞 BẪY MIRROR FORCE KÍCH HOẠT! Hủy diệt quái địch và phản -1000 LP!';
+            if (ygo.enemyLp <= 0) {
+                ygo.over = true;
+                ygo.log = '🏆 MIRROR FORCE KẾT LIỄU! Bạn chiến thắng ngoạn mục!';
+                addArenaWin(60, '🪞 Phản đòn Mirror Force thắng trận! +60 EXP!');
+            }
+        } else {
+            const dmg = ygo.allyMon ? Math.max(300, ygo.enemyMon.atk - ygo.allyMon.atk) : 900;
+            if (!ygo.allyMon || ygo.enemyMon.atk > ygo.allyMon.atk) {
+                ygo.allyLp = Math.max(0, ygo.allyLp - dmg);
+                if (ygo.allyMon && ygo.enemyMon.atk > ygo.allyMon.atk) ygo.allyMon = null;
+                ygo.log += ` • 👹 ${ygo.enemyMon.name} tấn công gây -${dmg} LP!`;
+            } else {
+                ygo.log += ` • 🛡️ ${ygo.allyMon.name} chặn đứng đòn công của đối thủ!`;
+            }
+        }
+        if (ygo.hand.length < 4) ygo.hand.push(...drawCards(1));
+        if (ygo.allyLp <= 0) {
+            ygo.over = true;
+            ygo.log = '💀 LP của bạn đã về 0! Bấm "Chơi lại" để đấu ván bài mới!';
+        }
+        renderV49();
+    }
+
+    // =========================================================================
+    // SHARED ROUTER & RENDERER FOR ALL 4 MODES
+    // =========================================================================
+    window.v49AnswerQ = function (idx) {
+        if (!v49ActiveQ) return;
+        if (idx === v49ActiveQ.qObj.ans) v49ActiveQ.onSuccess();
+        else v49ActiveQ.onFail();
+    };
+
+    window.v49SwitchMode = function (mode) {
+        v49CurMode = mode;
+        v49ActiveQ = null;
+        ['v49TabPoke', 'v49TabYgo', 'v48TabMoba', 'v48TabChess'].forEach(id => {
+            document.getElementById(id)?.classList.remove('btn-jade');
+        });
+        const activeId = { poke: 'v49TabPoke', ygo: 'v49TabYgo', moba: 'v48TabMoba', chess: 'v48TabChess' }[mode];
+        document.getElementById(activeId)?.classList.add('btn-jade');
+
+        if (mode === 'moba' || mode === 'chess') {
+            if (typeof window.v48SwitchArenaMode === 'function') window.v48SwitchArenaMode(mode);
+            return;
+        }
+        if (mode === 'poke' && !poke) initPoke();
+        if (mode === 'ygo' && !ygo) initYgo();
+        renderV49();
+    };
+
+    window.v49OpenArena = function (mode) {
+        document.getElementById('v48ArenaModal')?.classList.remove('hidden');
+        window.v49SwitchMode(mode || 'poke');
+    };
+
+    window.v49RestartCurrent = function () {
+        if (v49CurMode === 'poke') { initPoke(); renderV49(); }
+        else if (v49CurMode === 'ygo') { initYgo(); renderV49(); }
+        else if (typeof window.v48Restart === 'function') window.v48Restart();
+    };
+
+    function renderV49Q() {
+        if (!v49ActiveQ) return '';
+        const q = v49ActiveQ.qObj;
+        return `
+            <div class="v48-q-card">
+                <div class="row-between" style="gap:6px;">
+                    <span style="font-size:11.5px;font-weight:800;color:#38bdf8;">${v49ActiveQ.title}</span>
+                    <button type="button" class="btn btn-xs" onclick="if(typeof v47SpeakFast==='function')v47SpeakFast(${JSON.stringify(q.audio)})">🔊 Nghe</button>
+                </div>
+                <div style="font-size:14px;font-weight:800;line-height:1.45;">${q.q}</div>
+                <div class="stack-xs">
+                    ${q.opts.map((o, i) => `
+                        <button type="button" class="btn btn-sm" style="justify-content:flex-start;text-align:left;white-space:normal;line-height:1.35;"
+                            onclick="v49AnswerQ(${i})"><b>${String.fromCharCode(65 + i)}.</b>&nbsp;${o}</button>
+                    `).join('')}
+                </div>
+            </div>`;
+    }
+
+    function hpColor(pct) { return pct > 50 ? '#10b981' : (pct > 25 ? '#f59e0b' : '#ef4444'); }
+
+    function renderV49() {
+        const body = document.getElementById('v48ArenaBody');
+        if (!body) return;
+
+        if (v49CurMode === 'poke') {
+            const mon = poke.team[poke.activeIdx];
+            const ePct = Math.round(poke.enemy.hp / poke.enemy.maxHp * 100);
+            const aPct = Math.round(mon.hp / mon.maxHp * 100);
+            const left = `
+                <div class="stack-sm">
+                    <div class="v49-poke-stage">
+                        <div class="v49-mon-row">
+                            <div style="flex:1;min-width:0;">
+                                <div style="font-size:13px;font-weight:800;">${poke.enemy.name} <span class="muted-xs">Lv.${poke.enemy.lv} • Hệ ${poke.enemy.elem}</span></div>
+                                <div class="v49-hp-track"><div class="v49-hp-fill" style="width:${ePct}%;background:${hpColor(ePct)};"></div></div>
+                                <div style="font-size:10.5px;margin-top:3px;opacity:0.85;">HP: ${poke.enemy.hp}/${poke.enemy.maxHp}</div>
+                            </div>
+                            <div class="v49-mon-sprite">${poke.enemy.icon}</div>
+                        </div>
+                        <div class="v49-mon-row">
+                            <div class="v49-mon-sprite">${mon.icon}</div>
+                            <div style="flex:1;min-width:0;">
+                                <div style="font-size:13px;font-weight:800;">${mon.name} <span class="muted-xs">Hệ ${mon.elem} (Khắc ${mon.strongVs})</span></div>
+                                <div class="v49-hp-track"><div class="v49-hp-fill" style="width:${aPct}%;background:${hpColor(aPct)};"></div></div>
+                                <div style="font-size:10.5px;margin-top:3px;opacity:0.85;">HP: ${mon.hp}/${mon.maxHp} • 🔴 Bóng: ${poke.balls} • 📖 Pokédex: ${poke.caughtCount}</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="v48-log">${poke.log}</div>
+                </div>`;
+
+            const right = v49ActiveQ ? renderV49Q() : `
+                <div class="stack-sm">
+                    <div class="v48-skills">
+                        <button type="button" class="v48-skill-btn" ${poke.over ? 'disabled' : ''} onclick="v49PokeAction('quick')">
+                            <div style="font-size:12.5px;font-weight:800;">⚔️ Đánh Nhanh (18 DMG)</div>
+                            <div class="muted-xs">Câu từ vựng nhanh • Dễ trúng</div>
+                        </button>
+                        <button type="button" class="v48-skill-btn ult" ${poke.over ? 'disabled' : ''} onclick="v49PokeAction('special')">
+                            <div style="font-size:12.5px;font-weight:800;">💥 ${mon.skill}</div>
+                            <div class="muted-xs">Ngữ pháp/Colloc • 28 DMG (×1.5 khắc hệ!)</div>
+                        </button>
+                        <button type="button" class="v48-skill-btn" ${poke.over || poke.balls <= 0 ? 'disabled' : ''} onclick="v49PokeAction('catch')">
+                            <div style="font-size:12.5px;font-weight:800;">🔴 Ném Pokéball (${poke.balls})</div>
+                            <div class="muted-xs">Bắt thú vào Pokédex (HP địch &lt;45% dễ bắt)</div>
+                        </button>
+                        <button type="button" class="v48-skill-btn" onclick="v49RestartCurrent()">
+                            <div style="font-size:12.5px;font-weight:800;">🌿 Gặp Thú Mới</div>
+                            <div class="muted-xs">Hồi full HP đội &amp; tìm Boss khác</div>
+                        </button>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${poke.team.map((tm, i) => `
+                            <button type="button" class="btn btn-xs ${i === poke.activeIdx ? 'btn-jade' : ''}" ${tm.hp <= 0 ? 'disabled' : ''}
+                                onclick="v49PokeSwitch(${i})">${tm.icon} ${tm.name} (${tm.hp})</button>
+                        `).join('')}
+                    </div>
+                </div>`;
+
+            body.innerHTML = `<div class="v48-split">${left}${right}</div>`;
+        } else if (v49CurMode === 'ygo') {
+            const left = `
+                <div class="stack-sm">
+                    <div class="v48-hud" style="grid-template-columns:1fr 1fr;">
+                        <div class="v48-stat-box"><div class="v48-stat-val" style="color:#10b981;">💚 ${ygo.allyLp} LP</div><div class="v48-stat-lbl">Điểm Gốc Của Bạn</div></div>
+                        <div class="v48-stat-box"><div class="v48-stat-val" style="color:#f43f5e;">❤️ ${ygo.enemyLp} LP</div><div class="v48-stat-lbl">Điểm Gốc Đối Thủ</div></div>
+                    </div>
+                    <div class="v49-ygo-field">
+                        <div class="v49-ygo-slot ${ygo.enemyMon ? 'filled' : ''}">
+                            <div>
+                                <div style="font-size:10px;opacity:0.75;">SÂN ĐỐI THỦ</div>
+                                <div style="font-size:13px;font-weight:800;">${ygo.enemyMon ? `${ygo.enemyMon.icon} ${ygo.enemyMon.name}` : '— Trống (Đánh trực tiếp được!) —'}</div>
+                            </div>
+                            ${ygo.enemyMon ? `<span class="pill pill-gold" style="font-size:11px;">ATK ${ygo.enemyMon.atk}</span>` : ''}
+                        </div>
+                        <div class="v49-ygo-slot ${ygo.allyMon ? 'filled' : ''}">
+                            <div>
+                                <div style="font-size:10px;opacity:0.75;">SÂN CỦA BẠN ${ygo.trapSet ? '• 🪞 Đang úp Mirror Force' : ''}</div>
+                                <div style="font-size:13px;font-weight:800;">${ygo.allyMon ? `${ygo.allyMon.icon} ${ygo.allyMon.name}` : '— Chưa triệu hồi quái —'}</div>
+                            </div>
+                            ${ygo.allyMon ? `<span class="pill" style="background:rgba(16,185,129,0.25);color:#6ee7b7;font-size:11px;">ATK ${ygo.allyMon.atk}</span>` : ''}
+                        </div>
+                        <div style="display:flex;gap:6px;">
+                            <button type="button" class="btn btn-sm btn-jade" style="flex:1;" ${ygo.over || !ygo.allyMon || v49ActiveQ ? 'disabled' : ''} onclick="v49YgoAttack()">⚔️ Tấn Công (Battle Phase)</button>
+                            <button type="button" class="btn btn-sm" onclick="v49RestartCurrent()">↺ Ván mới</button>
+                        </div>
+                    </div>
+                    <div class="v48-log">${ygo.log}</div>
+                </div>`;
+
+            const right = v49ActiveQ ? renderV49Q() : `
+                <div class="stack-sm">
+                    <div style="font-size:12px;font-weight:800;">🃏 Bài Trên Tay (${ygo.hand.length} lá — Chạm để triệu hồi/kích hoạt)</div>
+                    <div class="v49-ygo-hand">
+                        ${ygo.hand.map((c, i) => `
+                            <button type="button" class="v49-ygo-card ${c.kind}" ${ygo.over ? 'disabled' : ''} onclick="v49YgoPlayCard(${i})">
+                                <div style="font-size:13px;font-weight:800;">${c.icon} ${c.name}</div>
+                                <div style="font-size:10.5px;opacity:0.85;">${c.desc}</div>
+                                <div style="font-size:9.5px;color:#fde68a;margin-top:2px;">${c.kind === 'monster' ? `Triệu hồi • Cấp ${c.lv}` : (c.kind === 'spell' ? '✨ Bài Phép' : '🪞 Bài Bẫy')}</div>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>`;
+
+            body.innerHTML = `<div class="v48-split">${left}${right}</div>`;
+        }
     }
 })();
 </script>
