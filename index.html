@@ -5860,6 +5860,25 @@ html:not(.dark) .v46-tag { color: #1d4ed8; background: rgba(37, 99, 235, 0.12); 
 .v49-ygo-card:disabled { opacity: 0.45; cursor: not-allowed; }
 </style>
 
+
+<style id="v50FixTopGapAndHeader">
+/* V50: Eliminate double env(safe-area-inset-top) gap at top of all overlays */
+.v39-overlay {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+.v39-overlay > .v39-top-bar {
+    padding-top: max(8px, env(safe-area-inset-top)) !important;
+    padding-bottom: 8px !important;
+    padding-left: max(12px, env(safe-area-inset-left)) !important;
+    padding-right: max(12px, env(safe-area-inset-right)) !important;
+}
+/* Hide duplicate yellow YouTube/Studio button in Video Player top bar (already in 5-source strip below) */
+#v39AudioFallbackBtn {
+    display: none !important;
+}
+</style>
+
 </head>
 <body>
 
@@ -7608,9 +7627,28 @@ html:not(.dark) .v46-tag { color: #1d4ed8; background: rgba(37, 99, 235, 0.12); 
                             <button type="button" class="btn btn-xs" data-v46-cf="A1-A2" onclick="v46FilterCartoons('A1-A2')">A1–A2</button>
                             <button type="button" class="btn btn-xs" data-v46-cf="B1" onclick="v46FilterCartoons('B1')">B1</button>
                             <button type="button" class="btn btn-xs" data-v46-cf="B2" onclick="v46FilterCartoons('B2')">B2</button>
+                            <button type="button" class="btn btn-xs" data-v46-cf="CN" onclick="v46FilterCartoons('CN')">📺 Cartoon Network</button>
                         </div>
                     </div>
                     <div id="v46CartoonsGrid" class="v46-grid"></div>
+                </div>
+
+
+                <!-- V51: Tâm Lý Học, Thuyết Phục & Phòng Chống Thao Túng (Video Dài) -->
+                <div id="v51PsychCard" class="card stack-sm">
+                    <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                        <div>
+                            <h3 class="title-sm">🧠 Tâm Lý Học &amp; Thao Túng Tâm Lý (Video Dài)</h3>
+                            <p class="muted-xs">Phân tích thuyết phục, ngôn ngữ cơ thể FBI, thiên kiến nhận thức • Phụ đề song ngữ</p>
+                        </div>
+                        <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                            <button type="button" class="btn btn-xs btn-jade" data-v51-pf="all" onclick="v51FilterPsych('all')">Tất cả</button>
+                            <button type="button" class="btn btn-xs" data-v51-pf="Thao túng" onclick="v51FilterPsych('Thao túng')">Thao túng</button>
+                            <button type="button" class="btn btn-xs" data-v51-pf="Đọc vị FBI" onclick="v51FilterPsych('Đọc vị FBI')">Đọc vị FBI</button>
+                            <button type="button" class="btn btn-xs" data-v51-pf="Tư duy" onclick="v51FilterPsych('Tư duy')">Tư duy</button>
+                        </div>
+                    </div>
+                    <div id="v51PsychGrid" class="v46-grid"></div>
                 </div>
 
                 <!-- V46: Kho Truyện Song Ngữ Đa Thể Loại -->
@@ -32890,7 +32928,7 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
     const V46_CARTOONS = [
         {
             id: 'ct_peppa',
-            ytId: 'e3Y2_t3W4S0',
+            ytId: 'WdvGYRaRHUs',
             emoji: '🐷',
             level: 'A1',
             filterLv: 'A1-A2',
@@ -32932,7 +32970,7 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
         },
         {
             id: 'ct_nemo',
-            ytId: '0Hkn-LSh7es',
+            ytId: 'E-ZF5r1F7nY',
             emoji: '🐠',
             level: 'A2',
             filterLv: 'A1-A2',
@@ -32974,7 +33012,7 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
         },
         {
             id: 'ct_kungfupanda',
-            ytId: 'eR8b64G1G1g',
+            ytId: 'YJcBqwKq0qw',
             emoji: '🐼',
             level: 'B1',
             filterLv: 'B1',
@@ -35221,6 +35259,372 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
 
             body.innerHTML = `<div class="v48-split">${left}${right}</div>`;
         }
+    }
+})();
+</script>
+
+
+<script id="v50MigrateCartoonYtIds">
+(function () {
+    const ID_FIX = {
+        'ct_kungfupanda': 'YJcBqwKq0qw',
+        'ct_nemo': 'E-ZF5r1F7nY',
+        'ct_peppa': 'WdvGYRaRHUs'
+    };
+    try {
+        const raw = localStorage.getItem('v39_custom_videos_v1');
+        if (raw) {
+            const arr = JSON.parse(raw);
+            let changed = false;
+            arr.forEach(v => {
+                if (v && ID_FIX[v.id] && v.ytId !== ID_FIX[v.id]) {
+                    v.ytId = ID_FIX[v.id];
+                    changed = true;
+                }
+            });
+            if (changed) localStorage.setItem('v39_custom_videos_v1', JSON.stringify(arr));
+        }
+    } catch (e) {}
+})();
+</script>
+
+
+<style id="v51PsychCardStyle">
+#v51PsychCard { display: flex !important; flex-direction: column !important; }
+#v51PsychCard > .v46-grid { display: grid !important; }
+</style>
+<script id="v51CartoonNetworkAndPsychologyEngine">
+(function () {
+    const V51_CN_VIDEOS = [
+        {
+            id: 'cn_adventure_time',
+            ytId: 'LKrX0jdLSLM',
+            emoji: '🗡️',
+            level: 'B1',
+            filterLv: 'CN',
+            title: 'Adventure Time: Season 1 Full Compilation (Cartoon Network)',
+            viTitle: 'Giờ Phiêu Lưu (CN) • Tuyển Tập Dài Mùa 1',
+            channel: 'Cartoon Network Official • Video dài',
+            topic: 'Cartoon Network • Phiêu lưu • B1',
+            duration: '60:00+',
+            color: 'linear-gradient(135deg,#0284c7,#22c55e)',
+            lines: [
+                { t: 5, en: 'Finn and Jake explore the Land of Ooo, turning everyday quests into wild adventures.', vi: 'Finn và Jake khám phá vùng đất Ooo, biến những nhiệm vụ thường ngày thành cuộc phiêu lưu kỳ thú.' },
+                { t: 15, en: 'Sucking at something is the first step toward being sort of good at something.', vi: 'Làm dở một việc chính là bước đầu tiên để trở nên khá hơn ở việc đó.' },
+                { t: 26, en: 'Even when a monster looks terrifying, Finn stands his ground to protect his friends.', vi: 'Ngay cả khi quái vật trông đáng sợ, Finn vẫn đứng vững để bảo vệ bạn bè.' },
+                { t: 38, en: 'Jake reminds him that staying calm and using humor often solves what brute force cannot.', vi: 'Jake nhắc cậu rằng giữ bình tĩnh và sự hài hước thường giải quyết được điều vũ lực không làm nổi.' },
+                { t: 50, en: 'Real heroes are not fearless; they act bravely even when their knees are shaking.', vi: 'Anh hùng thật sự không phải không biết sợ; họ vẫn hành động dũng cảm ngay cả khi đầu gối run rẩy.' }
+            ]
+        },
+        {
+            id: 'cn_ben10',
+            ytId: 'kbhzox0gcgc',
+            emoji: '⌚',
+            level: 'A2–B1',
+            filterLv: 'CN',
+            title: 'Classic Ben 10: Season 1 Episodes 1–7 Marathon (Cartoon Network)',
+            viTitle: 'Ben 10 Cổ Điển (CN) • Tập 1–7 Video Dài',
+            channel: 'Ben 10 Official • Video dài',
+            topic: 'Cartoon Network • Hành động • A2–B1',
+            duration: '45:00+',
+            color: 'linear-gradient(135deg,#15803d,#84cc16)',
+            lines: [
+                { t: 4, en: 'During summer road trip with Grandpa Max and Gwen, ten-year-old Ben discovers the Omnitrix.', vi: 'Trong chuyến du lịch hè cùng Ông nội Max và Gwen, cậu bé mười tuổi Ben phát hiện đồng hồ Omnitrix.' },
+                { t: 14, en: 'The alien device locks onto his wrist, letting him transform into ten extraordinary heroes.', vi: 'Thiết bị ngoài hành tinh khóa chặt vào cổ tay cậu, cho phép biến hình thành mười anh hùng phi thường.' },
+                { t: 25, en: 'At first Ben treats his powers like a game, until dangerous villains target innocent towns.', vi: 'Ban đầu Ben coi sức mạnh như trò chơi, cho đến khi ác nhân nguy hiểm nhắm vào thị trấn vô tội.' },
+                { t: 36, en: 'Grandpa Max teaches him that the watch does not make a hero—his choices and discipline do.', vi: 'Ông Max dạy cậu rằng chiếc đồng hồ không tạo nên anh hùng—mà chính là lựa chọn và kỷ luật của cậu.' },
+                { t: 48, en: 'It is hero time! Teamwork with Gwen saves the day whenever raw power falls short.', vi: 'Đến giờ biến hình rồi! Sự phối hợp cùng Gwen luôn cứu nguy mỗi khi sức mạnh đơn thuần không đủ.' }
+            ]
+        },
+        {
+            id: 'cn_webarebears',
+            ytId: 'boOzKLyomJo',
+            emoji: '🐻',
+            level: 'A2',
+            filterLv: 'CN',
+            title: 'We Bare Bears: Every Episode of Season 1 (Cartoon Network)',
+            viTitle: 'Chúng Tôi Đơn Giản Là Gấu (CN) • Trọn Mùa 1',
+            channel: 'We Bare Bears Official • Video dài',
+            topic: 'Cartoon Network • Giao tiếp hàng ngày • A2',
+            duration: '90:00+',
+            color: 'linear-gradient(135deg,#92400e,#f59e0b)',
+            lines: [
+                { t: 4, en: 'Grizzly, Panda, and Ice Bear are three adopted brothers trying to fit into modern city life.', vi: 'Grizzly, Panda và Gấu Trắng là ba anh em nuôi đang cố hòa nhập với nhịp sống thành thị hiện đại.' },
+                { t: 15, en: 'Grizzly is loud and endlessly optimistic, always coming up with ambitious plans.', vi: 'Grizzly sôi nổi và lạc quan bất tận, lúc nào cũng nghĩ ra những kế hoạch đầy tham vọng.' },
+                { t: 26, en: 'Panda worries constantly about his smartphone, social media likes, and awkward conversations.', vi: 'Panda luôn lo lắng về điện thoại, lượt thích mạng xã hội và những cuộc trò chuyện ngượng ngùng.' },
+                { t: 37, en: 'Ice Bear speaks in short, calm sentences while secretly mastering cooking, coding, and martial arts.', vi: 'Gấu Trắng nói những câu ngắn điềm tĩnh trong khi âm thầm thông thạo nấu ăn, lập trình và võ thuật.' },
+                { t: 48, en: 'No matter how chaotic the day gets, stacking together as a Bear Stack gets them home safely.', vi: 'Dù một ngày có hỗn loạn đến đâu, xếp chồng lên nhau làm tháp Gấu vẫn đưa cả ba về nhà an toàn.' }
+            ]
+        },
+        {
+            id: 'cn_gumball',
+            ytId: '_z4QPGazRec',
+            emoji: '🐱',
+            level: 'B1',
+            filterLv: 'CN',
+            title: 'The Amazing World of Gumball: Full Season 2 in 4K (CN)',
+            viTitle: 'Thế Giới Kỳ Diệu Của Gumball (CN) • Full Mùa 2',
+            channel: 'Gumball Official • Video dài',
+            topic: 'Cartoon Network • Hài hước & Slang • B1',
+            duration: '120:00+',
+            color: 'linear-gradient(135deg,#0ea5e9,#ec4899)',
+            lines: [
+                { t: 5, en: 'In the absurd town of Elmore, Gumball and Darwin turn simple school problems into hilarious chaos.', vi: 'Ở thị trấn kỳ quặc Elmore, Gumball và Darwin biến chuyện trường lớp đơn giản thành hỗn loạn cười ra nước mắt.' },
+                { t: 16, en: 'Fast dialogue and clever wordplay make Gumball awesome training for natural spoken English.', vi: 'Lời thoại nhanh và lối chơi chữ thông minh khiến Gumball thành bài luyện nghe tiếng Anh cực đỉnh.' },
+                { t: 28, en: 'Whenever Gumball tries a lazy shortcut, his genius little sister Anais sees right through it.', vi: 'Mỗi khi Gumball định đi đường tắt lười biếng, cô em gái thiên tài Anais đều nhìn thấu ngay lập tức.' },
+                { t: 40, en: 'Behind all the jokes, the Watterson family always sticks together when it truly counts.', vi: 'Đằng sau mọi trò đùa, gia đình Watterson vẫn luôn sát cánh bên nhau vào lúc quan trọng nhất.' }
+            ]
+        },
+        {
+            id: 'cn_regularshow',
+            ytId: 'wLvHBsAEqsI',
+            emoji: '🦝',
+            level: 'B1–B2',
+            filterLv: 'CN',
+            title: 'Regular Show: Over 2 Hours Mega Compilation (Cartoon Network)',
+            viTitle: 'Regular Show (CN) • Tuyển Tập Dài Hơn 2 Giờ',
+            channel: 'Regular Show Official • Video dài',
+            topic: 'Cartoon Network • Phản xạ & Thành ngữ • B1–B2',
+            duration: '125:00+',
+            color: 'linear-gradient(135deg,#4f46e5,#06b6d4)',
+            lines: [
+                { t: 5, en: 'Mordecai and Rigby are two park groundskeepers who will do almost anything to avoid chores.', vi: 'Mordecai và Rigby là hai nhân viên công việc vặt sẵn sàng làm đủ trò để trốn việc.' },
+                { t: 16, en: 'Every episode starts completely ordinary and escalates into a surreal cosmic crisis within five minutes.', vi: 'Mỗi tập phim bắt đầu rất bình thường rồi leo thang thành khủng hoảng vũ trụ chỉ sau năm phút.' },
+                { t: 28, en: 'Their boss Benson loses his temper daily, yet secretly respects them when they own up to mistakes.', vi: 'Sếp Benson nổi trận lôi đình mỗi ngày, nhưng thầm tôn trọng khi cả hai dám nhận lỗi.' },
+                { t: 40, en: 'Listening to their casual banter builds real-life American idioms, phrasal verbs, and natural rhythm.', vi: 'Nghe những màn đối đáp đời thường của họ giúp ngấm thành ngữ, cụm động từ và nhịp điệu chuẩn Mỹ.' }
+            ]
+        }
+    ];
+
+    const V51_PSYCH_VIDEOS = [
+        {
+            id: 'psy_dark_doc',
+            ytId: 'U2e7kPAkRM8',
+            emoji: '🎭',
+            cat: 'Thao túng',
+            level: 'B2–C1',
+            title: 'Dark Psychology: Psychological Tricks & How to Spot Manipulation',
+            viTitle: 'Tâm Lý Học Đen: Nhận Diện & Hóa Giải Chiêu Thao Túng',
+            channel: 'Psychology Documentary • Video dài',
+            topic: 'Tâm lý học • Phòng chống thao túng • B2–C1',
+            duration: '35:00+',
+            color: 'linear-gradient(135deg,#1e1b4b,#7f1d1d)',
+            lines: [
+                { t: 5, en: 'Psychological manipulation rarely relies on force; it quietly exploits emotion, guilt, and urgency.', vi: 'Thao túng tâm lý hiếm khi dùng vũ lực; nó âm thầm khai thác cảm xúc, cảm giác tội lỗi và sự gấp gáp.' },
+                { t: 18, en: 'Gaslighting works by making a person doubt their own memory, judgment, and perception of reality.', vi: 'Gaslighting hoạt động bằng cách khiến nạn nhân nghi ngờ chính trí nhớ, phán đoán và nhận thức thực tế của mình.' },
+                { t: 32, en: 'Creating artificial scarcity or time pressure shuts down rational thinking and triggers impulsive agreement.', vi: 'Tạo sự khan hiếm giả tạo hoặc áp lực thời gian sẽ tắt tư duy lý trí và kích hoạt sự đồng ý bốc đồng.' },
+                { t: 46, en: 'Love-bombing followed by sudden withdrawal hooks the brain into seeking validation from the manipulator.', vi: 'Dội bom khen ngợi rồi đột ngột lạnh nhạt khiến não bộ bị cuốn vào việc tìm kiếm sự công nhận từ kẻ thao túng.' },
+                { t: 60, en: 'The strongest defense is pausing before deciding, naming the tactic calmly, and holding firm boundaries.', vi: 'Lá chắn mạnh nhất là tạm dừng trước khi quyết định, gọi tên chiến thuật thật bình tĩnh và giữ vững ranh giới.' }
+            ]
+        },
+        {
+            id: 'psy_cialdini_full',
+            ytId: 'XKduR-Q5NPM',
+            emoji: '🧲',
+            cat: 'Thao túng',
+            level: 'B2–C1',
+            title: 'Dr. Robert Cialdini: The New Psychology of Persuasion (Full Talk)',
+            viTitle: 'GS. Robert Cialdini: 7 Nguyên Lý Thuyết Phục & Ảnh Hưởng (Full)',
+            channel: 'Human Potential Lab • Bài giảng dài',
+            topic: 'Tâm lý thuyết phục • Cialdini • B2–C1',
+            duration: '48:00+',
+            color: 'linear-gradient(135deg,#312e81,#2563eb)',
+            lines: [
+                { t: 5, en: 'Reciprocity means humans feel a deep psychological obligation to return favors given to them first.', vi: 'Nguyên lý Đáp trả cho thấy con người luôn có cảm giác nghĩa vụ sâu sắc phải trả ơn khi nhận điều gì trước.' },
+                { t: 18, en: 'Social proof drives us to look at what people around us are doing whenever we feel uncertain.', vi: 'Bằng chứng xã hội thúc đẩy ta nhìn theo hành động số đông mỗi khi cảm thấy không chắc chắn.' },
+                { t: 32, en: 'Authority cues—such as titles, uniforms, or calm certainty—trigger automatic compliance without scrutiny.', vi: 'Tín hiệu uy quyền—như chức danh, đồng phục hay sự tự tin điềm tĩnh—kích hoạt sự tuân theo tự động.' },
+                { t: 46, en: 'Commitment and consistency explain why getting someone to say "yes" to a small step leads to big commitments.', vi: 'Cam kết và nhất quán giải thích vì sao khiến ai đó gật đầu ở bước nhỏ sẽ dẫn tới cam kết lớn hơn nhiều.' },
+                { t: 60, en: 'Understanding these seven levers lets you communicate ethically while instantly spotting hidden pressure.', vi: 'Hiểu rõ bảy đòn bẩy này giúp bạn giao tiếp thuyết phục có đạo đức và nhận ra ngay áp lực ngầm.' }
+            ]
+        },
+        {
+            id: 'psy_fbi_wired',
+            ytId: 'VAB9cUlGrRo',
+            emoji: '🕵️',
+            cat: 'Đọc vị FBI',
+            level: 'B2',
+            title: 'Former FBI Agent Joe Navarro: Reading Facial Expressions & Cues',
+            viTitle: 'Cựu Đặc Vụ FBI Joe Navarro: Đọc Vị Biểu Cảm & Ngôn Ngữ Cơ Thể',
+            channel: 'WIRED • Phân tích chuyên sâu',
+            topic: 'Đọc vị FBI • Tâm lý hành vi • B2',
+            duration: '22:00+',
+            color: 'linear-gradient(135deg,#0f172a,#0284c7)',
+            lines: [
+                { t: 5, en: 'There is no single gesture that proves deception; experts look for sudden shifts from a person’s baseline.', vi: 'Không có một cử chỉ đơn lẻ nào chứng minh sự nói dối; chuyên gia quan sát sự lệch đột ngột khỏi trạng thái nền.' },
+                { t: 18, en: 'Pacifying behaviors—like touching the neck or rubbing hands—reveal rising psychological discomfort.', vi: 'Hành vi tự trấn an—như chạm cổ hay xoa tay—tiết lộ sự bất an tâm lý đang tăng cao.' },
+                { t: 32, en: 'Compressed lips and subtle eye-blocking happen milliseconds after a person hears something unsettling.', vi: 'Mím chặt môi và nheo/che mắt thoáng qua xảy ra chỉ vài mili giây sau khi ai đó nghe điều khó chịu.' },
+                { t: 46, en: 'Watching clusters of nonverbal cues alongside spoken words gives a far more accurate read of true intent.', vi: 'Quan sát tổ hợp nhiều tín hiệu phi ngôn ngữ kết hợp lời nói cho cái nhìn chuẩn xác hơn hẳn về ý định thật.' }
+            ]
+        },
+        {
+            id: 'psy_lynne_tedx',
+            ytId: 'W3P3rT0j2gQ',
+            emoji: '👁️',
+            cat: 'Đọc vị FBI',
+            level: 'B1–B2',
+            title: 'Reading Minds Through Body Language | Lynne Franklin | TEDx',
+            viTitle: 'Đọc Vị Suy Nghĩ Qua Ngôn Ngữ Cơ Thể (TEDx • 7.8M Views)',
+            channel: 'TEDx Talks • Full Talk',
+            topic: 'Ngôn ngữ cơ thể • Thuyết phục • B1–B2',
+            duration: '18:00',
+            color: 'linear-gradient(135deg,#7c3aed,#db2777)',
+            lines: [
+                { t: 5, en: 'Most people unconsciously signal how they process information through their posture, eyes, and word choices.', vi: 'Đa số mọi người vô thức bộc lộ cách họ xử lý thông tin qua tư thế, ánh mắt và cách dùng từ.' },
+                { t: 18, en: 'Building genuine rapport starts by matching the other person’s pace rather than forcing your own.', vi: 'Xây dựng sự đồng điệu thực sự bắt đầu từ việc hòa nhịp tốc độ với đối phương thay vì áp đặt nhịp của mình.' },
+                { t: 32, en: 'When someone feels deeply understood, their defensive barrier drops naturally without any tricks.', vi: 'Khi ai đó cảm thấy được thấu hiểu sâu sắc, hàng rào phòng vệ của họ tự hạ xuống mà không cần mánh khóe.' },
+                { t: 46, en: 'Listening closely for emotional cues turns tense confrontations into calm, productive conversations.', vi: 'Lắng nghe kỹ các tín hiệu cảm xúc biến cuộc đối đầu căng thẳng thành cuộc trò chuyện điềm tĩnh và hiệu quả.' }
+            ]
+        },
+        {
+            id: 'psy_rich_influence',
+            ytId: 't_CEXuoSEZU',
+            emoji: '🧠',
+            cat: 'Đọc vị FBI',
+            level: 'B1–B2',
+            title: 'How Reading Body Language Helps Influence People | TEDx',
+            viTitle: 'Cách Đọc Ngôn Ngữ Cơ Thể Giúp Tạo Ảnh Hưởng (TEDx Full)',
+            channel: 'TEDx Talks • Full Talk',
+            topic: 'Tâm lý giao tiếp • Ảnh hưởng • B1–B2',
+            duration: '16:00',
+            color: 'linear-gradient(135deg,#0f766e,#0ea5e9)',
+            lines: [
+                { t: 5, en: 'Before you speak a single sentence, your stance, breathing, and eye contact have already framed the room.', vi: 'Trước khi bạn nói một câu nào, dáng đứng, nhịp thở và ánh mắt đã định hình ấn tượng của cả căn phòng.' },
+                { t: 18, en: 'Open palms and steady posture communicate safety and credibility far louder than loud arguments.', vi: 'Lòng bàn tay mở và tư thế vững vàng truyền tải sự an toàn và uy tín mạnh hơn nhiều lời tranh cãi ồn ào.' },
+                { t: 32, en: 'Noticing when someone angles their feet toward the exit tells you instantly that you have lost their interest.', vi: 'Nhận ra mũi chân ai đó hướng ra cửa báo ngay cho bạn biết bạn đã đánh mất sự hứng thú của họ.' },
+                { t: 46, en: 'True influence is never about dominating others; it is about reading the room and adapting with clarity.', vi: 'Ảnh hưởng thực sự không bao giờ là áp đảo người khác; mà là đọc vị bối cảnh và thích ứng sáng suốt.' }
+            ]
+        },
+        {
+            id: 'psy_cognitive_bias',
+            ytId: 'QKSoHJuy6zc',
+            emoji: '⚖️',
+            cat: 'Tư duy',
+            level: 'B2–C1',
+            title: 'Cognitive Biases in Decision Making | Full TEDx Lecture',
+            viTitle: 'Thiên Kiến Nhận Thức & Bẫy Tâm Lý Khi Ra Quyết Định (TEDx)',
+            channel: 'TEDx Talks • Tư duy phản biện',
+            topic: 'Tâm lý nhận thức • Ra quyết định • B2–C1',
+            duration: '17:00',
+            color: 'linear-gradient(135deg,#b45309,#dc2626)',
+            lines: [
+                { t: 5, en: 'Cognitive biases are systematic mental shortcuts our brains take that predictably distort our judgment.', vi: 'Thiên kiến nhận thức là những lối tắt tư duy có hệ thống của não bộ làm lệch lạc phán đoán một cách dễ đoán.' },
+                { t: 18, en: 'Confirmation bias makes us eagerly accept evidence that supports our beliefs while ignoring opposing facts.', vi: 'Thiên kiến xác nhận khiến ta hào hứng chấp nhận bằng chứng ủng hộ niềm tin sẵn có và phớt lờ sự thật trái chiều.' },
+                { t: 32, en: 'The anchoring effect causes the very first number we hear in a negotiation to pull every estimate afterward.', vi: 'Hiệu ứng mỏ neo khiến con số đầu tiên ta nghe trong cuộc đàm phán kéo lệch toàn bộ ước lượng phía sau.' },
+                { t: 46, en: 'Asking "What evidence would prove me wrong?" is the sharpest antidote against mental traps.', vi: 'Tự hỏi "Bằng chứng nào sẽ chứng minh mình sai?" là liều thuốc giải sắc bén nhất chống lại bẫy tâm lý.' }
+            ]
+        }
+    ];
+
+    let v51ActivePsychFilter = 'all';
+
+    function esc51(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function seedV51VideosToStore() {
+        try {
+            const raw = (typeof lsGet === 'function') ? lsGet('v39_custom_videos_v1', '[]') : (localStorage.getItem('v39_custom_videos_v1') || '[]');
+            const curV = JSON.parse(raw || '[]');
+            const ids = new Set(curV.map(x => x.id));
+            let changed = false;
+            [...V51_CN_VIDEOS, ...V51_PSYCH_VIDEOS].forEach(v => {
+                if (!ids.has(v.id)) { curV.push(v); ids.add(v.id); changed = true; }
+            });
+            if (changed) {
+                if (typeof lsSet === 'function') lsSet('v39_custom_videos_v1', JSON.stringify(curV));
+                else localStorage.setItem('v39_custom_videos_v1', JSON.stringify(curV));
+            }
+        } catch (e) {}
+    }
+
+    window.v51OpenVideo = function (vidId) {
+        seedV51VideosToStore();
+        if (typeof window.v39OpenVideoModeSheet === 'function') {
+            window.v39OpenVideoModeSheet(vidId);
+        } else if (typeof window.v39StartVideoSession === 'function') {
+            window.v39StartVideoSession('sub', 'medium');
+        }
+    };
+
+    function renderV51Psych() {
+        const grid = document.getElementById('v51PsychGrid');
+        if (!grid) return;
+        const list = V51_PSYCH_VIDEOS.filter(v => v51ActivePsychFilter === 'all' || v.cat === v51ActivePsychFilter);
+        grid.innerHTML = list.map(v => `
+            <button type="button" class="v46-item-card" onclick="v51OpenVideo('${v.id}')">
+                <div class="v46-poster" style="background:${v.color};">
+                    <span class="v46-poster-emoji">${v.emoji}</span>
+                    <span class="v46-poster-lv">${v.level}</span>
+                </div>
+                <div class="v46-meta">
+                    <div class="v46-title">${esc51(v.title)}</div>
+                    <div class="v46-sub">${esc51(v.viTitle)}</div>
+                    <div class="v46-tags">
+                        <span class="v46-tag">⏱ ${esc51(v.duration)}</span>
+                        <span class="v46-tag">${esc51(v.cat)}</span>
+                        <span class="v46-tag">🎧 Song ngữ</span>
+                    </div>
+                </div>
+            </button>`).join('');
+    }
+
+    window.v51FilterPsych = function (cat) {
+        v51ActivePsychFilter = cat;
+        document.querySelectorAll('[data-v51-pf]').forEach(b => b.classList.toggle('btn-jade', b.dataset.v51Pf === cat));
+        renderV51Psych();
+    };
+
+    // Append 5 Cartoon Network Long-Form Videos into #v46CartoonsGrid and hook v46FilterCartoons
+    function appendCnCards(filterVal) {
+        const grid = document.getElementById('v46CartoonsGrid');
+        if (!grid) return;
+        grid.querySelectorAll('[data-v51-cn="1"]').forEach(el => el.remove());
+        if (filterVal && filterVal !== 'all' && filterVal !== 'CN') return;
+        const fragHtml = V51_CN_VIDEOS.map(c => `
+            <button type="button" class="v46-item-card" data-v51-cn="1" onclick="v51OpenVideo('${c.id}')">
+                <div class="v46-poster" style="background:${c.color};">
+                    <span class="v46-poster-emoji">${c.emoji}</span>
+                    <span class="v46-poster-lv">CN</span>
+                </div>
+                <div class="v46-meta">
+                    <div class="v46-title">${esc51(c.title)}</div>
+                    <div class="v46-sub">${esc51(c.viTitle)}</div>
+                    <div class="v46-tags">
+                        <span class="v46-tag">📺 Cartoon Network</span>
+                        <span class="v46-tag">⏱ ${esc51(c.duration)}</span>
+                        <span class="v46-tag">6 chế độ</span>
+                    </div>
+                </div>
+            </button>`).join('');
+        grid.insertAdjacentHTML('afterbegin', fragHtml);
+    }
+
+    const origFilterCartoons = window.v46FilterCartoons;
+    window.v46FilterCartoons = function (lv) {
+        if (lv === 'CN') {
+            document.querySelectorAll('[data-v46-cf]').forEach(b => b.classList.toggle('btn-jade', b.dataset.v46Cf === 'CN'));
+            const grid = document.getElementById('v46CartoonsGrid');
+            if (grid) grid.innerHTML = '';
+            appendCnCards('CN');
+            return;
+        }
+        if (typeof origFilterCartoons === 'function') origFilterCartoons(lv);
+        appendCnCards(lv);
+    };
+
+    function bootV51() {
+        seedV51VideosToStore();
+        if (typeof window.v39RenderVideoList === 'function') {
+            try { window.v39RenderVideoList(); } catch (e) {}
+        }
+        renderV51Psych();
+        setTimeout(() => appendCnCards('all'), 180);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(bootV51, 280));
+    } else {
+        setTimeout(bootV51, 280);
     }
 })();
 </script>
