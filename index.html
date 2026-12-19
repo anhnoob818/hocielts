@@ -38640,5 +38640,287 @@ html, body {
 })();
 </script>
 
+
+<style id="v66AutoHideBarsStyle">
+/* === V66: AUTO-HIDE TOP PROFILE HEADER & BOTTOM DOCK ON SCROLL === */
+header.top-header.v25-pro-header,
+nav.bottom-nav {
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
+    will-change: transform, opacity;
+}
+body.v66-chrome-hidden header.top-header.v25-pro-header {
+    transform: translate3d(0, -140%, 0) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+body.v66-chrome-hidden nav.bottom-nav {
+    transform: translate3d(0, 145%, 0) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+</style>
+<script id="v66AutoHideAndInstantAudio">
+(function () {
+    // 1. SMART AUTO-HIDE TOP PROFILE HEADER & BOTTOM DOCK ON SCROLL
+    let lastY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    let ticking = false;
+    let accumDelta = 0;
+
+    function showChrome() {
+        document.body.classList.remove('v66-chrome-hidden');
+        accumDelta = 0;
+    }
+
+    function onScrollUpdate() {
+        ticking = false;
+        const y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        const maxScroll = Math.max(0, (document.documentElement.scrollHeight || 0) - window.innerHeight);
+
+        // Always show near very top (prevents iOS rubber-band flicker)
+        if (y <= 28) {
+            showChrome();
+            lastY = y;
+            return;
+        }
+        // Ignore bottom rubber-band bounce
+        if (maxScroll > 60 && y >= maxScroll - 8) {
+            lastY = y;
+            return;
+        }
+
+        const delta = y - lastY;
+        lastY = y;
+        if (Math.abs(delta) < 2) return;
+
+        // Reset accumulator on direction reversal
+        if ((delta > 0 && accumDelta < 0) || (delta < 0 && accumDelta > 0)) accumDelta = 0;
+        accumDelta += delta;
+
+        if (accumDelta > 22 && y > 64) {
+            document.body.classList.add('v66-chrome-hidden');
+            accumDelta = 0;
+        } else if (accumDelta < -14) {
+            showChrome();
+        }
+    }
+
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(onScrollUpdate);
+        }
+    }, { passive: true });
+
+    // Also restore bars immediately when switching tabs
+    if (typeof window.switchMainTab === 'function') {
+        const origSwitchMain = window.switchMainTab;
+        window.switchMainTab = function () {
+            showChrome();
+            return origSwitchMain.apply(this, arguments);
+        };
+    }
+
+    // 2. INSTANT ZERO-LATENCY AUDIO ENGINE (PREFETCH CACHE + 420ms FAST-START RACE + iOS UNLOCK)
+    const v66PreloadCache = new Map();
+    const MAX_CACHE = 48;
+    let v66SharedAudio = null;
+    let v66AudioUnlocked = false;
+    let v66PlayToken = 0;
+
+    function getSharedAudio() {
+        if (!v66SharedAudio) {
+            v66SharedAudio = new Audio();
+            v66SharedAudio.preload = 'auto';
+        }
+        return v66SharedAudio;
+    }
+
+    // Unlock audio element on first user tap so iOS Safari never delays playback
+    function unlockIosAudioOnce() {
+        if (v66AudioUnlocked) return;
+        v66AudioUnlocked = true;
+        try {
+            const a = getSharedAudio();
+            a.muted = true;
+            a.src = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+            const p = a.play();
+            if (p && typeof p.then === 'function') {
+                p.then(() => { a.pause(); a.muted = false; }).catch(() => { a.muted = false; });
+            } else {
+                a.muted = false;
+            }
+        } catch (e) {}
+    }
+    window.addEventListener('touchstart', unlockIosAudioOnce, { once: true, passive: true });
+    window.addEventListener('pointerdown', unlockIosAudioOnce, { once: true, passive: true });
+
+    function makeYoudaoUrl(text, typeCode) {
+        return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(text)}&type=${typeCode}`;
+    }
+
+    // Pre-fetch audio into browser HTTP/Audio cache so tapping 🔊 starts in < 15ms!
+    window.v66PrefetchPhrase = function (text, acc) {
+        if (!navigator.onLine) return;
+        const clean = String(text || '').replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim();
+        if (!clean || clean.length > 160) return;
+        const typeCode = (String(acc || (typeof currentAccent !== 'undefined' ? currentAccent : 'US')).toUpperCase() === 'UK') ? 1 : 2;
+        const url = makeYoudaoUrl(clean, typeCode);
+        if (v66PreloadCache.has(url)) return;
+        if (v66PreloadCache.size >= MAX_CACHE) {
+            const firstKey = v66PreloadCache.keys().next().value;
+            v66PreloadCache.delete(firstKey);
+        }
+        try {
+            const a = new Audio();
+            a.preload = 'auto';
+            a.src = url;
+            a.load();
+            v66PreloadCache.set(url, a);
+        } catch (e) {}
+    };
+
+    function prefetchCurrentFlashcard() {
+        try {
+            const w = (document.getElementById('fcWord')?.textContent || '').trim();
+            const ex = (document.getElementById('fcExample')?.textContent || '').trim().replace(/^"|"$/g, '');
+            if (w && w.length < 40 && !/Chưa có từ|Hôm nay/i.test(w)) {
+                window.v66PrefetchPhrase(w, 'UK');
+                window.v66PrefetchPhrase(w, 'US');
+            }
+            if (ex && ex.length <= 155 && /[a-zA-Z]/.test(ex)) {
+                window.v66PrefetchPhrase(ex, typeof currentAccent !== 'undefined' ? currentAccent : 'US');
+            }
+        } catch (e) {}
+    }
+
+    function prefetchCurrentVideoLines() {
+        try {
+            const st = typeof window.__v41GetState === 'function' ? window.__v41GetState() : null;
+            if (!st || !st.video || !Array.isArray(st.video.lines)) return;
+            const i = st.lineIdx || 0;
+            for (let k = i; k < Math.min(st.video.lines.length, i + 4); k++) {
+                const en = st.video.lines[k]?.en;
+                if (en) window.v66PrefetchPhrase(en, 'US');
+            }
+        } catch (e) {}
+    }
+
+    if (typeof window.renderFlashcard === 'function') {
+        const prevRenderFc66 = window.renderFlashcard;
+        window.renderFlashcard = function () {
+            const r = prevRenderFc66.apply(this, arguments);
+            setTimeout(prefetchCurrentFlashcard, 80);
+            return r;
+        };
+    }
+    if (typeof window.v41SelectLine === 'function') {
+        const prevSel66 = window.v41SelectLine;
+        window.v41SelectLine = function () {
+            const r = prevSel66.apply(this, arguments);
+            setTimeout(prefetchCurrentVideoLines, 80);
+            return r;
+        };
+    }
+    setTimeout(prefetchCurrentFlashcard, 700);
+
+    // Upgrade speakSentenceNative with 420ms fast-start race so tapping 🔊 ALWAYS speaks immediately!
+    const prevSpeak66 = window.speakSentenceNative;
+    function pickInstantLocalEnVoice(acc) {
+        try {
+            const voices = window.speechSynthesis ? (window.speechSynthesis.getVoices() || []) : [];
+            const isUk = String(acc || 'US').toUpperCase() === 'UK';
+            return voices.find(v => (isUk ? /en[-_]GB/i : /en[-_]US/i).test(v.lang) && /Samantha|Daniel|Serena|Alex|Enhanced|Premium|Natural|Google/i.test(v.name))
+                || voices.find(v => (isUk ? /en[-_]GB/i : /en[-_]US/i).test(v.lang))
+                || voices.find(v => /^en/i.test(v.lang))
+                || null;
+        } catch (e) { return null; }
+    }
+
+    function speakInstantLocal(text, rate, acc) {
+        try {
+            if (!window.speechSynthesis) return;
+            // Use native prototype speak directly to avoid re-entering Youdao network wait
+            const protoSpeak = window.SpeechSynthesis && window.SpeechSynthesis.prototype && window.SpeechSynthesis.prototype.speak;
+            const protoCancel = window.SpeechSynthesis && window.SpeechSynthesis.prototype && window.SpeechSynthesis.prototype.cancel;
+            if (protoCancel) protoCancel.call(window.speechSynthesis);
+            const u = new SpeechSynthesisUtterance(text);
+            u.lang = String(acc || 'US').toUpperCase() === 'UK' ? 'en-GB' : 'en-US';
+            u.rate = rate;
+            const v = pickInstantLocalEnVoice(acc);
+            if (v) u.voice = v;
+            window.__v66FastUtt = u;
+            if (protoSpeak) protoSpeak.call(window.speechSynthesis, u);
+        } catch (e) {}
+    }
+
+    if (typeof prevSpeak66 === 'function') {
+        window.speakSentenceNative = function (text, isSlow, forcedAcc) {
+            const clean = String(text || '').replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim();
+            if (!clean) return;
+            const hasVi = /[àáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]/i.test(clean);
+            if (hasVi || !navigator.onLine || clean.length > 160) {
+                return prevSpeak66(text, isSlow, forcedAcc);
+            }
+
+            const acc = forcedAcc || (typeof currentAccent !== 'undefined' ? currentAccent : 'US');
+            const typeCode = String(acc).toUpperCase() === 'UK' ? 1 : 2;
+            const rate = isSlow ? 0.78 : 1.0;
+            const url = makeYoudaoUrl(clean, typeCode);
+
+            v66PlayToken++;
+            const myTok = v66PlayToken;
+            try {
+                const protoCancel = window.SpeechSynthesis && window.SpeechSynthesis.prototype && window.SpeechSynthesis.prototype.cancel;
+                if (protoCancel && window.speechSynthesis) protoCancel.call(window.speechSynthesis);
+            } catch (e) {}
+
+            // Use preloaded Audio object if already readyState >= 2 (0ms instant human studio audio!)
+            const cached = v66PreloadCache.get(url);
+            const audio = (cached && cached.readyState >= 2) ? cached : getSharedAudio();
+            try { audio.pause(); audio.currentTime = 0; } catch (e) {}
+            if (audio !== cached) {
+                audio.muted = false;
+                audio.src = url;
+            }
+            audio.playbackRate = rate;
+
+            let started = false;
+            const raceTimer = setTimeout(() => {
+                if (!started && myTok === v66PlayToken) {
+                    started = true;
+                    try { audio.pause(); } catch (e) {}
+                    // Network slow -> speak IMMEDIATELY with local voice & keep Youdao preloaded for next tap
+                    speakInstantLocal(clean, rate, acc);
+                    window.v66PrefetchPhrase(clean, acc);
+                }
+            }, 420);
+
+            audio.onplaying = () => {
+                if (myTok !== v66PlayToken) { try { audio.pause(); } catch (e) {} return; }
+                started = true;
+                clearTimeout(raceTimer);
+            };
+            audio.onerror = () => {
+                if (!started && myTok === v66PlayToken) {
+                    started = true;
+                    clearTimeout(raceTimer);
+                    speakInstantLocal(clean, rate, acc);
+                }
+            };
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {
+                    if (!started && myTok === v66PlayToken) {
+                        started = true;
+                        clearTimeout(raceTimer);
+                        speakInstantLocal(clean, rate, acc);
+                    }
+                });
+            }
+        };
+    }
+})();
+</script>
+
 </body>
 </html>
