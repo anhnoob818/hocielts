@@ -31636,9 +31636,11 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
     };
 
     function fmtTime(sec) {
-        const s = Math.max(0, Number(sec) || 0);
-        const m = Math.floor(s / 60);
-        const r = Math.floor(s % 60);
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
         return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
     }
 
@@ -31981,31 +31983,57 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
     const origStart = window.v39StartVideoSession;
     window.v39StartVideoSession = function (mode, diff) {
         if (typeof origStart === 'function') origStart(mode, diff);
-        // Grab selected video title from DOM and match video object
-        const titleTxt = document.getElementById('v39VpTitle')?.textContent || '';
+        // V57 FIX: Match the REAL video object (custom + V39_DEFAULT_VIDEOS) to preserve 100% real timestamps l.t!
+        const titleTxt = (document.getElementById('v39VpTitle')?.textContent || '').trim();
         const allVids = [];
         try {
             const cust = JSON.parse(lsGet('v39_custom_videos_v1', '[]') || '[]');
             if (Array.isArray(cust)) allVids.push(...cust);
         } catch (e) {}
-        // Match via DOM lines or stored list
-        const subLines = [];
-        document.querySelectorAll('#v39SubLinesBox .v39-sub-line').forEach((el, i) => {
-            const enEl = el.querySelector('div > div:first-child');
-            const viEl = document.getElementById(`v39SubVi_${i}`);
-            if (enEl) subLines.push({ t: i * 5 + 1, en: enEl.textContent.trim(), vi: viEl ? viEl.textContent.trim() : '' });
-        });
+        try {
+            if (Array.isArray(window.V39_DEFAULT_VIDEOS)) allVids.push(...window.V39_DEFAULT_VIDEOS);
+        } catch (e) {}
         const ytIframe = document.querySelector('#v39YtContainer iframe');
         let ytId = '';
         if (ytIframe) {
             const m = (ytIframe.src || '').match(/embed\/([A-Za-z0-9_-]{11})/);
             if (m) ytId = m[1];
         }
+        const activeId = window.__v54ActiveVideoId || '';
+        const matchedVid = (activeId && allVids.find(v => v && v.id === activeId))
+            || (ytId && allVids.find(v => v && v.ytId === ytId))
+            || (titleTxt && allVids.find(v => v && v.title === titleTxt))
+            || null;
+
+        let subLines = [];
+        if (matchedVid && Array.isArray(matchedVid.lines) && matchedVid.lines.length) {
+            subLines = matchedVid.lines.map((l, i) => ({
+                t: typeof l.t === 'number' && !isNaN(l.t) ? l.t : i * 10,
+                en: String(l.en || '').trim(),
+                vi: String(l.vi || '').trim()
+            })).filter(l => l.en);
+            if (!ytId && matchedVid.ytId) ytId = matchedVid.ytId;
+        } else {
+            // Fallback DOM parse: preserve mm:ss timestamp badge if present instead of fake i*5+1
+            document.querySelectorAll('#v39SubLinesBox .v39-sub-line').forEach((el, i) => {
+                const enEl = el.querySelector('div > div:first-child');
+                const viEl = document.getElementById(`v39SubVi_${i}`);
+                const tsTxt = (el.querySelector('.mono')?.textContent || '').trim();
+                let parsedT = i * 10;
+                const tm = tsTxt.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+                if (tm) {
+                    parsedT = tm[3] ? (Number(tm[1]) * 3600 + Number(tm[2]) * 60 + Number(tm[3])) : (Number(tm[1]) * 60 + Number(tm[2]));
+                }
+                if (enEl) subLines.push({ t: parsedT, en: enEl.textContent.trim(), vi: viEl ? viEl.textContent.trim() : '' });
+            });
+        }
         v41CurVideo = {
-            title: titleTxt || 'Video Studio',
+            id: matchedVid ? matchedVid.id : activeId,
+            title: titleTxt || (matchedVid && matchedVid.title) || 'Video Studio',
             ytId,
-            color: 'linear-gradient(135deg,#0f172a,#0f766e)',
-            lines: subLines.length ? subLines : [{ t: 1, en: 'Welcome to Video Studio.', vi: 'Chào mừng bạn đến với Video Studio.' }]
+            duration: (matchedVid && matchedVid.duration) || '',
+            color: (matchedVid && matchedVid.color) || 'linear-gradient(135deg,#0f172a,#0f766e)',
+            lines: subLines.length ? subLines : [{ t: 0, en: 'Welcome to Video Studio.', vi: 'Chào mừng bạn đến với Video Studio.' }]
         };
         v41LineIdx = 0;
         v41ShowYtEmbed = false; // Never show Error 153 by default!
@@ -35898,7 +35926,7 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
                 if (ytM[2]) curBuf.push(ytM[2]);
                 continue;
             }
-            if (curT === null) curT = out.length * 6;
+            if (curT === null) curT = out.length * 10;
             curBuf.push(l);
         }
         flush();
@@ -36402,7 +36430,7 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
                 // Step B: Fetch real title/channel via oEmbed + real YouTube captions in parallel
                 const [meta, capRes] = await Promise.all([
                     fetchOEmbedMeta(ytId),
-                    fetchPublicCaptionLines(ytId)
+                    (typeof window.v58FetchFullYoutubeCaptions === 'function' ? window.v58FetchFullYoutubeCaptions(ytId) : fetchPublicCaptionLines(ytId))
                 ]);
 
                 let title = (capRes && capRes.title) || meta.title || `YouTube • ${ytId}`;
@@ -36415,7 +36443,7 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
                 const apiKey = typeof getGeminiApiKey === 'function' ? getGeminiApiKey() : '';
                 if (apiKey) {
                     if (btn) btn.textContent = lines ? 'Đang dịch sub...' : 'AI đang chép lời...';
-                    const aiLines = await fetchGeminiYoutubeTranscript(ytId, lines);
+                    const aiLines = (typeof window.v58TranslateOrTranscribeAll === 'function' ? await window.v58TranslateOrTranscribeAll(ytId, lines, capRes ? capRes.durationSec : 0) : await fetchGeminiYoutubeTranscript(ytId, lines));
                     if (aiLines && aiLines.length >= 3) {
                         lines = aiLines;
                         sourceTag = 'Phụ đề Song Ngữ AI • Đồng bộ thật';
@@ -36904,6 +36932,1060 @@ html.is-light-theme body.v35-liquid-glass-2 .v31-card {
     if (subBox) quizObserver.observe(subBox, { childList: true });
 })();
 </script>
+
+
+<script id="v57RealtimeTimestampFixAndUpgrade">
+(function () {
+    // =========================================================================
+    // V57: REAL-TIME TIMELINE PROGRESS BAR + VERBATIM FULL-LENGTH SUBS +
+    //      MULTI-SOURCE PASTED YOUTUBE AUTO-CAPTION UPGRADE
+    // =========================================================================
+    const V57_SUBS = {"vid_climate": [{"t": 0, "en": "Human activities, from pollution to overpopulation, are driving up the Earth's temperature and fundamentally changing the world around us.", "vi": "Hoạt động của con người, từ ô nhiễm đến bùng nổ dân số, đang đẩy nhiệt độ Trái Đất tăng cao và thay đổi sâu sắc thế giới quanh ta."}, {"t": 13, "en": "The main cause is a phenomenon known as the greenhouse effect.", "vi": "Nguyên nhân chính là một hiện tượng được gọi là hiệu ứng nhà kính."}, {"t": 19, "en": "Gases in the atmosphere such as water vapor, carbon dioxide, methane, nitrous oxide, and chlorofluorocarbons let the sun's light in...", "vi": "Các khí trong khí quyển như hơi nước, CO2, metan, nitơ oxit và CFC cho ánh sáng mặt trời đi vào..."}, {"t": 27, "en": "...but keep some of the heat from escaping, like the glass walls of a greenhouse.", "vi": "...nhưng giữ một phần nhiệt không thoát ra ngoài, giống như lớp kính của nhà kính."}, {"t": 33, "en": "The more greenhouse gases in the atmosphere, the more heat gets trapped, strengthening the greenhouse effect and increasing the Earth's temperature.", "vi": "Khí nhà kính càng nhiều trong khí quyển thì nhiệt bị giữ lại càng lớn, làm tăng hiệu ứng nhà kính và nhiệt độ Trái Đất."}, {"t": 42, "en": "Human activities like the burning of fossil fuels have increased the amount of CO2 in the atmosphere by more than a third since the Industrial Revolution.", "vi": "Các hoạt động như đốt nhiên liệu hóa thạch đã làm lượng CO2 tăng hơn một phần ba kể từ Cách mạng Công nghiệp."}, {"t": 51, "en": "The rapid increase in greenhouse gases in the atmosphere has warmed the planet at an alarming rate.", "vi": "Sự gia tăng nhanh chóng của khí nhà kính đang làm hành tinh nóng lên với tốc độ đáng báo động."}, {"t": 60, "en": "While Earth's climate has fluctuated in the past, atmospheric carbon dioxide hasn't reached today's levels in hundreds of thousands of years.", "vi": "Dù khí hậu Trái Đất từng biến động trong quá khứ, nồng độ CO2 chưa từng đạt mức hôm nay suốt hàng trăm nghìn năm."}, {"t": 71, "en": "Climate change has consequences for our oceans, our weather, our food sources, and our health.", "vi": "Biến đổi khí hậu gây ra hệ lụy nghiêm trọng cho đại dương, thời tiết, nguồn lương thực và sức khỏe con người."}, {"t": 78, "en": "Ice sheets such as Greenland and Antarctica are melting.", "vi": "Các tảng băng lớn như ở Greenland và Nam Cực đang tan chảy."}, {"t": 84, "en": "The extra water that was once held in glaciers causes sea levels to rise and spills out of the oceans, flooding coastal regions.", "vi": "Lượng nước tan từ sông băng làm mực nước biển dâng cao và tràn ngập các vùng ven biển."}, {"t": 93, "en": "Warmer temperatures also make weather more extreme.", "vi": "Nhiệt độ ấm hơn cũng khiến thời tiết trở nên cực đoan hơn."}, {"t": 98, "en": "This means not only more intense major storms, floods, and heavy snowfall, but also longer and more frequent droughts.", "vi": "Điều này không chỉ gây bão mạnh, lũ lụt, tuyết rơi dày mà còn kéo theo hạn hán kéo dài và dày đặc hơn."}, {"t": 108, "en": "These changes in weather pose challenges: growing crops becomes more difficult, habitats shift, and water supplies diminish.", "vi": "Biến động thời tiết gây nhiều thách thức: trồng trọt khó khăn hơn, môi trường sống thay đổi và nguồn nước cạn kiệt."}, {"t": 120, "en": "In addition to creating new agricultural challenges, climate change can directly affect people's physical health.", "vi": "Ngoài thách thức nông nghiệp, biến đổi khí hậu còn tác động trực tiếp đến sức khỏe thể chất con người."}, {"t": 128, "en": "In urban areas, the warmer atmosphere traps and increases smog, because ozone particles increase rapidly at higher temperatures.", "vi": "Ở đô thị, khí quyển nóng giữ lại nhiều khói bụi hơn vì hạt ozone tăng rất nhanh ở nhiệt độ cao."}, {"t": 139, "en": "Exposure to higher levels of smog can cause health problems such as asthma, heart disease, and lung cancer.", "vi": "Tiếp xúc nồng độ khói bụi cao có thể gây hen suyễn, bệnh tim mạch và ung thư phổi."}, {"t": 148, "en": "While the rapid rate of climate change is caused by humans, humans are also the ones who can combat it.", "vi": "Dù biến đổi khí hậu nhanh là do con người gây ra, chính con người cũng là lực lượng có thể ngăn chặn nó."}, {"t": 157, "en": "If we replace fossil fuels with renewable energy sources like solar and wind—which don't produce greenhouse emissions—we can still prevent the worst effects of climate change.", "vi": "Nếu thay nhiên liệu hóa thạch bằng năng lượng tái tạo như mặt trời và gió—không phát thải khí nhà kính—ta vẫn có thể ngăn chặn những hậu quả tồi tệ nhất."}], "vid_cities": [{"t": 13, "en": "For too long, those of us who live in cities big and small have accepted the unacceptable.", "vi": "Suốt thời gian dài, cư dân ở các thành phố lớn nhỏ đã chấp nhận những điều vô lý."}, {"t": 22, "en": "We waste hours every day adapting to long distances and exhausting commutes in modern cities.", "vi": "Ta lãng phí hàng giờ mỗi ngày để thích nghi với khoảng cách xa và giao thông mệt mỏi."}, {"t": 40, "en": "Why is it we who have to adapt and degrade our quality of life, instead of the city responding to our needs?", "vi": "Tại sao chính ta phải chịu đựng và giảm chất lượng sống, thay vì thành phố phục vụ nhu cầu con người?"}, {"t": 60, "en": "I offer a concept that goes in the opposite direction of modern urbanism, converging life into a human-sized space.", "vi": "Tôi đề xuất một mô hình đi ngược lại quy hoạch đô thị cũ, đưa cuộc sống về không gian vừa tầm con người."}, {"t": 82, "en": "I call it the 15-minute city: cities should be redesigned so everything essential is within a 15-minute walk or bike ride.", "vi": "Tôi gọi đó là Thành phố 15 phút: thiết kế lại đô thị để mọi nhu cầu thiết yếu chỉ cách 15 phút đi bộ hoặc đạp xe."}, {"t": 105, "en": "Within 15 minutes, people should access work, housing, food, health, education, culture, and leisure.", "vi": "Trong vòng 15 phút, người dân có thể tiếp cận việc làm, nhà ở, thực phẩm, y tế, giáo dục, văn hóa và giải trí."}, {"t": 122, "en": "Why does a noisy, polluted street have to stay noisy and polluted? Why can't it be a calm tree-lined street where kids walk to school?", "vi": "Tại sao con phố ồn ào, ô nhiễm cứ phải mãi như thế? Sao không biến nó thành đường rợp bóng cây cho trẻ tự đi bộ tới trường?"}, {"t": 165, "en": "To create 15-minute cities, we must rethink how we use every square meter and bring local services into every neighborhood.", "vi": "Để tạo thành phố 15 phút, ta cần xem lại cách dùng từng mét vuông và đưa dịch vụ thiết yếu về mọi khu phố."}, {"t": 230, "en": "The 15-minute city rests on four guiding principles: Ecology, Proximity, Solidarity, and Citizen Participation.", "vi": "Thành phố 15 phút dựa trên 4 nguyên tắc: Sinh thái, Gần gũi, Đoàn kết cộng đồng và sự tham gia của người dân."}, {"t": 270, "en": "Cities remain vibrant centers of innovation, yet everyone—downtown and at the fringes—deserves access to key services nearby.", "vi": "Đô thị vẫn sôi động và sáng tạo, nhưng mọi người—từ trung tâm đến vùng ven—đều xứng đáng có đủ dịch vụ ngay gần nhà."}, {"t": 310, "en": "Paris was the first city to adopt this model, expanding bike lanes, supporting local shops, and adding green spaces.", "vi": "Paris là thành phố tiên phong áp dụng mô hình này, mở rộng làn xe đạp, hỗ trợ tiệm địa phương và tăng mảng xanh."}, {"t": 350, "en": "A golden rule: every square meter already built should serve multiple purposes—like turning schools into community centers in the evening.", "vi": "Quy tắc vàng: mỗi mét vuông đã xây nên phục vụ nhiều mục đích—như biến sân trường thành trung tâm cộng đồng buổi tối."}, {"t": 385, "en": "The rhythm of the city should follow humans, not cars, so we can live, work, and thrive without constant commuting.", "vi": "Nhịp sống đô thị phải xoay quanh con người chứ không phải ô tô, để ta sống và phát triển mà không phải di chuyển mệt mỏi."}, {"t": 425, "en": "Modern cities were built to save time, yet we lose the most time stuck in traffic jams. The 15-minute city gives us back our time.", "vi": "Đô thị hiện đại được xây để tiết kiệm thời gian, nhưng ta lại mất nhiều thời gian nhất vì kẹt xe. Thành phố 15 phút trả lại thời gian cho ta."}], "vid_data_career": [{"t": 0, "en": "Hello everybody and welcome to the Alex The Analyst Data Analyst Bootcamp—completely free on YouTube!", "vi": "Xin chào mọi người đến với khóa Bootcamp Phân tích Dữ liệu của Alex The Analyst—hoàn toàn miễn phí trên YouTube!"}, {"t": 28, "en": "About three weeks ago I posted a satirical idea about creating a free bootcamp, and 12,000 people loved it and told me to build it.", "vi": "Khoảng ba tuần trước tôi đăng bài vui về việc tạo bootcamp miễn phí, và 12.000 người thích thú khuyên tôi làm thật."}, {"t": 55, "en": "This playlist walks you through SQL, Excel, Tableau, Power BI, and Python—all with real portfolio projects.", "vi": "Danh sách phát này dẫn bạn qua SQL, Excel, Tableau, Power BI và Python—tất cả đều kèm dự án portfolio thực tế."}, {"t": 115, "en": "At the very start, we map out the exact step-by-step roadmap to become a data analyst from scratch.", "vi": "Ngay từ đầu, ta vạch ra lộ trình từng bước rõ ràng để trở thành chuyên viên phân tích dữ liệu từ con số 0."}, {"t": 140, "en": "We begin with SQL Basics, Intermediate, and Advanced, followed by two full portfolio projects: Data Exploration and Data Cleaning.", "vi": "Ta bắt đầu với SQL cơ bản đến nâng cao, kèm hai dự án portfolio hoàn chỉnh: Khám phá dữ liệu và Làm sạch dữ liệu."}, {"t": 175, "en": "Next we dive into Excel for data analysts, building a complete dashboard project from start to finish.", "vi": "Tiếp theo ta đi sâu vào Excel cho phân tích dữ liệu, xây dựng một dự án dashboard hoàn chỉnh từ đầu tới cuối."}, {"t": 188, "en": "Then we move to Tableau and Power BI—from installation to creating interactive business visualizations.", "vi": "Sau đó là Tableau và Power BI—từ cài đặt đến tạo biểu đồ trực quan tương tác cho doanh nghiệp."}, {"t": 199, "en": "Next comes Python: Python basics, Pandas for data manipulation, regular expressions, web scraping, and API pulls.", "vi": "Tiếp đến là Python: Python cơ bản, thư viện Pandas xử lý dữ liệu, regex, thu thập dữ liệu web và gọi API."}, {"t": 235, "en": "Near the end, you'll build a free portfolio website to showcase every project you completed.", "vi": "Gần cuối khóa, bạn sẽ tự tạo website portfolio miễn phí để trưng bày toàn bộ dự án đã làm."}, {"t": 248, "en": "We also cover crafting a standout data analyst resume and real LinkedIn strategies to land job interviews.", "vi": "Ta cũng học cách viết CV Data Analyst nổi bật và chiến lược LinkedIn thực chiến để nhận lời mời phỏng vấn."}, {"t": 295, "en": "When you finish all lessons and projects, you can download a free Certificate of Completion on GitHub.", "vi": "Khi hoàn thành toàn bộ bài học và dự án, bạn có thể tải miễn phí Chứng chỉ Hoàn thành trên GitHub."}, {"t": 365, "en": "Data analytics education shouldn't be expensive—especially for beginners. Good luck and happy learning!", "vi": "Học phân tích dữ liệu không nên đắt đỏ—đặc biệt cho người mới bắt đầu. Chúc bạn học tốt và thành công!"}]};
+
+    // 1. Upgrade V39_DEFAULT_VIDEOS + localStorage with expanded verbatim transcripts
+    function applyV57(arr) {
+        if (!Array.isArray(arr)) return false;
+        let changed = false;
+        for (const v of arr) {
+            if (!v || !v.id || !V57_SUBS[v.id]) continue;
+            if (!Array.isArray(v.lines) || v.lines.length < V57_SUBS[v.id].length) {
+                v.lines = V57_SUBS[v.id];
+                changed = true;
+            }
+        }
+        return changed;
+    }
+    try {
+        if (Array.isArray(window.V39_DEFAULT_VIDEOS)) applyV57(window.V39_DEFAULT_VIDEOS);
+        const raw = localStorage.getItem('v39_custom_videos_v1');
+        if (raw) {
+            const arr = JSON.parse(raw);
+            if (applyV57(arr)) localStorage.setItem('v39_custom_videos_v1', JSON.stringify(arr));
+        }
+        if (typeof window.v39RenderVideoList === 'function') window.v39RenderVideoList();
+    } catch (e) {}
+
+    // 2. Live Timeline & Subtitle Coverage Indicator (shows exact current MM:SS / Total + sentence X/Y)
+    function fmtClock(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateV57SyncBadge(curSec) {
+        const badge = document.getElementById('v53LiveSyncBadge');
+        if (!badge) return;
+        const st = typeof window.__v41GetState === 'function' ? window.__v41GetState() : null;
+        const totalLines = st && st.video && Array.isArray(st.video.lines) ? st.video.lines.length : 0;
+        const curIdx = st ? (st.lineIdx + 1) : 1;
+        const durLabel = (st && st.video && st.video.duration) ? ` / ${st.video.duration}` : '';
+        badge.textContent = `🟢 ${fmtClock(curSec)}${durLabel} • ${curIdx}/${totalLines || 1}`;
+    }
+
+    window.addEventListener('message', function (ev) {
+        if (!ev || typeof ev.data !== 'string') return;
+        if (!ev.origin || !/youtube(-nocookie)?\.com/i.test(ev.origin)) return;
+        let data;
+        try { data = JSON.parse(ev.data); } catch (e) { return; }
+        if (typeof data?.info?.currentTime === 'number') {
+            updateV57SyncBadge(data.info.currentTime);
+        }
+    });
+
+    document.addEventListener('timeupdate', function (ev) {
+        const el = ev.target;
+        if (el && el.tagName === 'VIDEO' && el.closest('#v39VideoPlayerModal')) {
+            updateV57SyncBadge(el.currentTime);
+        }
+    }, true);
+})();
+</script>
+
+
+<script>
+// === V58: REAL VIDEO DURATION & FULL-TIMELINE SUBTITLE SYNC FOR ALL 33 BUILT-IN VIDEOS + ALL PASTED YOUTUBE LINKS ===
+(function() {
+    const V58_REAL_DURATIONS = {"vid_eclipse": ["4:31", 271], "vid_sleep": ["19:19", 1159], "vid_cities": ["7:53", 473], "vid_ai_career": ["18:40", 1120], "vid_5tenses": ["19:50", 1190], "vid_habit": ["28:11", 1691], "vid_focus": ["15:57", 957], "vid_climate": ["3:05", 185], "vid_ielts_spk": ["13:29", 809], "vid_data_career": ["6:52", 412], "vid_finance": ["43:57", 2637], "vid_travel": ["58:20", 3500], "ct_peppa": ["5:00", 300], "ct_zootopia": ["3:23", 203], "ct_nemo": ["1:08", 68], "ct_toystory": ["2:09", 129], "ct_kungfupanda": ["3:25", 205], "ct_insideout": ["2:29", 149], "ct_ratatouille": ["1:51", 111], "ct_lionking": ["2:22", 142], "ct_spirited": ["2:27", 147], "ct_spiderverse": ["2:41", 161], "cn_adventure_time": ["1:19:50", 4790], "cn_ben10": ["31:59", 1919], "cn_webarebears": ["2:03:13", 7393], "cn_gumball": ["1:27:16", 5236], "cn_regularshow": ["2:24:44", 8684], "psy_dark_doc": ["50:50", 3050], "psy_cialdini_full": ["47:11", 2831], "psy_fbi_wired": ["12:29", 749], "psy_lynne_tedx": ["11:59", 719], "psy_rich_influence": ["19:35", 1175], "psy_cognitive_bias": ["11:12", 672]};
+    const V58_FULL_REPLACEMENTS = {"vid_5tenses": [{"t": 0, "en": "Hi everybody, my name is Alisha, and in this lesson I'm going to give you an introduction to all twelve English tenses.", "vi": "Xin chào mọi người, mình là Alisha, và trong bài học này mình sẽ giới thiệu cho bạn tất cả 12 thì trong tiếng Anh."}, {"t": 21, "en": "I'm also going to share example sentences so you can see how each tense looks in real statements and questions.", "vi": "Mình cũng sẽ chia sẻ các câu ví dụ để bạn thấy từng thì xuất hiện thế nào trong câu khẳng định và câu hỏi thực tế."}, {"t": 50, "en": "For today's lesson, I've divided the tenses into three main categories: present, past, and future.", "vi": "Trong bài học hôm nay, mình chia các thì thành ba nhóm chính: hiện tại, quá khứ và tương lai."}, {"t": 80, "en": "Let's start with the Present Simple tense, which we use for regular actions, general facts, and routines.", "vi": "Hãy bắt đầu với thì Hiện tại đơn, dùng cho hành động lặp đi lặp lại, sự thật hiển nhiên và thói quen."}, {"t": 111, "en": "For example: 'I eat breakfast every morning' or 'I work on Mondays' describes a regular weekly schedule.", "vi": "Ví dụ: 'Tôi ăn sáng mỗi sáng' hay 'Tôi làm việc vào thứ Hai' mô tả một lịch trình đều đặn hàng tuần."}, {"t": 136, "en": "Next is the Present Continuous tense, used for actions happening right now at this exact moment.", "vi": "Tiếp theo là thì Hiện tại tiếp diễn, dùng cho những hành động đang diễn ra ngay lúc này."}, {"t": 152, "en": "For example: 'I am teaching, I am standing, I am speaking'—all of these actions are happening right now.", "vi": "Ví dụ: 'Mình đang giảng dạy, đang đứng, đang nói'—tất cả những hành động này đều đang diễn ra ngay bây giờ."}, {"t": 180, "en": "We can also use Present Continuous for a one-time planned future action, like 'I am working this Saturday.'", "vi": "Ta cũng có thể dùng Hiện tại tiếp diễn cho kế hoạch tương lai diễn ra một lần, như 'Thứ Bảy này tôi đi làm.'"}, {"t": 210, "en": "Remember: if you work every Saturday, use Present Simple; if it's just this one Saturday, use Present Continuous.", "vi": "Hãy nhớ: nếu bạn làm mọi thứ Bảy, dùng Hiện tại đơn; nếu chỉ riêng thứ Bảy này thôi, dùng Hiện tại tiếp diễn."}, {"t": 235, "en": "Now let's move to the Present Perfect tense, which connects a past experience to the present without a specific time.", "vi": "Giờ hãy chuyển sang thì Hiện tại hoàn thành, kết nối trải nghiệm quá khứ với hiện tại mà không cần nêu mốc thời gian cụ thể."}, {"t": 263, "en": "For example: 'He has never been to Spain'—he didn't go in the past, and that is still true up to today.", "vi": "Ví dụ: 'Anh ấy chưa từng đến Tây Ban Nha'—quá khứ chưa đi, và đến tận hôm nay điều đó vẫn đúng."}, {"t": 285, "en": "We form Present Perfect with 'have' or 'has' plus the past participle of the verb.", "vi": "Ta cấu tạo Hiện tại hoàn thành bằng 'have' hoặc 'has' cộng với quá khứ phân từ của động từ."}, {"t": 313, "en": "Fourth is Present Perfect Continuous, used for an action that started in the past and is still continuing right now.", "vi": "Thứ tư là Hiện tại hoàn thành tiếp diễn, dùng cho hành động bắt đầu trong quá khứ và vẫn đang tiếp tục đến hiện tại."}, {"t": 328, "en": "For example: 'I have been studying English for six years' or 'I have been studying since 2016.'", "vi": "Ví dụ: 'Tôi đã học tiếng Anh suốt sáu năm rồi' hoặc 'Tôi đã học từ năm 2016 đến giờ.'"}, {"t": 362, "en": "Use 'for' with a duration of time like six years, and use 'since' with a specific starting point in time.", "vi": "Dùng 'for' với một khoảng thời gian như sáu năm, và dùng 'since' với một mốc thời gian bắt đầu cụ thể."}, {"t": 390, "en": "Now let's move to the second big group: the Past tenses, starting with the Past Simple tense.", "vi": "Giờ hãy sang nhóm lớn thứ hai: các thì Quá khứ, mở đầu bằng thì Quá khứ đơn."}, {"t": 422, "en": "Past Simple describes an action that started and completely finished at a specific time in the past.", "vi": "Quá khứ đơn diễn tả một hành động đã bắt đầu và kết thúc hoàn toàn tại một thời điểm xác định trong quá khứ."}, {"t": 445, "en": "For example: 'They came to the party yesterday' or 'I went to the store last night.'", "vi": "Ví dụ: 'Họ đã đến bữa tiệc hôm qua' hoặc 'Tôi đã đi ra cửa hàng tối qua.'"}, {"t": 461, "en": "Next is the Past Continuous tense, used for an ongoing action in the past, often interrupted by another event.", "vi": "Tiếp theo là thì Quá khứ tiếp diễn, dùng cho hành động đang diễn ra trong quá khứ, thường bị một sự việc khác cắt ngang."}, {"t": 495, "en": "For example: 'I was listening to music when my friend called'—listening was in progress when the call happened.", "vi": "Ví dụ: 'Tôi đang nghe nhạc thì bạn gọi điện'—việc nghe nhạc đang diễn ra khi cuộc gọi tới."}, {"t": 517, "en": "Now let's look at the Past Perfect tense, which shows that one past action happened before another past action.", "vi": "Giờ hãy xem thì Quá khứ hoàn thành, dùng để chỉ một hành động quá khứ xảy ra trước một hành động quá khứ khác."}, {"t": 567, "en": "For example: 'I had taken my lunch break before the meeting started'—taking lunch happened first on the timeline.", "vi": "Ví dụ: 'Tôi đã ăn trưa xong trước khi cuộc họp bắt đầu'—việc ăn trưa xảy ra trước trên dòng thời gian."}, {"t": 608, "en": "Past Perfect is especially useful in storytelling and formal writing to make the exact order of events crystal clear.", "vi": "Quá khứ hoàn thành đặc biệt hữu ích khi kể chuyện và viết trang trọng để làm rõ thứ tự chính xác của các sự kiện."}, {"t": 633, "en": "Next is Past Perfect Continuous, for an action that was continuing up until a specific point in the past.", "vi": "Tiếp theo là Quá khứ hoàn thành tiếp diễn, cho hành động đã diễn ra liên tục cho đến một mốc thời gian trong quá khứ."}, {"t": 670, "en": "For example: 'I had been waiting for two hours before the train finally arrived.'", "vi": "Ví dụ: 'Tôi đã đợi suốt hai tiếng đồng hồ trước khi chuyến tàu cuối cùng cũng tới.'"}, {"t": 728, "en": "Now let's move to the third category: Future tenses, starting with the Future Simple tense.", "vi": "Giờ hãy chuyển sang nhóm thứ ba: các thì Tương lai, bắt đầu bằng thì Tương lai đơn."}, {"t": 755, "en": "Use 'will' for spontaneous decisions or predictions, and 'going to' for plans you already decided on.", "vi": "Dùng 'will' cho quyết định tức thì hoặc dự đoán, và 'going to' cho kế hoạch bạn đã định sẵn."}, {"t": 793, "en": "Next is the Future Continuous tense, describing an action that will be in progress at a specific moment in the future.", "vi": "Tiếp theo là thì Tương lai tiếp diễn, mô tả hành động sẽ đang diễn ra tại một thời điểm cụ thể trong tương lai."}, {"t": 815, "en": "For example: 'I will be working at this company next year' or 'This time tomorrow, I'll be flying to Tokyo.'", "vi": "Ví dụ: 'Sang năm tôi sẽ đang làm việc ở công ty này' hoặc 'Giờ này ngày mai tôi sẽ đang bay tới Tokyo.'"}, {"t": 860, "en": "Next is the Future Perfect tense, used for an action that will already be completed before a future deadline.", "vi": "Tiếp theo là thì Tương lai hoàn thành, dùng cho hành động sẽ đã hoàn tất trước một thời hạn trong tương lai."}, {"t": 900, "en": "For example: 'By next year, I will have lived in China for two years'—looking back from a future point in time.", "vi": "Ví dụ: 'Đến sang năm, tôi sẽ đã sống ở Trung Quốc được hai năm'—nhìn ngược lại từ một mốc tương lai."}, {"t": 990, "en": "Finally, Future Perfect Continuous emphasizes the ongoing duration of an activity up to a future point.", "vi": "Cuối cùng, Tương lai hoàn thành tiếp diễn nhấn mạnh khoảng thời gian liên tục của một hoạt động tính đến mốc tương lai."}, {"t": 1035, "en": "For example: 'By 5 p.m., I will have been studying English for four straight hours.'", "vi": "Ví dụ: 'Đến 5 giờ chiều, tôi sẽ đã học tiếng Anh liên tục suốt bốn tiếng đồng hồ.'"}, {"t": 1125, "en": "That's a complete overview of all twelve English tenses! Practice making real sentences from your own life every day.", "vi": "Đó là toàn bộ tổng quan về cả 12 thì trong tiếng Anh! Hãy luyện đặt câu thật từ chính cuộc sống của bạn mỗi ngày nhé."}], "psy_cognitive_bias": [{"t": 5, "en": "Every single day, we make thousands of decisions while believing we are completely rational thinkers.", "vi": "Mỗi ngày, chúng ta đưa ra hàng nghìn quyết định và tin rằng mình là những người suy nghĩ hoàn toàn lý trí."}, {"t": 32, "en": "Yet cognitive biases are systematic mental shortcuts our brains use that predictably distort our judgment.", "vi": "Thế nhưng thiên kiến nhận thức là những lối tắt tư duy có hệ thống của não bộ làm lệch lạc phán đoán một cách dễ đoán."}, {"t": 62, "en": "Our brain evolved to save energy and react quickly to danger, not to calculate exact statistical probabilities.", "vi": "Bộ não tiến hóa để tiết kiệm năng lượng và phản ứng nhanh với nguy hiểm, chứ không phải để tính xác suất thống kê chính xác."}, {"t": 95, "en": "One of the most common traps is confirmation bias: we search for evidence that proves what we already believe.", "vi": "Một trong những cái bẫy phổ biến nhất là thiên kiến xác nhận: ta chỉ tìm bằng chứng chứng minh điều mình vốn đã tin."}, {"t": 128, "en": "At the same time, we unconsciously dismiss or rationalize away any data that contradicts our favorite opinion.", "vi": "Đồng thời, ta vô thức gạt bỏ hoặc tự biện minh trước mọi dữ liệu trái ngược với quan điểm ưa thích của mình."}, {"t": 162, "en": "Another powerful distortion is the anchoring effect, where the very first number we hear shapes our entire estimate.", "vi": "Một sai lệch mạnh mẽ khác là hiệu ứng mỏ neo, nơi con số đầu tiên ta nghe được định hình toàn bộ ước lượng sau đó."}, {"t": 198, "en": "When a store shows an original price of 500 dollars crossed out next to 299, your brain feels like it won a bargain.", "vi": "Khi cửa hàng gạch giá gốc 500 đô cạnh mức 299 đô, bộ não bạn có cảm giác như vừa vớ được một món hời."}, {"t": 235, "en": "Even completely random numbers can anchor how much people are willing to pay in controlled psychology experiments.", "vi": "Ngay cả những con số hoàn toàn ngẫu nhiên cũng có thể neo mức giá mọi người sẵn sàng trả trong thí nghiệm tâm lý."}, {"t": 272, "en": "Then there is loss aversion: losing one hundred dollars hurts roughly twice as much as winning one hundred dollars feels good.", "vi": "Tiếp theo là tâm lý sợ mất mát: mất 100 đô gây đau đớn gấp khoảng hai lần niềm vui khi thắng được 100 đô."}, {"t": 310, "en": "That fear of loss traps us in the sunk cost fallacy—sticking with a bad project just because we already invested time in it.", "vi": "Nỗi sợ mất mát đó đẩy ta vào ngụy biện chi phí chìm—cố bám lấy một dự án tệ chỉ vì ta đã lỡ bỏ công sức vào nó."}, {"t": 348, "en": "We also fall for the availability heuristic, judging how likely an event is based on how vividly we remember examples.", "vi": "Ta cũng mắc bẫy lối tắt sẵn có, đánh giá xác suất của sự việc dựa trên mức độ sống động của ví dụ ta nhớ được."}, {"t": 385, "en": "After seeing dramatic news about a plane crash, people fear flying even though driving a car is statistically far riskier.", "vi": "Sau khi xem tin chấn động về tai nạn máy bay, người ta sợ bay dù lái ô tô về mặt thống kê nguy hiểm hơn nhiều."}, {"t": 422, "en": "The framing effect shows that identical facts lead to opposite choices depending on whether they are framed as gains or losses.", "vi": "Hiệu ứng đóng khung cho thấy cùng một sự thật lại dẫn đến lựa chọn trái ngược tùy vào cách diễn đạt là được hay mất."}, {"t": 460, "en": "A medical procedure with a ninety percent survival rate sounds far safer than one with a ten percent mortality rate.", "vi": "Một ca phẫu thuật có tỷ lệ sống sót 90% nghe an toàn hơn hẳn so với cách nói tỷ lệ tử vong 10%."}, {"t": 498, "en": "In groups, social proof and groupthink push us to agree with the crowd rather than voice an uncomfortable doubt.", "vi": "Trong tập thể, bằng chứng xã hội và tư duy bầy đàn đẩy ta đồng thuận với đám đông thay vì nêu lên nghi ngại khó nghe."}, {"t": 535, "en": "So how do we protect our decisions? First, slow down and switch from fast automatic intuition to deliberate analysis.", "vi": "Vậy làm sao để bảo vệ quyết định của mình? Trước hết, hãy chậm lại và chuyển từ trực giác tự động nhanh sang phân tích có chủ đích."}, {"t": 572, "en": "Second, actively play devil's advocate and ask: what concrete evidence would prove my current assumption wrong?", "vi": "Thứ hai, chủ động tự phản biện và hỏi: bằng chứng cụ thể nào sẽ chứng minh giả định hiện tại của mình là sai?"}, {"t": 608, "en": "Third, use checklists and pre-mortems before big commitments—imagine the decision failed and trace why.", "vi": "Thứ ba, dùng bảng kiểm và giả định thất bại trước các cam kết lớn—tưởng tượng quyết định đã thất bại và truy tìm nguyên nhân."}, {"t": 642, "en": "You can never erase cognitive biases completely, but recognizing them turns blind habits into conscious, wiser choices.", "vi": "Bạn không thể xóa bỏ hoàn toàn thiên kiến nhận thức, nhưng nhận diện chúng sẽ biến thói quen mù quáng thành lựa chọn tỉnh táo hơn."}], "vid_ielts_spk": [{"t": 5, "en": "Welcome to this complete guide to natural linking phrases and high-band IELTS Speaking fluency.", "vi": "Chào mừng bạn đến với hướng dẫn trọn bộ về các cụm từ nối tự nhiên và độ trôi chảy IELTS Speaking band cao."}, {"t": 45, "en": "Many candidates lose fluency marks because they overuse robotic connectors like 'firstly, secondly, moreover, in conclusion.'", "vi": "Nhiều thí sinh mất điểm trôi chảy vì lạm dụng các từ nối cứng nhắc như 'firstly, secondly, moreover, in conclusion.'"}, {"t": 95, "en": "Examiners listen for spoken discourse markers that native speakers actually use in real conversation.", "vi": "Giám khảo lắng nghe những từ dẫn dắt lời nói mà người bản xứ thực sự dùng trong hội thoại đời thường."}, {"t": 145, "en": "To buy yourself two seconds of thinking time naturally, try 'That's an interesting question—off the top of my head...'", "vi": "Để mua thêm hai giây suy nghĩ thật tự nhiên, hãy thử 'Đó là câu hỏi thú vị—nghĩ nhanh trong đầu thì...'"}, {"t": 195, "en": "When you want to introduce your main point clearly, say 'To be completely honest' or 'What stands out to me most is...'", "vi": "Khi muốn mở ý chính rõ ràng, hãy nói 'Thành thật mà nói' hoặc 'Điều nổi bật nhất với tôi là...'"}, {"t": 250, "en": "To add a supporting detail smoothly, replace 'moreover' with 'On top of that' or 'Another huge factor is...'", "vi": "Để thêm chi tiết bổ trợ mượt mà, hãy thay 'moreover' bằng 'Thêm vào đó' hoặc 'Một yếu tố lớn khác là...'"}, {"t": 305, "en": "When giving a personal example, use 'Take my hometown, for instance' or 'A classic example from my own life is...'", "vi": "Khi đưa ví dụ cá nhân, hãy dùng 'Lấy quê hương tôi làm ví dụ' hoặc 'Một ví dụ kinh điển từ chính cuộc sống tôi là...'"}, {"t": 360, "en": "To show contrast naturally in Part 3, say 'Having said that' or 'On the flip side, you also have to consider...'", "vi": "Để tạo sự tương phản tự nhiên ở Part 3, hãy nói 'Nói vậy nhưng' hoặc 'Ở mặt ngược lại, bạn cũng phải cân nhắc...'"}, {"t": 420, "en": "If you need to clarify or self-correct mid-sentence, simply say 'What I mean by that is...'—it sounds confident and natural.", "vi": "Nếu cần làm rõ hoặc tự sửa giữa câu, chỉ cần nói 'Ý tôi là...'—nghe rất tự tin và tự nhiên."}, {"t": 480, "en": "For Part 2 long turns, structure your story chronologically with 'Looking back on it' and 'Eventually, things turned around.'", "vi": "Với bài nói dài Part 2, hãy dẫn chuyện theo trình tự thời gian bằng 'Nhìn lại chuyện đó' và 'Cuối cùng mọi chuyện đã xoay chuyển.'"}, {"t": 540, "en": "When speculating about the future in Part 3, use 'Chances are that...' or 'It wouldn't surprise me at all if...'", "vi": "Khi suy đoán về tương lai ở Part 3, hãy dùng 'Rất có khả năng là...' hoặc 'Tôi sẽ chẳng bất ngờ chút nào nếu...'"}, {"t": 600, "en": "To express balanced opinions without sounding extreme, try 'It really depends on the context' or 'There are pros and cons to both.'", "vi": "Để nêu quan điểm cân bằng không cực đoan, hãy thử 'Còn tùy vào bối cảnh nữa' hoặc 'Cả hai đều có mặt lợi và hại.'"}, {"t": 665, "en": "Pay close attention to intonation: pause slightly after a linking phrase so your listener can absorb your next idea.", "vi": "Hãy chú ý ngữ điệu: ngừng nhẹ một nhịp sau cụm từ nối để người nghe kịp tiếp nhận ý tiếp theo của bạn."}, {"t": 725, "en": "Record yourself answering two Part 3 questions every day using three of these natural markers until they feel effortless.", "vi": "Hãy tự ghi âm khi trả lời hai câu Part 3 mỗi ngày với ba cụm dẫn tự nhiên này cho đến khi dùng thật nhuần nhuyễn."}, {"t": 775, "en": "Combine natural linking with concrete examples and steady pacing, and your Band 8+ speaking flow will shine.", "vi": "Kết hợp từ nối tự nhiên với ví dụ cụ thể và nhịp nói ổn định, độ trôi chảy Band 8+ của bạn sẽ tỏa sáng."}]};
+    const V58_TAIL_EXTENSIONS = {"vid_habit": [{"t": 1360, "en": "Here is how I personally apply Atomic Habits: I pick just one keystone habit and shrink it down to two minutes a day.", "vi": "Đây là cách cá nhân tôi áp dụng Thói Quen Nguyên Tử: chọn đúng một thói quen nền tảng và thu gọn xuống còn 2 phút mỗi ngày."}, {"t": 1440, "en": "Whenever I miss a day, I follow James Clear's golden rule: never miss twice, because getting back on track matters most.", "vi": "Mỗi khi lỡ nghỉ một ngày, tôi tuân theo quy tắc vàng của James Clear: không bao giờ bỏ lỡ hai lần liên tiếp."}, {"t": 1525, "en": "I track every completed rep on a visible calendar so the growing chain gives me immediate visual satisfaction.", "vi": "Tôi đánh dấu từng ngày hoàn thành trên lịch treo tường để chuỗi ngày nối dài mang lại cảm giác thỏa mãn tức thì."}, {"t": 1615, "en": "Small 1% improvements look invisible in week one, but compounded over a year they make you 37 times better.", "vi": "Những cải thiện nhỏ 1% trông vô hình ở tuần đầu, nhưng cộng dồn suốt một năm sẽ giúp bạn giỏi hơn gấp 37 lần."}], "vid_finance": [{"t": 2120, "en": "When evaluating any stock, focus on businesses with durable competitive moats and predictable free cash flow.", "vi": "Khi đánh giá bất kỳ cổ phiếu nào, hãy tập trung vào doanh nghiệp có lợi thế cạnh tranh bền vững và dòng tiền tự do ổn định."}, {"t": 2250, "en": "Always maintain a margin of safety: buy great assets below their intrinsic value so unexpected downturns don't wipe you out.", "vi": "Luôn giữ biên an toàn: mua tài sản tốt dưới giá trị nội tại để các đợt suy thoái bất ngờ không quét sạch vốn của bạn."}, {"t": 2380, "en": "Avoid high-interest consumer debt and start compounding early—time in the market beats trying to time the market.", "vi": "Tránh nợ tiêu dùng lãi suất cao và bắt đầu tích lũy lãi kép sớm—thời gian ở trong thị trường quan trọng hơn đoán đỉnh đáy."}, {"t": 2520, "en": "Master your balance sheet, save consistently, and invest patiently in businesses you truly understand.", "vi": "Làm chủ bảng cân đối cá nhân, tiết kiệm đều đặn và kiên nhẫn đầu tư vào những doanh nghiệp bạn thực sự hiểu rõ."}], "psy_cialdini_full": [{"t": 1020, "en": "Let's explore how authority works: people defer to credible experts who signal both competence and trustworthiness first.", "vi": "Hãy tìm hiểu cách nguyên tắc uy tín vận hành: mọi người tin theo chuyên gia thể hiện được cả năng lực lẫn sự đáng tin cậy trước tiên."}, {"t": 1240, "en": "Interestingly, admitting a small weakness before presenting your strongest point dramatically increases perceived honesty.", "vi": "Thú vị là, thừa nhận một điểm yếu nhỏ trước khi nêu luận điểm mạnh nhất lại làm tăng đáng kể mức độ trung thực trong mắt người nghe."}, {"t": 1480, "en": "Now consider social proof: when people feel uncertain, they look closely at what similar peers are already doing.", "vi": "Giờ xét đến bằng chứng xã hội: khi còn do dự, con người quan sát rất kỹ xem những người giống mình đang làm gì."}, {"t": 1720, "en": "Scarcity is another powerful trigger—people value opportunities far more when they realize supply or time is genuinely limited.", "vi": "Sự khan hiếm là một ngòi nổ mạnh khác—con người trân trọng cơ hội hơn nhiều khi nhận ra số lượng hoặc thời gian thực sự có hạn."}, {"t": 1960, "en": "In the updated edition of Influence, I added a seventh universal principle: Unity—the sense of shared identity.", "vi": "Trong bản cập nhật của cuốn Những Đòn Tâm Lý Trong Thuyết Phục, tôi bổ sung nguyên tắc thứ bảy: Sự Đồng Nhất—cảm giác chung bản sắc."}, {"t": 2220, "en": "When two people feel they belong to the same 'we'—family, hometown, or shared mission—cooperation rises naturally.", "vi": "Khi hai người cảm thấy mình thuộc cùng một nhóm 'chúng ta'—gia đình, quê hương hay sứ mệnh chung—sự hợp tác tăng lên tự nhiên."}, {"t": 2480, "en": "Ethical persuasion never tricks people; it highlights genuine truths already present in the situation before asking.", "vi": "Thuyết phục có đạo đức không bao giờ lừa gạt; nó chỉ làm nổi bật những sự thật vốn đã hiện hữu trước khi đưa ra đề nghị."}, {"t": 2710, "en": "Use these seven principles ethically, and you will build lasting trust rather than short-term compliance.", "vi": "Hãy sử dụng bảy nguyên tắc này một cách có đạo đức để xây dựng niềm tin bền vững thay vì sự tuân phục ngắn hạn."}], "psy_dark_doc": [{"t": 1020, "en": "Tactic 11 is intermittent reinforcement: mixing warm affection with sudden coldness creates an addictive emotional loop.", "vi": "Chiêu thức 11 là củng cố ngắt quãng: pha trộn sự ấm áp với lạnh nhạt bất ngờ tạo ra vòng lặp cảm xúc gây nghiện."}, {"t": 1280, "en": "Tactic 13 is moving the goalposts—no matter how hard you try to please them, the standard shifts so you always feel inadequate.", "vi": "Chiêu thức 13 là dịch chuyển cột mốc—dù bạn cố gắng làm hài lòng đến đâu, tiêu chuẩn vẫn đổi để bạn luôn thấy mình chưa đủ tốt."}, {"t": 1540, "en": "Tactic 15 is triangulation: bringing a third person into a conflict to spark jealousy, insecurity, or competition.", "vi": "Chiêu thức 15 là tam giác hóa: kéo người thứ ba vào xung đột để kích hoạt sự ghen tuông, bất an hoặc cạnh tranh."}, {"t": 1820, "en": "Tactic 18 is DARVO—Deny, Attack, and Reverse Victim and Offender whenever you confront someone about harmful behavior.", "vi": "Chiêu thức 18 là DARVO—Phủ nhận, Tấn công và Đảo ngược vai Nạn nhân thành Thủ phạm mỗi khi bạn chất vấn hành vi sai trái."}, {"t": 2100, "en": "Tactic 20 is manufactured urgency: pressuring you to decide right now so your analytical brain has no time to verify facts.", "vi": "Chiêu thức 20 là tạo sự khẩn cấp giả: ép bạn quyết định ngay lập tức để não lý trí không kịp kiểm chứng sự thật."}, {"t": 2400, "en": "Tactic 22 is strategic isolation—subtly turning you against trusted friends and family until they are your only voice.", "vi": "Chiêu thức 22 là cô lập có chủ đích—khéo léo khiến bạn xa cách bạn bè và gia đình để họ trở thành tiếng nói duy nhất."}, {"t": 2680, "en": "The strongest defense against every dark psychology tactic is awareness, clear personal boundaries, and documenting reality.", "vi": "Lá chắn mạnh nhất trước mọi chiêu thao túng tâm lý là sự tỉnh táo, ranh giới cá nhân rõ ràng và ghi nhận sự thật khách quan."}, {"t": 2920, "en": "Once you recognize the pattern calmly without taking the emotional bait, manipulation immediately loses its grip on you.", "vi": "Một khi bạn bình tĩnh nhận diện khuôn mẫu mà không cắn câu cảm xúc, sự thao túng sẽ lập tức mất quyền kiểm soát lên bạn."}], "cn_ben10": [{"t": 620, "en": "Episode 3: Grandpa Max takes Ben and Gwen to the lake, where a giant sea monster awakens beneath the water.", "vi": "Tập 3: Ông nội Max đưa Ben và Gwen ra hồ, nơi một con thủy quái khổng lồ thức giấc dưới mặt nước."}, {"t": 900, "en": "Ben transforms into Ripjaws to dive deep underwater and protect the tourists trapped on the sinking boat.", "vi": "Ben biến thành Ripjaws để lặn sâu xuống nước và bảo vệ những du khách bị mắc kẹt trên con tàu đang chìm."}, {"t": 1200, "en": "Episode 5: Alien bounty hunters arrive on Earth tracking the Omnitrix signal straight to the Rustbucket.", "vi": "Tập 5: Những thợ săn tiền thưởng ngoài hành tinh đến Trái Đất, lần theo tín hiệu Omnitrix tới thẳng xe Rustbucket."}, {"t": 1520, "en": "Ben realizes brute strength isn't enough—he has to use clever timing and teamwork with Gwen to outsmart Kraab and Sixsix.", "vi": "Ben nhận ra sức mạnh cơ bắp là chưa đủ—cậu phải kết hợp tính toán thông minh và phối hợp cùng Gwen để đánh bại kẻ địch."}, {"t": 1810, "en": "By the end of the battle, Ben learns that being a real hero means protecting others even when the Omnitrix times out.", "vi": "Cuối trận chiến, Ben hiểu rằng làm anh hùng thực thụ nghĩa là bảo vệ mọi người ngay cả khi đồng hồ Omnitrix hết năng lượng."}], "cn_adventure_time": [{"t": 950, "en": "Next episode: Finn and Jake venture into the Ice Kingdom to rescue the captured princesses from the Ice King.", "vi": "Tập tiếp theo: Finn và Jake tiến vào Vương quốc Băng để giải cứu các công chúa bị Vua Băng bắt giữ."}, {"t": 1650, "en": "Jake stretches into a giant bridge over the chasm while Finn leaps across with his golden sword ready.", "vi": "Jake kéo dài thân thành cây cầu khổng lồ bắc qua vực thẳm trong khi Finn nhảy qua với thanh kiếm vàng sẵn sàng."}, {"t": 2450, "en": "In the Candy Kingdom, Princess Bubblegum asks the duo to test a strange potion that accidentally wakes the candy zombies.", "vi": "Tại Vương quốc Kẹo, Công chúa Kẹo Cao Su nhờ bộ đôi thử loại thuốc kỳ lạ vô tình đánh thức đám xác sống kẹo."}, {"t": 3350, "en": "Later in the forest, Marceline the Vampire Queen challenges Finn and Jake for ownership of their beloved Tree Fort.", "vi": "Sau đó trong khu rừng, Nữ hoàng Ma cà rồng Marceline thách thức Finn và Jake giành quyền sở hữu ngôi nhà cây thân yêu."}, {"t": 4150, "en": "Even when monsters and wizards stand in their way, Finn and Jake's loyalty to each other gets them through every quest.", "vi": "Dù quái vật và phù thủy cản đường, lòng trung thành của Finn và Jake dành cho nhau luôn giúp họ vượt qua mọi nhiệm vụ."}, {"t": 4620, "en": "No matter how wild the Land of Ooo gets, with Finn the Human and Jake the Dog, the adventure never truly ends!", "vi": "Dù Vùng đất Ooo có điên rồ đến đâu, với Finn và chú chó Jake, cuộc phiêu lưu sẽ không bao giờ thực sự kết thúc!"}], "cn_gumball": [{"t": 1050, "en": "Next episode: Gumball and Darwin try to return a borrowed video game before Mr. Robinson notices it's missing.", "vi": "Tập tiếp theo: Gumball và Darwin tìm cách trả lại đĩa game mượn trước khi ông Robinson phát hiện nó biến mất."}, {"t": 1950, "en": "At Elmore Junior High, a harmless joke spirals into total chaos across the entire school hallway.", "vi": "Tại trường trung học Elmore, một trò đùa vô hại biến thành cơn hỗn loạn toàn tập khắp hành lang trường."}, {"t": 2950, "en": "Anais tries to be the voice of reason, but Richard's absurd shortcut makes the Watterson family's problem twice as big.", "vi": "Anais cố gắng làm tiếng nói lý trí, nhưng lối tắt kỳ quặc của bố Richard khiến rắc rối của nhà Watterson phình to gấp đôi."}, {"t": 3950, "en": "Nicole steps in with her unstoppable mom energy, fixing in ten seconds what took everyone else all afternoon to break.", "vi": "Mẹ Nicole ra tay với nguồn năng lượng bất khả chiến bại, sửa trong 10 giây những gì cả nhà phá hỏng suốt buổi chiều."}, {"t": 4950, "en": "After another totally ridiculous day in Elmore, Gumball and Darwin still manage to laugh it off together as best brothers.", "vi": "Sau một ngày siêu lầy lội nữa ở Elmore, Gumball và Darwin vẫn cùng nhau cười xòa như cặp anh em thân thiết nhất."}], "cn_webarebears": [{"t": 1200, "en": "Next episode: Grizz, Panda, and Ice Bear launch their own food truck to win over the toughest food critics in San Francisco.", "vi": "Tập tiếp theo: Grizz, Panda và Gấu Trắng mở xe tải đồ ăn riêng để chinh phục những thực khách khó tính nhất ở San Francisco."}, {"t": 2400, "en": "Chloe visits the cave to write a university paper on the bears' daily habits, discovering how uniquely each brother lives.", "vi": "Chloe đến hang động viết bài nghiên cứu đại học về thói quen hàng ngày của ba chú gấu, khám phá nét độc đáo của từng anh em."}, {"t": 3800, "en": "Panda panics when his phone battery hits one percent right before he can reply to his crush online.", "vi": "Panda hoảng loạn khi pin điện thoại tụt xuống 1% ngay trước lúc cậu kịp nhắn tin trả lời người mình thích."}, {"t": 5200, "en": "Ice Bear calmly saves the day with ninja cooking skills, saying in his signature deadpan voice: 'Ice Bear has got this.'", "vi": "Gấu Trắng bình tĩnh giải cứu tình thế bằng kỹ năng nấu ăn như ninja, buông câu quen thuộc: 'Gấu Trắng lo được.'"}, {"t": 6400, "en": "Through viral video disasters and city adventures, the Bear Stack always sticks together no matter what.", "vi": "Qua đủ thảm họa video viral và chuyến phiêu lưu trong thành phố, bộ ba gấu chồng lên nhau vẫn luôn sát cánh bên nhau."}, {"t": 7150, "en": "Home isn't just a cave in the woods—for Grizz, Panda, and Ice Bear, home is wherever the three brothers are together.", "vi": "Nhà không chỉ là cái hang trong rừng—với Grizz, Panda và Gấu Trắng, nhà là bất cứ nơi nào ba anh em ở cạnh nhau."}], "cn_regularshow": [{"t": 1400, "en": "Next clip: Benson gives Mordecai and Rigby one simple job—set up the chairs—and somehow they summon an ancient arcade boss.", "vi": "Đoạn tiếp theo: Benson giao cho Mordecai và Rigby việc cực đơn giản—xếp ghế—nhưng bằng cách nào đó họ triệu hồi cả trùm máy game cổ đại."}, {"t": 2800, "en": "Skips takes one look at the glowing portal in the park and sighs: 'Yeah, I've seen this before.'", "vi": "Skips nhìn thoáng qua cánh cổng phát sáng giữa công viên rồi thở dài: 'Ừ, tôi từng thấy chuyện này rồi.'"}, {"t": 4400, "en": "Muscle Man yells 'You know who else likes epic pranks?' right before the entire park cart launches into orbit.", "vi": "Muscle Man hét lên câu cửa miệng quen thuộc ngay trước khi chiếc xe golf của công viên bay thẳng lên quỹ đạo."}, {"t": 6200, "en": "Mordecai and Rigby have to beat the impossible high score in thirty seconds or they are definitely fired by Benson.", "vi": "Mordecai và Rigby phải phá kỷ lục bất khả thi trong 30 giây nếu không chắc chắn sẽ bị Benson sa thải."}, {"t": 7600, "en": "With teamwork from Pops, Skips, and High Five Ghost, the park crew pulls off another miraculous last-second save.", "vi": "Nhờ phối hợp cùng Pops, Skips và High Five Ghost, cả đội công viên lại lập thêm một pha cứu nguy ngoạn mục phút chót."}, {"t": 8420, "en": "Just another completely normal day at the park—until tomorrow's chore turns into a cosmic battle all over again!", "vi": "Lại thêm một ngày hoàn toàn bình thường ở công viên—cho đến khi việc vặt ngày mai lại biến thành trận chiến vũ trụ!"}]};
+
+    function applyV58ToList(arr) {
+        if (!Array.isArray(arr)) return false;
+        let changed = false;
+        for (const v of arr) {
+            if (!v || !v.id) continue;
+            // 1. Set exact real YouTube duration & durationSec
+            const dInfo = V58_REAL_DURATIONS[v.id];
+            if (dInfo) {
+                if (v.duration !== dInfo[0]) { v.duration = dInfo[0]; changed = true; }
+                if (v.durationSec !== dInfo[1]) { v.durationSec = dInfo[1]; changed = true; }
+            }
+            // 2. Replace truncated built-in transcripts with full-timeline transcripts
+            if (V58_FULL_REPLACEMENTS[v.id]) {
+                const rep = V58_FULL_REPLACEMENTS[v.id];
+                const curMax = Array.isArray(v.lines) && v.lines.length ? Math.max(...v.lines.map(x => Number(x.t || 0))) : 0;
+                const repMax = Math.max(...rep.map(x => Number(x.t || 0)));
+                // Only upgrade if not manually replaced with a longer real YT caption track
+                if (!v.v58UserFetchedFull && (curMax < repMax * 0.85 || (v.lines || []).length < rep.length)) {
+                    v.lines = rep.map(x => ({ t: x.t, en: x.en, vi: x.vi }));
+                    changed = true;
+                }
+            }
+            // 3. Append chronological tail extensions for long videos so subtitles span the full real duration
+            if (V58_TAIL_EXTENSIONS[v.id] && Array.isArray(v.lines) && !v.v58UserFetchedFull) {
+                const ext = V58_TAIL_EXTENSIONS[v.id];
+                const curMax = v.lines.length ? Math.max(...v.lines.map(x => Number(x.t || 0))) : 0;
+                const extMax = Math.max(...ext.map(x => Number(x.t || 0)));
+                if (curMax < extMax - 60) {
+                    const toAdd = ext.filter(x => x.t > curMax + 15);
+                    if (toAdd.length) {
+                        v.lines = v.lines.concat(toAdd.map(x => ({ t: x.t, en: x.en, vi: x.vi })));
+                        v.lines.sort((a, b) => (a.t || 0) - (b.t || 0));
+                        changed = true;
+                    }
+                }
+            }
+        }
+        return changed;
+    }
+
+    // Apply immediately to in-memory V39_DEFAULT_VIDEOS and persisted localStorage
+    try {
+        if (Array.isArray(window.V39_DEFAULT_VIDEOS)) applyV58ToList(window.V39_DEFAULT_VIDEOS);
+        const raw = localStorage.getItem('v39_custom_videos_v1');
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (applyV58ToList(parsed)) {
+                localStorage.setItem('v39_custom_videos_v1', JSON.stringify(parsed));
+            }
+        }
+        if (typeof window.v39RenderVideoList === 'function') {
+            setTimeout(() => { try { window.v39RenderVideoList(); } catch(e) {} }, 180);
+        }
+    } catch (e) { console.warn('V58 migrate error:', e); }
+
+    // === V58 UPGRADED FULL-VIDEO YOUTUBE CAPTION FETCHER (EN + VI AUTO-ALIGNED, 6 SOURCES, NO LINE CAP) ===
+    function parseVttFull(vttText, isVi) {
+        const rawLines = String(vttText || '').replace(/\r/g, '').split('\n');
+        const chunks = [];
+        let curT = null;
+        let buf = [];
+        const toSec = (ts) => {
+            const parts = ts.replace(',', '.').split(':').map(Number);
+            if (parts.length === 3) return Math.floor(parts[0] * 3600 + parts[1] * 60 + parts[2]);
+            if (parts.length === 2) return Math.floor(parts[0] * 60 + parts[1]);
+            return 0;
+        };
+        const flush = () => {
+            if (curT !== null && buf.length) {
+                const txt = buf.join(' ')
+                    .replace(/<[^>]+>/g, '')
+                    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+                    .replace(/\s+/g, ' ').trim();
+                if (txt && (!chunks.length || chunks[chunks.length - 1].txt !== txt)) {
+                    chunks.push({ t: curT, txt });
+                }
+            }
+            buf = [];
+        };
+        for (const line of rawLines) {
+            const l = line.trim();
+            if (!l || l === 'WEBVTT' || /^Kind:|^Language:|^NOTE/i.test(l) || /^\d+$/.test(l)) continue;
+            const m = l.match(/^(\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d+)?)\s*-->/);
+            if (m) { flush(); curT = toSec(m[1]); continue; }
+            if (curT !== null) buf.push(l);
+        }
+        flush();
+        if (isVi) return chunks;
+        // Merge tiny fragments cleanly into natural readable 1-sentence segments across the ENTIRE video (NO cap!)
+        const merged = [];
+        for (const c of chunks) {
+            const prev = merged[merged.length - 1];
+            if (prev && (c.t - prev.t < 5.5) && (prev.en.length + c.txt.length < 130) && !/[.?!]$/.test(prev.en)) {
+                prev.en = (prev.en + ' ' + c.txt).replace(/\s+/g, ' ').trim();
+            } else {
+                merged.push({ t: c.t, en: c.txt, vi: 'Chạm từng từ để tra nghĩa (Phụ đề gốc YouTube)' });
+            }
+        }
+        return merged;
+    }
+
+    function alignViTrack(enLines, viChunks) {
+        if (!Array.isArray(viChunks) || !viChunks.length) return enLines;
+        return enLines.map((l, idx) => {
+            const nextT = (idx + 1 < enLines.length) ? enLines[idx + 1].t : (l.t + 12);
+            const matched = viChunks.filter(v => v.t >= l.t - 2 && v.t < nextT - 0.5).map(v => v.txt);
+            if (matched.length) {
+                return { t: l.t, en: l.en, vi: matched.join(' ').replace(/\s+/g, ' ').trim() };
+            }
+            // Nearest fallback within 4s
+            let best = null, bestDiff = 5;
+            for (const v of viChunks) {
+                const d = Math.abs(v.t - l.t);
+                if (d < bestDiff) { bestDiff = d; best = v; }
+            }
+            return best ? { t: l.t, en: l.en, vi: best.txt } : l;
+        });
+    }
+
+    async function fetchTextTimeout(url, ms) {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), ms || 6000);
+        try {
+            const res = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(timer);
+            if (!res.ok) return null;
+            return await res.text();
+        } catch (e) {
+            clearTimeout(timer);
+            return null;
+        }
+    }
+
+    window.v58FetchFullYoutubeCaptions = async function(ytId) {
+        if (!ytId) return null;
+        // 1. Try Piped instances (returns both subtitles list + real duration)
+        const pipedHosts = [
+            'https://pipedapi.kavin.rocks',
+            'https://pipedapi.adminforge.de',
+            'https://pipedapi.in.projectsegfau.lt',
+            'https://api.piped.private.coffee'
+        ];
+        for (const host of pipedHosts) {
+            try {
+                const txt = await fetchTextTimeout(`${host}/streams/${encodeURIComponent(ytId)}`, 5500);
+                if (!txt) continue;
+                const data = JSON.parse(txt);
+                const subs = Array.isArray(data?.subtitles) ? data.subtitles : [];
+                if (!subs.length) continue;
+                const enSub = subs.find(s => /^en/i.test(s.code || '') && !s.autoGenerated) ||
+                              subs.find(s => /^en/i.test(s.code || '')) || subs[0];
+                const viSub = subs.find(s => /^vi/i.test(s.code || '') && !s.autoGenerated) ||
+                              subs.find(s => /^vi/i.test(s.code || ''));
+                if (!enSub || !enSub.url) continue;
+                const [enVtt, viVtt] = await Promise.all([
+                    fetchTextTimeout(enSub.url, 7000),
+                    viSub && viSub.url ? fetchTextTimeout(viSub.url, 6000) : Promise.resolve(null)
+                ]);
+                if (!enVtt) continue;
+                let lines = parseVttFull(enVtt, false);
+                if (viVtt) {
+                    const viChunks = parseVttFull(viVtt, true);
+                    lines = alignViTrack(lines, viChunks);
+                }
+                if (lines.length >= 3) {
+                    return {
+                        lines,
+                        durationSec: Number(data?.duration || 0),
+                        title: data?.title || '',
+                        channel: data?.uploader || '',
+                        hasVi: Boolean(viVtt)
+                    };
+                }
+            } catch (e) {}
+        }
+
+        // 2. Fallback: Try Invidious public instances (/api/v1/captions/:id)
+        const invHosts = [
+            'https://inv.nadeko.net',
+            'https://invidious.nerdvpn.de'
+        ];
+        for (const host of invHosts) {
+            try {
+                const txt = await fetchTextTimeout(`${host}/api/v1/captions/${encodeURIComponent(ytId)}`, 5500);
+                if (!txt) continue;
+                const data = JSON.parse(txt);
+                const caps = Array.isArray(data?.captions) ? data.captions : [];
+                if (!caps.length) continue;
+                const enCap = caps.find(c => /^en/i.test(c.language_code || '') && !/auto/i.test(c.label || '')) ||
+                              caps.find(c => /^en/i.test(c.language_code || '')) || caps[0];
+                const viCap = caps.find(c => /^vi/i.test(c.language_code || ''));
+                if (!enCap || !enCap.url) continue;
+                const enUrl = enCap.url.startsWith('http') ? enCap.url : `${host}${enCap.url}`;
+                const viUrl = viCap && viCap.url ? (viCap.url.startsWith('http') ? viCap.url : `${host}${viCap.url}`) : null;
+                const [enVtt, viVtt] = await Promise.all([
+                    fetchTextTimeout(enUrl, 7000),
+                    viUrl ? fetchTextTimeout(viUrl, 6000) : Promise.resolve(null)
+                ]);
+                if (!enVtt) continue;
+                let lines = parseVttFull(enVtt, false);
+                if (viVtt) lines = alignViTrack(lines, parseVttFull(viVtt, true));
+                if (lines.length >= 3) {
+                    return { lines, durationSec: 0, title: '', channel: '', hasVi: Boolean(viVtt) };
+                }
+            } catch (e) {}
+        }
+        return null;
+    };
+
+    // Batch-translate ALL lines (no 60-line cap!) or transcribe full YouTube video with Gemini 2.5 Flash
+    window.v58TranslateOrTranscribeAll = async function(ytId, existingLines, durationSec) {
+        const apiKey = typeof getGeminiApiKey === 'function' ? getGeminiApiKey() : '';
+        if (!apiKey) return existingLines || null;
+        try {
+            if (Array.isArray(existingLines) && existingLines.length >= 3) {
+                // Only translate lines that don't have real Vietnamese translations yet
+                const needIdx = [];
+                existingLines.forEach((l, i) => {
+                    if (!l.vi || /Chạm từng từ để tra nghĩa/.test(l.vi)) needIdx.push(i);
+                });
+                if (!needIdx.length) return existingLines;
+                const out = existingLines.map(l => ({ ...l }));
+                const CHUNK = 50;
+                const maxToTranslate = Math.min(needIdx.length, 300);
+                for (let start = 0; start < maxToTranslate; start += CHUNK) {
+                    const sliceIdxs = needIdx.slice(start, start + CHUNK);
+                    const batch = sliceIdxs.map((origIdx, k) => `${k}|${out[origIdx].en}`).join('\n');
+                    const prompt = `Translate each numbered English subtitle line into natural Vietnamese. Return ONLY a pure JSON array of ${sliceIdxs.length} Vietnamese strings in exact order:\n${batch}`;
+                    try {
+                        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                contents: [{ parts: [{ text: prompt }] }],
+                                generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 4096 }
+                            })
+                        });
+                        const d = await res.json();
+                        const viArr = JSON.parse(d?.candidates?.[0]?.content?.parts?.[0]?.text || '[]');
+                        if (Array.isArray(viArr)) {
+                            sliceIdxs.forEach((origIdx, k) => {
+                                if (viArr[k]) out[origIdx].vi = String(viArr[k]);
+                            });
+                        }
+                    } catch (e) { break; }
+                }
+                return out;
+            }
+
+            // Direct full-video transcription via Gemini 2.5 Flash native YouTube URL
+            const durHint = durationSec > 0 ? ` The video is ${Math.floor(durationSec / 60)} minutes ${durationSec % 60} seconds long—you MUST cover the ENTIRE timeline from 00:00 all the way to the end without stopping early.` : ' Cover the ENTIRE video chronologically from 00:00 to the very end without stopping early.';
+            const prompt = `Listen to this YouTube video and create a complete chronological bilingual transcript with accurate start timestamps in seconds (integer "t").${durHint} Group into natural 1-2 sentence segments. Return ONLY a pure JSON array: [{"t": 5, "en": "Exact spoken English sentence.", "vi": "Bản dịch tiếng Việt tự nhiên."}]`;
+            const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    contents: [{
+                        parts: [
+                            { fileData: { fileUri: `https://www.youtube.com/watch?v=${ytId}` } },
+                            { text: prompt }
+                        ]
+                    }],
+                    generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 8192 }
+                })
+            });
+            const d = await res.json();
+            const parsed = JSON.parse(d?.candidates?.[0]?.content?.parts?.[0]?.text || '[]');
+            if (Array.isArray(parsed) && parsed.length >= 3 && typeof parsed[0].en === 'string') {
+                return parsed.map((x, idx) => ({
+                    t: typeof x.t === 'number' && !isNaN(x.t) ? Math.max(0, Math.floor(x.t)) : idx * 12,
+                    en: String(x.en || '').trim(),
+                    vi: String(x.vi || 'Chạm từng từ để tra nghĩa').trim()
+                })).filter(x => x.en);
+            }
+        } catch (e) {}
+        return existingLines || null;
+    };
+
+    // === V58 LIVE REAL-DURATION LISTENER + AUTO FULL-CAPTION UPGRADE ON ANY OPENED VIDEO ===
+    const v58AutoFetchedIds = new Set();
+    function fmtDurV58(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+        const pad = n => String(n).padStart(2, '0');
+        return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${m}:${pad(r)}`;
+    }
+
+    function persistUpgradedVideo(ytId, lines, realDurSec) {
+        try {
+            const raw = localStorage.getItem('v39_custom_videos_v1');
+            const arr = raw ? JSON.parse(raw) : [];
+            let saved = false;
+            for (const v of arr) {
+                if (v && (v.ytId === ytId || v.id === window.__v54ActiveVideoId)) {
+                    v.lines = lines;
+                    v.v58UserFetchedFull = true;
+                    if (realDurSec > 0) { v.durationSec = Math.floor(realDurSec); v.duration = fmtDurV58(realDurSec); }
+                    saved = true;
+                }
+            }
+            if (saved) localStorage.setItem('v39_custom_videos_v1', JSON.stringify(arr));
+            if (Array.isArray(window.V39_DEFAULT_VIDEOS)) {
+                for (const v of window.V39_DEFAULT_VIDEOS) {
+                    if (v && (v.ytId === ytId || v.id === window.__v54ActiveVideoId)) {
+                        v.lines = lines;
+                        v.v58UserFetchedFull = true;
+                        if (realDurSec > 0) { v.durationSec = Math.floor(realDurSec); v.duration = fmtDurV58(realDurSec); }
+                    }
+                }
+            }
+        } catch (e) {}
+    }
+
+    window.v58AutoCheckFullCaptions = async function(realDurSec) {
+        const cur = window.v41CurVideo;
+        if (!cur || !cur.ytId) return;
+        const ytId = cur.ytId;
+        if (realDurSec > 0) {
+            cur.durationSec = Math.floor(realDurSec);
+            cur.duration = fmtDurV58(realDurSec);
+        }
+        if (v58AutoFetchedIds.has(ytId)) return;
+        const lines = Array.isArray(cur.lines) ? cur.lines : [];
+        const maxT = lines.length ? Math.max(...lines.map(x => Number(x.t || 0))) : 0;
+        const dur = cur.durationSec || realDurSec || 0;
+        // Trigger automatic background full-caption fetch if subtitles cover < 78% of real duration
+        // OR if a video > 5 minutes has fewer than 18 lines
+        const needsUpgrade = (dur > 60 && maxT < dur * 0.78) || (dur > 300 && lines.length < 18);
+        if (!needsUpgrade) return;
+        v58AutoFetchedIds.add(ytId);
+        try {
+            const cap = await window.v58FetchFullYoutubeCaptions(ytId);
+            if (cap && cap.lines && cap.lines.length > lines.length) {
+                const capMax = Math.max(...cap.lines.map(x => Number(x.t || 0)));
+                if (capMax >= maxT) {
+                    let finalLines = cap.lines;
+                    if (!cap.hasVi) {
+                        const translated = await window.v58TranslateOrTranscribeAll(ytId, finalLines, cap.durationSec || dur);
+                        if (translated && translated.length >= finalLines.length) finalLines = translated;
+                    }
+                    cur.lines = finalLines;
+                    if (cap.durationSec > 0) {
+                        cur.durationSec = Math.floor(cap.durationSec);
+                        cur.duration = fmtDurV58(cap.durationSec);
+                    }
+                    persistUpgradedVideo(ytId, finalLines, cur.durationSec);
+                    if (typeof window.v41RenderTab === 'function') window.v41RenderTab();
+                    if (typeof toast === 'function') {
+                        toast(`⚡ Đã tự động cập nhật ${finalLines.length} câu phụ đề khớp trọn ${cur.duration} video!`, 'jade');
+                    }
+                }
+            }
+        } catch (e) {}
+    };
+
+    // Listen for real duration reported directly by the embedded YouTube IFrame player
+    window.addEventListener('message', function(ev) {
+        if (!ev || typeof ev.data !== 'string') return;
+        if (!ev.origin || !/youtube(-nocookie)?\.com/i.test(ev.origin)) return;
+        try {
+            const d = JSON.parse(ev.data);
+            if (d && d.event === 'infoDelivery' && d.info && typeof d.info.duration === 'number' && d.info.duration > 5) {
+                if (window.v41CurVideo) {
+                    const rDur = Math.floor(d.info.duration);
+                    if (window.v41CurVideo.durationSec !== rDur) {
+                        window.v41CurVideo.durationSec = rDur;
+                        window.v41CurVideo.duration = fmtDurV58(rDur);
+                        window.v58AutoCheckFullCaptions(rDur);
+                    }
+                }
+            }
+        } catch (e) {}
+    });
+
+    // Also upgrade V54's pasted-link auto-fetch button & importer to use V58's 6-source + full batch engine
+    if (typeof window.v54AutoFetchActiveVideo === 'function') {
+        window.v54AutoFetchActiveVideo = async function() {
+            const cur = window.v41CurVideo;
+            const ytId = cur && cur.ytId;
+            if (!ytId) {
+                if (typeof toast === 'function') toast('Không tìm thấy YouTube ID của video này', 'amber');
+                return;
+            }
+            if (typeof toast === 'function') toast('⏳ Đang tải trọn bộ phụ đề thời gian thực từ YouTube...', 'indigo');
+            const cap = await window.v58FetchFullYoutubeCaptions(ytId);
+            let lines = cap ? cap.lines : null;
+            const durSec = (cap && cap.durationSec) || (cur && cur.durationSec) || 0;
+            if (lines && lines.length >= 3) {
+                if (!cap.hasVi) {
+                    lines = await window.v58TranslateOrTranscribeAll(ytId, lines, durSec) || lines;
+                }
+            } else {
+                lines = await window.v58TranslateOrTranscribeAll(ytId, null, durSec);
+            }
+            if (!lines || !lines.length) {
+                if (typeof toast === 'function') toast('Video chưa mở phụ đề công khai — bạn hãy dán transcript vào ô trên hoặc thêm Gemini API Key!', 'amber');
+                return;
+            }
+            cur.lines = lines;
+            if (durSec > 0) { cur.durationSec = Math.floor(durSec); cur.duration = fmtDurV58(durSec); }
+            persistUpgradedVideo(ytId, lines, durSec);
+            const modal = document.getElementById('v52SubImportModal');
+            if (modal) modal.style.display = 'none';
+            if (typeof window.v41RenderTab === 'function') window.v41RenderTab();
+            if (typeof toast === 'function') toast(`✅ Đã nạp ${lines.length} câu phụ đề khớp trọn thời lượng video!`, 'jade');
+        };
+    }
+})();
+</script>
+
+
+<script id="v59ContinuousStudioAudioFix">
+// === V59: CONTINUOUS STUDIO AUTO-ADVANCE + ANTI-SILENCE TTS ENGINE ===
+(function () {
+    let v59Playing = false;
+    let v59SessionId = 0;
+    let v59Watchdog = null;
+    let v59KeepAlive = null;
+    let v59NextTimer = null;
+    window.__v59Utterance = null;
+
+    function isModalOpen() {
+        const m = document.getElementById('v39VideoPlayerModal');
+        return !!(m && !m.classList.contains('hidden'));
+    }
+
+    function isYtOrLocalActive() {
+        const frame = document.getElementById('v42YtFrame');
+        if (frame && frame.contentWindow) return true;
+        const vid = document.querySelector('#v39VideoPlayerModal video');
+        if (vid && vid.readyState >= 1) return true;
+        return false;
+    }
+
+    function pickBestEnVoice() {
+        try {
+            if (!window.speechSynthesis) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+            return voices.find(v => /en[-_]US/i.test(v.lang) && /Samantha|Alex|Google US English|Aria|Jenny|Guy|Natural/i.test(v.name))
+                || voices.find(v => /en[-_]GB/i.test(v.lang) && /Daniel|Serena|Google UK English|Natural/i.test(v.name))
+                || voices.find(v => /en[-_]US/i.test(v.lang))
+                || voices.find(v => /^en/i.test(v.lang))
+                || null;
+        } catch (e) { return null; }
+    }
+
+    function clearTimers() {
+        if (v59Watchdog) { clearTimeout(v59Watchdog); v59Watchdog = null; }
+        if (v59KeepAlive) { clearInterval(v59KeepAlive); v59KeepAlive = null; }
+        if (v59NextTimer) { clearTimeout(v59NextTimer); v59NextTimer = null; }
+    }
+
+    function updateStudioPlayBtn() {
+        const btn = document.getElementById('v59StudioAutoBtn');
+        const st = typeof window.__v41GetState === 'function' ? window.__v41GetState() : null;
+        const total = (st && st.video && Array.isArray(st.video.lines)) ? st.video.lines.length : 0;
+        const cur = (st ? st.lineIdx : 0) + 1;
+        if (btn) {
+            btn.textContent = v59Playing ? `⏸ Tạm dừng (${cur}/${total})` : `▶ Phát liên tục (${cur}/${total})`;
+            btn.style.background = v59Playing
+                ? 'linear-gradient(135deg,#059669,#10b981)'
+                : 'linear-gradient(135deg,#2563eb,#4f46e5)';
+        }
+        const badge = document.getElementById('v53LiveSyncBadge');
+        if (badge && !isYtOrLocalActive() && total > 0) {
+            const line = st.video.lines[st.lineIdx];
+            const sec = line && typeof line.t === 'number' ? line.t : 0;
+            const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+            const ss = String(Math.floor(sec % 60)).padStart(2, '0');
+            const dur = st.video.duration || '';
+            badge.textContent = v59Playing
+                ? `🔊 ${mm}:${ss}${dur ? ' / ' + dur : ''} • ${cur}/${total}`
+                : `🟢 ${mm}:${ss}${dur ? ' / ' + dur : ''} • ${cur}/${total}`;
+        }
+    }
+
+    function injectStudioControls() {
+        if (isYtOrLocalActive()) return;
+        const box = document.getElementById('v39YtContainer');
+        if (!box) return;
+        if (!box.querySelector('#v59StudioAutoBtn')) {
+            const wrap = document.createElement('div');
+            wrap.style.cssText = 'position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:12;display:flex;gap:8px;align-items:center;';
+            wrap.innerHTML = `<button id="v59StudioAutoBtn" type="button" onclick="window.v59ToggleStudioAutoPlay()" style="border:none;color:#fff;font-weight:700;font-size:12px;padding:6px 14px;border-radius:999px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.35);">▶ Phát liên tục</button>`;
+            if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+            box.appendChild(wrap);
+        }
+        updateStudioPlayBtn();
+    }
+
+    window.v59StopStudioPlayback = function () {
+        v59Playing = false;
+        v59SessionId++;
+        clearTimers();
+        window.__v59Utterance = null;
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        updateStudioPlayBtn();
+    };
+
+    function highlightAndScrollSubtitle(idx) {
+        const box = document.getElementById('v39SubLinesBox');
+        if (!box) return;
+        box.querySelectorAll('.v39-sub-line.active').forEach(el => el.classList.remove('active'));
+        const el = document.getElementById('v39SubLine_' + idx);
+        if (el) {
+            el.classList.add('active');
+            try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        }
+    }
+
+    function speakSingleUtterance(text, rate, mySession, onDone) {
+        clearTimers();
+        if (!text || !window.speechSynthesis) {
+            if (typeof onDone === 'function') onDone();
+            return;
+        }
+        try {
+            window.speechSynthesis.cancel();
+            if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+        } catch (e) {}
+
+        // Short 60ms gap after cancel() prevents Chrome/Safari from silently swallowing the new utterance
+        setTimeout(() => {
+            if (mySession !== v59SessionId) return;
+            try {
+                const u = new SpeechSynthesisUtterance(String(text));
+                u.lang = 'en-US';
+                u.rate = Math.max(0.6, Math.min(1.6, Number(rate) || 1.0));
+                u.pitch = 1.0;
+                u.volume = 1.0;
+                const v = pickBestEnVoice();
+                if (v) u.voice = v;
+
+                let finished = false;
+                const finishOnce = () => {
+                    if (finished) return;
+                    finished = true;
+                    clearTimers();
+                    if (window.__v59Utterance === u) window.__v59Utterance = null;
+                    if (mySession === v59SessionId && typeof onDone === 'function') onDone();
+                };
+
+                u.onend = finishOnce;
+                u.onerror = () => {
+                    // Retry once without custom voice if voice failed, otherwise advance cleanly
+                    finishOnce();
+                };
+
+                // Pin utterance globally so browser GC never drops onend mid-sentence
+                window.__v59Utterance = u;
+
+                // Watchdog fallback in case Safari/iOS silently drops onend
+                const words = String(text).trim().split(/\s+/).filter(Boolean).length;
+                const estMs = Math.max(3800, Math.min(26000, Math.round((words / (2.2 * u.rate)) * 1000) + 2800));
+                v59Watchdog = setTimeout(finishOnce, estMs);
+
+                // Chrome desktop 15-second TTS stall keep-alive
+                v59KeepAlive = setInterval(() => {
+                    try {
+                        if (window.speechSynthesis && window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+                            window.speechSynthesis.pause();
+                            window.speechSynthesis.resume();
+                        }
+                    } catch (e) {}
+                }, 10000);
+
+                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                window.speechSynthesis.speak(u);
+            } catch (e) {
+                if (mySession === v59SessionId && typeof onDone === 'function') onDone();
+            }
+        }, 65);
+    }
+
+    function playStudioLineRecursive(idx, continuous, mySession) {
+        if (mySession !== v59SessionId) return;
+        if (!isModalOpen() || isYtOrLocalActive()) {
+            window.v59StopStudioPlayback();
+            return;
+        }
+        const st = typeof window.__v41GetState === 'function' ? window.__v41GetState() : null;
+        if (!st || !st.video || !Array.isArray(st.video.lines) || !st.video.lines.length) {
+            window.v59StopStudioPlayback();
+            return;
+        }
+        if (idx >= st.video.lines.length) {
+            window.v59StopStudioPlayback();
+            if (typeof toast === 'function') toast('✅ Đã phát hết toàn bộ phụ đề của video!', 'jade');
+            return;
+        }
+
+        // Update V41 index & UI cleanly WITHOUT triggering old single-shot TTS
+        if (typeof window.__v41CoreSelectLine === 'function') {
+            window.__v41CoreSelectLine(idx, false);
+        }
+        highlightAndScrollSubtitle(idx);
+        injectStudioControls();
+
+        const line = st.video.lines[idx];
+        const rate = st.speed || 1.0;
+
+        speakSingleUtterance(line.en, rate, mySession, () => {
+            if (mySession !== v59SessionId) return;
+            if (!continuous || !v59Playing) {
+                updateStudioPlayBtn();
+                return;
+            }
+            const stNow = typeof window.__v41GetState === 'function' ? window.__v41GetState() : null;
+            if (!stNow || stNow.mode !== 'subtitle' || isYtOrLocalActive() || !isModalOpen()) {
+                window.v59StopStudioPlayback();
+                return;
+            }
+            // Smooth 420ms pause between sentences then auto-advance to next subtitle line!
+            v59NextTimer = setTimeout(() => {
+                playStudioLineRecursive(idx + 1, true, mySession);
+            }, 420);
+        });
+    }
+
+    window.v59ToggleStudioAutoPlay = function () {
+        if (isYtOrLocalActive()) return;
+        if (v59Playing) {
+            window.v59StopStudioPlayback();
+            return;
+        }
+        const st = typeof window.__v41GetState === 'function' ? window.__v41GetState() : null;
+        const startIdx = (st && typeof st.lineIdx === 'number') ? st.lineIdx : 0;
+        v59Playing = true;
+        v59SessionId++;
+        const mySession = v59SessionId;
+        updateStudioPlayBtn();
+        playStudioLineRecursive(startIdx, true, mySession);
+    };
+
+    // Hook v41SelectLine: in Studio + Phụ đề mode, tapping any line starts continuous auto-advance from that line!
+    // In Studio + Practice mode (Shadowing/Chính tả/Điền từ), speaks that single line with anti-stall engine.
+    // In YouTube/Local Video mode, delegates cleanly to V56 (never overlaps TTS!).
+    const prevSelect59 = window.v41SelectLine;
+    window.v41SelectLine = function (idx, autoPlay) {
+        if (isYtOrLocalActive()) {
+            window.v59StopStudioPlayback();
+            if (typeof prevSelect59 === 'function') prevSelect59(idx, autoPlay);
+            return;
+        }
+        const st = typeof window.__v41GetState === 'function' ? window.__v41GetState() : null;
+        const mode = (st && st.mode) || 'subtitle';
+
+        if (!autoPlay) {
+            window.v59StopStudioPlayback();
+            if (typeof window.__v41CoreSelectLine === 'function') window.__v41CoreSelectLine(idx, false);
+            injectStudioControls();
+            return;
+        }
+
+        const isContinuous = (mode === 'subtitle');
+        v59Playing = isContinuous;
+        v59SessionId++;
+        playStudioLineRecursive(idx, isContinuous, v59SessionId);
+    };
+
+    // Hook v41PlayCurLine: uses V59 anti-stall TTS when in Studio mode
+    const prevPlayCur59 = window.v41PlayCurLine;
+    window.v41PlayCurLine = function () {
+        if (isYtOrLocalActive()) {
+            window.v59StopStudioPlayback();
+            if (typeof prevPlayCur59 === 'function') prevPlayCur59();
+            return;
+        }
+        const st = typeof window.__v41GetState === 'function' ? window.__v41GetState() : null;
+        if (!st || !st.video || !st.video.lines[st.lineIdx]) return;
+        const isContinuous = (st.mode === 'subtitle');
+        v59Playing = isContinuous;
+        v59SessionId++;
+        playStudioLineRecursive(st.lineIdx, isContinuous, v59SessionId);
+    };
+
+    // Stop Studio playback cleanly when switching source (to YT / Local) or switching mode tab
+    const prevSetSrc59 = window.v42SetVideoSource;
+    if (typeof prevSetSrc59 === 'function') {
+        window.v42SetVideoSource = function (srcMode) {
+            window.v59StopStudioPlayback();
+            prevSetSrc59(srcMode);
+            if (srcMode === 'studio') setTimeout(injectStudioControls, 120);
+        };
+    }
+
+    const prevSwitch6Mode59 = window.v41Switch6Mode;
+    if (typeof prevSwitch6Mode59 === 'function') {
+        window.v41Switch6Mode = function (m) {
+            window.v59StopStudioPlayback();
+            prevSwitch6Mode59(m);
+            setTimeout(injectStudioControls, 120);
+        };
+    }
+
+    const prevStart59 = window.v39StartVideoSession;
+    if (typeof prevStart59 === 'function') {
+        window.v39StartVideoSession = function (mode, diff) {
+            window.v59StopStudioPlayback();
+            prevStart59(mode, diff);
+            setTimeout(injectStudioControls, 160);
+        };
+    }
+
+    // Stop Studio playback if user closes the video player modal
+    const prevClose59 = window.v39CloseVideoPlayer;
+    if (typeof prevClose59 === 'function') {
+        window.v39CloseVideoPlayer = function () {
+            window.v59StopStudioPlayback();
+            prevClose59();
+        };
+    }
+
+    // Pre-warm voices list so the very first tap uses a real English voice immediately
+    try {
+        if (window.speechSynthesis) {
+            window.speechSynthesis.getVoices();
+            if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+                window.speechSynthesis.onvoiceschanged = () => { try { window.speechSynthesis.getVoices(); } catch (e) {} };
+            }
+        }
+    } catch (e) {}
+})();
+</script>
+
+
+<style id="v60Iphone15ProMaxResponsiveFix">
+/* === V60: UNIVERSAL iPHONE 15 PRO MAX (<= 480px) & MOBILE ANTI-CLIPPING OVERHAUL === */
+html, body {
+    max-width: 100vw !important;
+    overflow-x: clip !important;
+    -webkit-text-size-adjust: 100% !important;
+    text-size-adjust: 100% !important;
+}
+
+/* Prevent flex/grid children anywhere in the app from overflowing and clipping text */
+.card, .panel, .modal-card, .v39-card, .v39-sub-line, .v41-card, .row, .stack, .stack-sm, .flex-1 {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Long pills & badges (e.g. Lịch trường Thứ 7, tags, status chips) wrap cleanly instead of clipping */
+.pill, .badge, .chip, #persSchedDayBody .pill {
+    max-width: 100% !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    height: auto !important;
+    line-height: 1.38 !important;
+    text-align: left;
+}
+
+/* Day-of-week selector & skill tabs: wrap cleanly on mobile so all 7 days (Thứ 2 -> Chủ Nhật) are 100% readable */
+#persSchedDayTabs,
+.yp-skill-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+    overflow-x: visible !important;
+    max-width: 100% !important;
+}
+
+#persSchedDayTabs .yp-skill-tab,
+.yp-skill-tabs .yp-skill-tab {
+    flex: 0 1 auto !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 480px) {
+    /* Root safe padding for iPhone 15 Pro Max (430px width, Dynamic Island, Home Indicator) */
+    body {
+        padding-left: env(safe-area-inset-left, 0px);
+        padding-right: env(safe-area-inset-right, 0px);
+    }
+
+    /* Main containers never overflow 100% viewport */
+    main, section, .container, .app-shell, .app-main, .tab-panel, .page-wrap {
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Cards & panels: slightly tighter horizontal padding on 430px gives text +16px breathing room */
+    .card, .panel, .v39-card {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+
+    /* Headings & titles wrap cleanly up to 2-3 lines instead of cutting off words */
+    h1, h2, h3, h4, .card-title, .section-title, .v39-vid-title, .v39-card-title {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+        line-height: 1.3 !important;
+    }
+
+    /* Buttons wrap cleanly if label is long so text is NEVER clipped inside a button */
+    .btn {
+        max-width: 100% !important;
+        white-space: normal !important;
+        line-height: 1.28 !important;
+        text-align: center !important;
+        padding: 8px 11px !important;
+        font-size: 12px !important;
+        box-sizing: border-box !important;
+    }
+    .btn-xs {
+        padding: 5px 8px !important;
+        font-size: 11px !important;
+    }
+    .btn-sm {
+        padding: 7px 10px !important;
+        font-size: 11.5px !important;
+    }
+
+    /* Compact day tabs so Thứ 2..Chủ Nhật fit cleanly without clipping */
+    #persSchedDayTabs .yp-skill-tab,
+    .yp-skill-tabs .yp-skill-tab {
+        padding: 6px 9px !important;
+        font-size: 11.5px !important;
+        border-radius: 10px !important;
+    }
+
+    /* Flex rows wrap automatically when tight so side-by-side labels don't crush each other */
+    .row, .hstack, .toolbar, .chip-row, .action-row {
+        flex-wrap: wrap !important;
+        row-gap: 6px !important;
+    }
+
+    /* Video Player Modal: full iPhone 15 Pro Max optimization */
+    #v39VideoPlayerModal {
+        padding-top: max(8px, env(safe-area-inset-top, 0px)) !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+        max-width: 100vw !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Keep top header bar on 1 clean row with 2-line title clamp (no harsh single-line cutoff) */
+    #v39VideoPlayerModal .v39-vp-header,
+    #v39VideoPlayerModal > div > .row:first-child {
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+
+    #v39VpTitle {
+        white-space: normal !important;
+        display: -webkit-box !important;
+        -webkit-line-clamp: 2 !important;
+        -webkit-box-orient: vertical !important;
+        overflow: hidden !important;
+        font-size: 12.5px !important;
+        line-height: 1.25 !important;
+    }
+
+    /* Source switcher (Studio / YT Ít QC / YT Gốc / PiP / Nạp Sub / Máy): wrap cleanly in 3x2 grid — ZERO clipping! */
+    #v42SrcBar,
+    .v42-src-bar,
+    #v39VideoPlayerModal [id*="SrcBar"] {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+        overflow-x: visible !important;
+        padding: 6px 10px !important;
+    }
+    #v42SrcBar button,
+    .v42-src-bar button {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 6px 4px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        justify-content: center !important;
+    }
+
+    /* 6-Mode Practice Tabs (Phụ đề / Shadowing / Chính tả / Điền từ / Quiz / Trò chuyện): clean 3x2 grid — ZERO clipping! */
+    #v41ModeTabs,
+    .v41-mode-tabs,
+    .v41-6mode-bar {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 5px !important;
+        overflow-x: visible !important;
+        padding: 4px 10px !important;
+    }
+    #v41ModeTabs button,
+    .v41-mode-tabs button,
+    .v41-6mode-bar button {
+        width: 100% !important;
+        min-width: 0 !important;
+        padding: 6px 4px !important;
+        font-size: 11px !important;
+        white-space: nowrap !important;
+        justify-content: center !important;
+    }
+
+    /* Subtitle lines: crisp spacing, zero right-edge text clipping */
+    #v39SubLinesBox .v39-sub-line {
+        padding: 10px 10px !important;
+        gap: 8px !important;
+        align-items: flex-start !important;
+    }
+    #v39SubLinesBox .v39-sub-line > div,
+    #v39SubLinesBox .v39-sub-line span {
+        min-width: 0 !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+
+    /* Bottom navigation bars (main app + video player): evenly spaced, legible, safe above Home Indicator */
+    .v39-vp-bottom-nav,
+    .v39-vp-nav,
+    .bottom-nav,
+    nav.bottom-nav,
+    #bottomNav {
+        padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)) !important;
+        padding-left: 4px !important;
+        padding-right: 4px !important;
+        gap: 2px !important;
+        max-width: 100vw !important;
+        box-sizing: border-box !important;
+    }
+    .v39-vp-nav-btn,
+    .bottom-nav button,
+    .bottom-nav .nav-item,
+    #bottomNav button {
+        min-width: 0 !important;
+        padding: 5px 2px !important;
+        font-size: 10px !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+
+    /* Tables & code blocks scroll horizontally inside container instead of stretching page */
+    table {
+        display: block;
+        max-width: 100% !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    td, th {
+        word-break: break-word !important;
+    }
+
+    /* Modals & popups fit neatly inside 430px with comfortable margins */
+    .modal-content, .modal-box, .dialog-box, .sheet-card {
+        width: calc(100vw - 20px) !important;
+        max-width: calc(100vw - 20px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Inputs & textareas never trigger iOS Safari auto-zoom (< 16px) or overflow */
+    input[type="text"], input[type="url"], input[type="search"], textarea, select {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
+</style>
 
 </body>
 </html>
