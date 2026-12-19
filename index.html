@@ -38111,5 +38111,532 @@ html, body {
 }
 </style>
 
+
+<script id="v62NaturalVoiceAndViTranslations">
+// === V62: NATURAL HUMAN STUDIO AUDIO + REAL VIETNAMESE TRANSLATIONS EVERYWHERE ===
+(function () {
+    const V62_CACHE_KEY = 'v62_en_vi_cache_v1';
+    const V62_LINKER_VI = {"Nevertheless": "Tuy nhiên", "Notwithstanding this": "Mặc dù vậy", "Conversely": "Ngược lại", "By contrast": "Trái lại", "Albeit": "Mặc dù", "Whereas": "Trong khi đó", "Consequently": "Hệ quả là", "Hence": "Do đó", "Thereby + V-ing": "Nhờ đó mà", "Stemming from": "Bắt nguồn từ", "Owing to the fact that": "Do thực tế là", "As a corollary": "Như một hệ quả tất yếu", "Furthermore": "Hơn nữa", "Moreover": "Thêm vào đó", "Equally important": "Quan trọng không kém", "Compounding this issue": "Làm trầm trọng thêm vấn đề này", "In addition to this": "Ngoài điều này ra", "Admittedly": "Phải thừa nhận rằng", "Granted that": "Giả sử / Dẫu rằng", "While it is undeniable that": "Dù không thể phủ nhận rằng", "Be that as it may": "Dẫu sao đi nữa", "Despite the merits of": "Bất chấp những ưu điểm của", "A prime example of this is": "Một ví dụ điển hình là", "This is exemplified by": "Điều này được minh họa bởi", "Notably": "Đáng chú ý là", "To illustrate this point": "Để minh họa điểm này", "On balance": "Xét tổng thể", "All things considered": "Cân nhắc mọi khía cạnh", "Ultimately": "Sau cùng", "To recapitulate": "Tóm lại"};
+
+    let v62Cache = {};
+    try { v62Cache = JSON.parse(localStorage.getItem(V62_CACHE_KEY) || '{}') || {}; } catch (e) { v62Cache = {}; }
+    function saveCache() {
+        try {
+            const keys = Object.keys(v62Cache);
+            if (keys.length > 600) {
+                keys.slice(0, keys.length - 500).forEach(k => delete v62Cache[k]);
+            }
+            localStorage.setItem(V62_CACHE_KEY, JSON.stringify(v62Cache));
+        } catch (e) {}
+    }
+
+    // 1. FREE INSTANT EN -> VI TRANSLATOR (Google Translate gtx + MyMemory fallback, ZERO API key needed!)
+    window.v62TranslateEnToVi = async function (text) {
+        const clean = String(text || '').trim();
+        if (!clean) return '';
+        const key = clean.toLowerCase();
+        if (v62Cache[key]) return v62Cache[key];
+        try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 5000);
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=vi&dt=t&q=${encodeURIComponent(clean)}`;
+            const res = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(t);
+            if (res.ok) {
+                const data = await res.json();
+                if (Array.isArray(data) && Array.isArray(data[0])) {
+                    const vi = data[0].map(seg => (Array.isArray(seg) && seg[0]) ? seg[0] : '').join('').trim();
+                    if (vi && vi.toLowerCase() !== key) {
+                        v62Cache[key] = vi;
+                        saveCache();
+                        return vi;
+                    }
+                }
+            }
+        } catch (e) {}
+        // Fallback: MyMemory free CORS API
+        try {
+            const ctrl = new AbortController();
+            const t = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(clean)}&langpair=en|vi`, { signal: ctrl.signal });
+            clearTimeout(t);
+            if (res.ok) {
+                const d = await res.json();
+                const vi = String(d?.responseData?.translatedText || '').trim();
+                if (vi && vi.toLowerCase() !== key && !/MYMEMORY WARNING/i.test(vi)) {
+                    v62Cache[key] = vi;
+                    saveCache();
+                    return vi;
+                }
+            }
+        } catch (e) {}
+        return '';
+    };
+
+    // 2. FREE FULL DICTIONARY LOOKUP (Real IPA + POS + Example + Vietnamese Meaning, ZERO API key needed!)
+    window.v62LookupWordFull = async function (word) {
+        const clean = String(word || '').replace(/[^a-zA-Z'\- ]/g, '').trim();
+        if (!clean) return null;
+        const [viMain, dictInfo] = await Promise.all([
+            window.v62TranslateEnToVi(clean),
+            (async () => {
+                try {
+                    const ctrl = new AbortController();
+                    const t = setTimeout(() => ctrl.abort(), 4500);
+                    const r = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean.toLowerCase())}`, { signal: ctrl.signal });
+                    clearTimeout(t);
+                    if (!r.ok) return null;
+                    const arr = await r.json();
+                    const entry = Array.isArray(arr) ? arr[0] : null;
+                    if (!entry) return null;
+                    const ipa = entry.phonetic || (entry.phonetics || []).find(p => p && p.text)?.text || '';
+                    const m0 = (entry.meanings || [])[0];
+                    const pos = m0?.partOfSpeech || '';
+                    let ex = '';
+                    for (const m of (entry.meanings || [])) {
+                        for (const def of (m.definitions || [])) {
+                            if (def.example && def.example.length <= 130) { ex = def.example; break; }
+                        }
+                        if (ex) break;
+                    }
+                    return { ipa, pos, ex };
+                } catch (e) { return null; }
+            })()
+        ]);
+        const exEn = (dictInfo && dictInfo.ex) ? dictInfo.ex : '';
+        const exVi = exEn ? await window.v62TranslateEnToVi(exEn) : '';
+        return {
+            word: clean,
+            ipa: (dictInfo && dictInfo.ipa) || '',
+            pos: (dictInfo && dictInfo.pos) || 'vocab',
+            vi: viMain || '',
+            ex: exEn,
+            exVi: exVi
+        };
+    };
+
+    // 3. NATURAL HUMAN STUDIO VOICE ENGINE (Youdao Human UK/US Audio First -> Natural OS Fallback)
+    let v62ActiveAudio = null;
+    let v62AudioToken = 0;
+
+    function stopV62Audio() {
+        v62AudioToken++;
+        if (v62ActiveAudio) {
+            try { v62ActiveAudio.pause(); v62ActiveAudio.src = ''; } catch (e) {}
+            v62ActiveAudio = null;
+        }
+    }
+
+    function chunkForHumanVoice(text) {
+        const clean = String(text || '').replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        if (clean.length <= 155) return [clean];
+        const parts = clean.split(/(?<=[.!?;,—–])\s+/);
+        const chunks = [];
+        let cur = '';
+        for (const p of parts) {
+            if ((cur + ' ' + p).trim().length <= 155) cur = (cur + ' ' + p).trim();
+            else {
+                if (cur) chunks.push(cur);
+                cur = p.length > 155 ? p.slice(0, 155) : p;
+            }
+        }
+        if (cur) chunks.push(cur);
+        return chunks;
+    }
+
+    function playHumanAudioSequence(text, rate, accent, onFallback) {
+        if (!navigator.onLine) { if (onFallback) onFallback(); return; }
+        const chunks = chunkForHumanVoice(text);
+        if (!chunks.length) return;
+        stopV62Audio();
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+        const myToken = v62AudioToken;
+        const typeCode = (String(accent || 'US').toUpperCase() === 'UK') ? 1 : 2;
+        let idx = 0;
+        const playNext = () => {
+            if (myToken !== v62AudioToken || idx >= chunks.length) return;
+            const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunks[idx])}&type=${typeCode}`;
+            const audio = new Audio(url);
+            audio.playbackRate = Math.max(0.65, Math.min(1.4, Number(rate) || 1.0));
+            v62ActiveAudio = audio;
+            let settled = false;
+            const fail = () => {
+                if (settled || myToken !== v62AudioToken) return;
+                settled = true;
+                stopV62Audio();
+                if (onFallback) onFallback();
+            };
+            audio.onended = () => {
+                if (settled || myToken !== v62AudioToken) return;
+                settled = true;
+                idx++;
+                playNext();
+            };
+            audio.onerror = fail;
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') p.catch(fail);
+        };
+        playNext();
+    }
+
+    // Override speakSentenceNative so Flashcard UK/US & all English sentence audio uses Natural Human Studio Voice!
+    const origSpeakNative62 = window.speakSentenceNative;
+    if (typeof origSpeakNative62 === 'function') {
+        window.speakSentenceNative = function (text, isSlow, forcedAcc) {
+            const clean = String(text || '').trim();
+            if (!clean) return;
+            // Only use human English studio voice for English text (not Vietnamese UI text)
+            const hasVi = /[àáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]/i.test(clean);
+            if (hasVi) {
+                stopV62Audio();
+                return origSpeakNative62(clean, isSlow, forcedAcc);
+            }
+            const acc = forcedAcc || (typeof currentAccent !== 'undefined' ? currentAccent : 'US');
+            const rate = isSlow ? 0.78 : 1.0;
+            playHumanAudioSequence(clean, rate, acc, () => {
+                origSpeakNative62(clean, isSlow, forcedAcc);
+            });
+        };
+    }
+
+    // Clean up robotic Vietnamese TTS pronunciation in Kho 100 Tính Năng (OLED, Reading Ruler, FPS, 120Hz, RAM...)
+    if (window.speechSynthesis && typeof window.speechSynthesis.speak === 'function') {
+        const origSpeak62 = window.speechSynthesis.speak.bind(window.speechSynthesis);
+        window.speechSynthesis.speak = function (utterance) {
+            try {
+                if (utterance && typeof utterance.text === 'string' && /vi/i.test(utterance.lang || '')) {
+                    utterance.text = utterance.text
+                        .replace(/OLED/gi, 'ô lét')
+                        .replace(/True-Black/gi, 'đen tuyệt đối')
+                        .replace(/Reading Ruler/gi, 'thước dẫn dòng đọc')
+                        .replace(/Liquid Glass/gi, 'giao diện kính lỏng')
+                        .replace(/Instant Tap Engine/gi, 'chạm tức thì')
+                        .replace(/Crash Guard/gi, 'chống sập ứng dụng')
+                        .replace(/120Hz/gi, '120 héc')
+                        .replace(/FPS/gi, 'khung hình trên giây')
+                        .replace(/Click Synth/gi, 'âm thanh phím cơ')
+                        .replace(/\(20-20-20\)|20-20-20/g, '20 20 20')
+                        .replace(/\bVRAM\b/gi, 'bộ nhớ đồ họa')
+                        .replace(/\bGPU\b/gi, 'đồ họa')
+                        .replace(/\bAudio\b/gi, 'âm thanh')
+                        .replace(/\s+/g, ' ').trim();
+                    if (!utterance.rate || utterance.rate === 1) utterance.rate = 1.05;
+                }
+            } catch (e) {}
+            return origSpeak62(utterance);
+        };
+    }
+
+    // 4. AUTO-HEAL BROKEN SRS FLASHCARDS + SHOW VIETNAMESE TRANSLATION UNDER EVERY EXAMPLE SENTENCE
+    const healingWords = new Set();
+    function ensureExampleViEl(exEl) {
+        if (!exEl || !exEl.parentNode) return null;
+        let viEl = document.getElementById('v62FcExampleVi');
+        if (!viEl) {
+            viEl = document.createElement('div');
+            viEl.id = 'v62FcExampleVi';
+            viEl.style.cssText = 'margin-top:5px;font-size:12.5px;color:var(--jade, #059669);font-weight:600;line-height:1.4;font-style:normal;';
+            exEl.parentNode.insertBefore(viEl, exEl.nextSibling);
+        }
+        return viEl;
+    }
+
+    async function healAndTranslateCurrentCard() {
+        const wordEl = document.getElementById('fcWord');
+        const meanEl = document.getElementById('fcMeaning');
+        const exEl = document.getElementById('fcExample');
+        const ipaEl = document.getElementById('fcIpa');
+        if (!wordEl || !meanEl || !exEl) return;
+
+        const word = (wordEl.textContent || '').trim();
+        if (!word || /Chưa có từ|Hôm nay đã ôn|Đã thuộc 100%/i.test(word)) {
+            const viEl = document.getElementById('v62FcExampleVi');
+            if (viEl) viEl.textContent = '';
+            return;
+        }
+
+        const curMeaning = (meanEl.textContent || '').trim();
+        const curEx = (exEl.textContent || '').trim().replace(/^"|"$/g, '');
+        const needsMeaningHeal = /thêm API Key Gemini|Từ đã lưu từ|để tra tự động mọi từ hiếm/i.test(curMeaning);
+        const needsExHeal = /^Practice using /i.test(curEx);
+
+        // A. Auto-heal broken card (like "Import") with real Vietnamese meaning + real IPA + real example!
+        if ((needsMeaningHeal || needsExHeal) && !healingWords.has(word.toLowerCase())) {
+            healingWords.add(word.toLowerCase());
+            const viEl = ensureExampleViEl(exEl);
+            if (needsMeaningHeal) meanEl.textContent = '⏳ Đang dịch nghĩa tiếng Việt...';
+            const info = await window.v62LookupWordFull(word);
+            if (info && info.vi) {
+                // Persist fix into VOCAB_DATABASE & localStorage
+                try {
+                    if (typeof VOCAB_DATABASE !== 'undefined' && Array.isArray(VOCAB_DATABASE)) {
+                        const item = VOCAB_DATABASE.find(v => v && String(v.word || '').toLowerCase() === word.toLowerCase());
+                        if (item) {
+                            if (needsMeaningHeal) item.meaning = `${info.vi} (${info.pos})`;
+                            if (info.ipa && !item.ipa) item.ipa = info.ipa;
+                            if (needsExHeal && info.ex) item.example = info.ex;
+                            if (info.exVi) item.exampleVi = info.exVi;
+                        }
+                    }
+                    const savedCustom = JSON.parse(localStorage.getItem('ielts_custom_vocab_v1') || '[]');
+                    if (Array.isArray(savedCustom)) {
+                        let touched = false;
+                        savedCustom.forEach(item => {
+                            if (item && String(item.word || '').toLowerCase() === word.toLowerCase()) {
+                                if (needsMeaningHeal) item.meaning = `${info.vi} (${info.pos})`;
+                                if (info.ipa && !item.ipa) item.ipa = info.ipa;
+                                if (needsExHeal && info.ex) item.example = info.ex;
+                                touched = true;
+                            }
+                        });
+                        if (touched) localStorage.setItem('ielts_custom_vocab_v1', JSON.stringify(savedCustom));
+                    }
+                } catch (e) {}
+
+                // Update live DOM if still on the same word
+                if ((document.getElementById('fcWord')?.textContent || '').trim().toLowerCase() === word.toLowerCase()) {
+                    if (needsMeaningHeal) meanEl.textContent = `${info.vi} (${info.pos})`;
+                    if (info.ipa && ipaEl && (!ipaEl.textContent || ipaEl.textContent === '/.../')) ipaEl.textContent = info.ipa;
+                    if (needsExHeal && info.ex) exEl.textContent = `"${info.ex}"`;
+                    if (viEl && info.exVi) viEl.textContent = `🇻🇳 ${info.exVi}`;
+                }
+            }
+        }
+
+        // B. Always show Vietnamese translation directly under the English example sentence!
+        const latestEx = (document.getElementById('fcExample')?.textContent || '').trim().replace(/^"|"$/g, '');
+        const viEl = ensureExampleViEl(exEl);
+        if (viEl && latestEx && /[a-zA-Z]/.test(latestEx) && !/Chưa có từ|Bấm "Thuộc/i.test(latestEx)) {
+            const cached = v62Cache[latestEx.toLowerCase()];
+            if (cached) {
+                viEl.textContent = `🇻🇳 ${cached}`;
+            } else {
+                viEl.textContent = '🇻🇳 Đang dịch câu ví dụ...';
+                const tr = await window.v62TranslateEnToVi(latestEx);
+                if ((document.getElementById('fcWord')?.textContent || '').trim().toLowerCase() === word.toLowerCase()) {
+                    viEl.textContent = tr ? `🇻🇳 ${tr}` : '';
+                }
+            }
+        }
+    }
+
+    // Hook renderFlashcard so every card flip/next automatically heals & translates
+    if (typeof window.renderFlashcard === 'function') {
+        const origRenderFc = window.renderFlashcard;
+        window.renderFlashcard = function () {
+            const res = origRenderFc.apply(this, arguments);
+            setTimeout(healAndTranslateCurrentCard, 30);
+            return res;
+        };
+    }
+    setTimeout(healAndTranslateCurrentCard, 600);
+
+    // 5. UPGRADE v39LookupWord SO TAPPING ANY WORD NEVER SHOWS "thêm API Key Gemini" PLACEHOLDER
+    const origLookup62 = window.v39LookupWord;
+    if (typeof origLookup62 === 'function') {
+        window.v39LookupWord = async function (rawWord) {
+            await origLookup62(rawWord);
+            // If the popup ended up with the placeholder text, immediately replace with real free EN->VI lookup!
+            const pop = document.querySelector('.v39-dict-pop, [data-v39-dict-pop]');
+            if (pop && /thêm API Key Gemini|để tra tự động mọi từ hiếm/i.test(pop.textContent || '')) {
+                const info = await window.v62LookupWordFull(rawWord);
+                if (info && info.vi) {
+                    pop.innerHTML = pop.innerHTML.replace(
+                        /Bấm 🔊 Nghe hoặc thêm API Key Gemini để tra tự động mọi từ hiếm\.?/g,
+                        `${info.vi}${info.exVi ? '<div style="margin-top:4px;font-size:12px;opacity:.85;">🇻🇳 ' + info.exVi + '</div>' : ''}`
+                    );
+                }
+            }
+        };
+    }
+
+    // 6. ADD VIETNAMESE MEANINGS TO ALL 31 ACADEMIC LINKERS IN "11. Kho Từ Nối Học Thuật"
+    function decorateLinkerChips() {
+        const box = document.getElementById('f11l');
+        if (!box) return;
+        box.querySelectorAll('[data-cp]').forEach(btn => {
+            if (btn.dataset.v62Vi) return;
+            const en = btn.dataset.cp;
+            const vi = V62_LINKER_VI[en];
+            if (vi) {
+                btn.dataset.v62Vi = '1';
+                btn.innerHTML = `<span>${en}</span> <span style="opacity:.78;font-weight:500;font-size:10.5px;">· ${vi}</span>`;
+            }
+        });
+    }
+    const obs62 = new MutationObserver(() => {
+        if (document.getElementById('f11l')) decorateLinkerChips();
+    });
+    if (document.body) obs62.observe(document.body, { childList: true, subtree: true });
+    setTimeout(decorateLinkerChips, 800);
+})();
+</script>
+
+
+<script id="v63UniversalHumanVoiceAllFeatures">
+// === V63: UNIVERSAL NATURAL HUMAN STUDIO VOICE FOR ALL FEATURES ===
+(function () {
+    if (!window.speechSynthesis || window.__v63UniversalVoiceInstalled) return;
+    window.__v63UniversalVoiceInstalled = true;
+
+    const nativeSpeak = window.speechSynthesis.speak.bind(window.speechSynthesis);
+    const nativeCancel = window.speechSynthesis.cancel.bind(window.speechSynthesis);
+
+    let v63Audio = null;
+    let v63Token = 0;
+
+    function stopHumanAudio() {
+        v63Token++;
+        if (v63Audio) {
+            try { v63Audio.pause(); v63Audio.src = ''; } catch (e) {}
+            v63Audio = null;
+        }
+    }
+
+    function chunkEnglishText(text) {
+        const clean = String(text || '').replace(/[“”"]/g, '').replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        if (clean.length <= 155) return [clean];
+        const parts = clean.split(/(?<=[.!?;,—–])\s+/);
+        const chunks = [];
+        let cur = '';
+        for (const p of parts) {
+            if ((cur + ' ' + p).trim().length <= 155) cur = (cur + ' ' + p).trim();
+            else {
+                if (cur) chunks.push(cur);
+                if (p.length > 155) {
+                    const words = p.split(/\s+/);
+                    let wBuf = '';
+                    for (const w of words) {
+                        if ((wBuf + ' ' + w).trim().length <= 150) wBuf = (wBuf + ' ' + w).trim();
+                        else { if (wBuf) chunks.push(wBuf); wBuf = w; }
+                    }
+                    cur = wBuf;
+                } else {
+                    cur = p;
+                }
+            }
+        }
+        if (cur) chunks.push(cur);
+        return chunks;
+    }
+
+    function isVietnameseText(txt, lang) {
+        if (/^vi/i.test(lang || '')) return true;
+        return /[àáảãạăắằẳẵặâấầẩẫậđèéẻẽẹêếềểễệìíỉĩịòóỏõọôốồổỗộơớờởỡợùúủũụưứừửữựỳýỷỹỵ]/i.test(txt || '');
+    }
+
+    function resolveAccentType(utterance) {
+        const lang = (utterance && utterance.lang) || '';
+        const vName = (utterance && utterance.voice && utterance.voice.name) || '';
+        if (/en[-_]GB/i.test(lang) || /\bUK\b|British|Daniel|Serena/i.test(vName)) return 1; // UK Human
+        if (/en[-_]US/i.test(lang) || /\bUS\b|American|Samantha|Alex/i.test(vName)) return 2; // US Human
+        try {
+            if (typeof currentAccent !== 'undefined' && String(currentAccent).toUpperCase() === 'UK') return 1;
+        } catch (e) {}
+        return 2; // Default US Natural Human
+    }
+
+    // Hook cancel() globally so stopping audio anywhere stops both human audio & native TTS
+    window.speechSynthesis.cancel = function () {
+        stopHumanAudio();
+        return nativeCancel();
+    };
+
+    // Hook speak() globally so EVERY English feature in the app gets Natural Human Studio Audio
+    // with faithful onstart / onend callbacks (preserving Studio continuous auto-advance, CBT, Books, Games!)
+    window.speechSynthesis.speak = function (utterance) {
+        try {
+            if (!utterance || typeof utterance.text !== 'string') return nativeSpeak(utterance);
+            const rawText = utterance.text.trim();
+            if (!rawText) return nativeSpeak(utterance);
+
+            // Vietnamese utterances use cleaned native Vietnamese voice (best available vi-VN)
+            if (isVietnameseText(rawText, utterance.lang)) {
+                stopHumanAudio();
+                try {
+                    const voices = window.speechSynthesis.getVoices() || [];
+                    const bestVi = voices.find(v => /^vi/i.test(v.lang) && /Linh|Google|HoaiMy|Enhanced|Premium/i.test(v.name))
+                        || voices.find(v => /^vi/i.test(v.lang));
+                    if (bestVi && !utterance.voice) utterance.voice = bestVi;
+                } catch (e) {}
+                return nativeSpeak(utterance);
+            }
+
+            // English utterances: play real UK/US Human Studio Audio when online!
+            if (!navigator.onLine) return nativeSpeak(utterance);
+
+            const chunks = chunkEnglishText(rawText);
+            if (!chunks.length) return nativeSpeak(utterance);
+
+            stopHumanAudio();
+            nativeCancel();
+            const myToken = v63Token;
+            const typeCode = resolveAccentType(utterance);
+            const rate = Math.max(0.65, Math.min(1.5, Number(utterance.rate) || 1.0));
+            let idx = 0;
+            let started = false;
+
+            const fallbackNative = () => {
+                if (myToken !== v63Token) return;
+                stopHumanAudio();
+                nativeSpeak(utterance);
+            };
+
+            const playNextChunk = () => {
+                if (myToken !== v63Token) return;
+                if (idx >= chunks.length) {
+                    v63Audio = null;
+                    if (typeof utterance.onend === 'function') {
+                        try { utterance.onend(new Event('end')); } catch (e) {}
+                    }
+                    return;
+                }
+                const url = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunks[idx])}&type=${typeCode}`;
+                const audio = new Audio(url);
+                audio.playbackRate = rate;
+                audio.volume = typeof utterance.volume === 'number' ? utterance.volume : 1.0;
+                v63Audio = audio;
+                let settled = false;
+
+                audio.onplay = () => {
+                    if (!started && myToken === v63Token) {
+                        started = true;
+                        if (typeof utterance.onstart === 'function') {
+                            try { utterance.onstart(new Event('start')); } catch (e) {}
+                        }
+                    }
+                };
+                audio.onended = () => {
+                    if (settled || myToken !== v63Token) return;
+                    settled = true;
+                    idx++;
+                    playNextChunk();
+                };
+                audio.onerror = () => {
+                    if (settled || myToken !== v63Token) return;
+                    settled = true;
+                    fallbackNative();
+                };
+                const p = audio.play();
+                if (p && typeof p.catch === 'function') {
+                    p.catch(() => {
+                        if (settled || myToken !== v63Token) return;
+                        settled = true;
+                        fallbackNative();
+                    });
+                }
+            };
+
+            playNextChunk();
+            return;
+        } catch (e) {
+            return nativeSpeak(utterance);
+        }
+    };
+})();
+</script>
+
 </body>
 </html>
