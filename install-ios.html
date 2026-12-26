@@ -1,0 +1,270 @@
+<!-- github_pages_lien_quan_pwa/install-ios.html | HTML5 | One-tap iOS Safari profile installer -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Liên Quân Mobile" />
+  <meta name="theme-color" content="#09090B" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="lq-icon-180.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Cài đặt Liên Quân Mobile trên iPhone</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09090b;
+      --surface: #131317;
+      --border: #27272f;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #eab308;
+      --accent-hover: #facc15;
+      --accent-fg: #09090b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.45);
+      --warn-text: #fde68a;
+      --ok-text: #86efac;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: calc(28px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      padding-top: 8px;
+    }
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.375rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      max-width: 34ch;
+    }
+
+    .notice {
+      display: none;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.875rem;
+    }
+    .notice.show { display: block; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 50px;
+      padding: 0 16px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-size: 0.96875rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease, transform 100ms ease;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--muted); }
+    .btn-link {
+      background: transparent;
+      color: var(--muted);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .status {
+      min-height: 1.25rem;
+      margin: 0;
+      text-align: center;
+      font-size: 0.84375rem;
+      color: var(--muted);
+    }
+    .status.ok { color: var(--ok-text); }
+    .status.warn { color: var(--warn-text); }
+
+    h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    ol {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    ol strong { color: var(--text); font-weight: 600; }
+
+    .foot {
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <img class="app-icon" src="lq-icon-180.png" width="96" height="96" alt="Biểu tượng Liên Quân Mobile" />
+      <h1>Cài đặt Liên Quân Mobile</h1>
+      <p class="sub">Tạo biểu tượng toàn màn hình trên iPhone bằng hồ sơ cấu hình Apple (`.mobileconfig`) với MIME chuẩn.</p>
+    </header>
+
+    <div id="browserNotice" class="notice" role="alert">
+      Hãy mở trang này trực tiếp bằng <strong>Safari</strong> trên iPhone. Trình duyệt trong ứng dụng (Zalo, Messenger, Facebook, Chrome) không thể gửi hồ sơ vào Cài đặt iOS.
+    </div>
+
+    <section class="card" aria-label="Tải hồ sơ cài đặt">
+      <button type="button" class="btn btn-primary" id="installBtn" disabled>
+        <span>Đang chuẩn bị hồ sơ...</span>
+      </button>
+      <p class="status" id="statusText" aria-live="polite">Đang nạp cấu hình từ máy chủ...</p>
+      <a class="btn btn-secondary" href="./lien_quan_mobile.mobileconfig" download="lien_quan_mobile.mobileconfig">
+        Tải tệp trực tiếp (dự phòng)
+      </a>
+      <a class="btn btn-link" href="./">
+        Mở thẳng ứng dụng (dùng Chia sẻ → Thêm vào MH chính)
+      </a>
+    </section>
+
+    <section class="card" aria-label="Hướng dẫn cài đặt">
+      <h2>3 bước hoàn tất trên iPhone</h2>
+      <ol>
+        <li>Nhấn nút <strong>Cài đặt lên iPhone (Safari)</strong> ở trên rồi chọn <strong>Cho phép</strong>.</li>
+        <li>Mở ứng dụng <strong>Cài đặt</strong> → chọn <strong>Đã tải về hồ sơ</strong> (hoặc <strong>Cài đặt chung → Quản lý VPN &amp; Thiết bị</strong>).</li>
+        <li>Nhấn <strong>Cài đặt</strong> và nhập mật mã máy (hồ sơ có hiệu lực trong 8 phút sau khi tải).</li>
+      </ol>
+    </section>
+
+    <p class="foot">Hồ sơ Web Clip không chứa quyền quản trị máy. Bạn có thể gỡ bất kỳ lúc nào trong Cài đặt.</p>
+  </main>
+
+  <script>
+    (function () {
+      var installBtn = document.getElementById('installBtn');
+      var statusText = document.getElementById('statusText');
+      var browserNotice = document.getElementById('browserNotice');
+      var cachedConfigXml = null;
+
+      // Detect iOS in-app webviews / non-Safari browsers
+      var ua = navigator.userAgent || '';
+      var isIOS = /iP(hone|ad|od)/i.test(ua);
+      var isInAppOrOther = /CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Messenger|Zalo|Line|MicroMessenger|Instagram|TikTok/i.test(ua);
+      if (isIOS && isInAppOrOther) {
+        browserNotice.classList.add('show');
+      }
+
+      function setButtonReady(ready, label) {
+        installBtn.disabled = !ready;
+        installBtn.textContent = label;
+      }
+
+      // Preload XML into memory so click handler stays synchronous (required by iOS Safari 17/18/26)
+      fetch('./lien_quan_mobile.mobileconfig', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.text();
+        })
+        .then(function (text) {
+          if (!text || text.indexOf('<plist') === -1) {
+            throw new Error('Nội dung hồ sơ không hợp lệ');
+          }
+          cachedConfigXml = text;
+          setButtonReady(true, 'Cài đặt lên iPhone (Safari)');
+          statusText.textContent = 'Sẵn sàng. Nhấn nút vàng để Safari tải hồ sơ.';
+          statusText.className = 'status ok';
+        })
+        .catch(function (err) {
+          setButtonReady(false, 'Chưa tải được hồ sơ');
+          statusText.textContent = 'Không nạp được hồ sơ (' + err.message + '). Hãy dùng nút tải dự phòng bên dưới.';
+          statusText.className = 'status warn';
+        });
+
+      installBtn.addEventListener('click', function () {
+        if (!cachedConfigXml) return;
+        // Must execute synchronously inside user gesture handler for iOS Safari
+        var blob = new Blob([cachedConfigXml], { type: 'application/x-apple-aspen-config' });
+        var blobUrl = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = 'lien_quan_mobile.mobileconfig';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 60000);
+        statusText.textContent = 'Đã gửi hồ sơ. Vào Cài đặt → Đã tải về hồ sơ → Cài đặt.';
+        statusText.className = 'status ok';
+      });
+    })();
+  </script>
+</body>
+</html>
