@@ -2,6 +2,11 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>ConsentText</key>
+	<dict>
+		<key>default</key>
+		<string>Cài đặt biểu tượng Liên Quân Mobile toàn màn hình lên Màn hình chính iPhone của bạn. Bạn có thể gỡ bỏ bất kỳ lúc nào trong Cài đặt.</string>
+	</dict>
 	<key>PayloadContent</key>
 	<array>
 		<dict>
@@ -1570,7 +1575,7 @@
 			AAAAAElFTkSuQmCC
 			</data>
 			<key>IgnoreManifestScope</key>
-			<false/>
+			<true/>
 			<key>IsRemovable</key>
 			<true/>
 			<key>Label</key>
@@ -1586,7 +1591,7 @@
 			<key>PayloadType</key>
 			<string>com.apple.webClip.managed</string>
 			<key>PayloadUUID</key>
-			<string>DFB80D42-169D-4829-84E9-7009434D6E14</string>
+			<string>19217A98-5580-4F5E-8564-EA02AEA571F4</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 			<key>Precomposed</key>
@@ -1596,7 +1601,7 @@
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>Cài biểu tượng Liên Quân Mobile toàn màn hình lên Màn hình chính iPhone.</string>
+	<string>Cài ứng dụng Liên Quân Mobile toàn màn hình lên Màn hình chính iPhone.</string>
 	<key>PayloadDisplayName</key>
 	<string>Liên Quân Mobile</string>
 	<key>PayloadIdentifier</key>
@@ -1605,10 +1610,12 @@
 	<string>Liên Quân Mobile</string>
 	<key>PayloadRemovalDisallowed</key>
 	<false/>
+	<key>PayloadScope</key>
+	<string>User</string>
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>62BC0EA0-E892-4B52-8484-813788433748</string>
+	<string>ED01A0E6-93C8-496C-964C-C1F072C8931A</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
