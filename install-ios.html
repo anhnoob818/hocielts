@@ -187,8 +187,8 @@
         <span>Đang chuẩn bị hồ sơ...</span>
       </button>
       <p class="status" id="statusText" aria-live="polite">Đang nạp cấu hình từ máy chủ...</p>
-      <a class="btn btn-secondary" href="./lien_quan_mobile.mobileconfig" download="lien_quan_mobile.mobileconfig">
-        Tải tệp trực tiếp (dự phòng)
+      <a class="btn btn-secondary" href="./lien_quan_mobile.mobileconfig">
+        Mở hồ sơ trực tiếp (dự phòng)
       </a>
       <a class="btn btn-link" href="./">
         Mở thẳng ứng dụng (dùng Chia sẻ → Thêm vào MH chính)
@@ -212,7 +212,7 @@
       var installBtn = document.getElementById('installBtn');
       var statusText = document.getElementById('statusText');
       var browserNotice = document.getElementById('browserNotice');
-      var cachedConfigXml = null;
+      var cachedBase64 = null;
 
       // Detect iOS in-app webviews / non-Safari browsers
       var ua = navigator.userAgent || '';
@@ -227,42 +227,44 @@
         installBtn.textContent = label;
       }
 
-      // Preload XML into memory so click handler stays synchronous (required by iOS Safari 17/18/26)
+      function arrayBufferToBase64(buf) {
+        var bytes = new Uint8Array(buf);
+        var chunk = 0x8000;
+        var binary = '';
+        for (var i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      // Preload & base64-encode XML so click handler stays synchronous (triggers native iOS Profile Installer)
       fetch('./lien_quan_mobile.mobileconfig', { cache: 'no-store' })
         .then(function (res) {
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          return res.text();
+          return res.arrayBuffer();
         })
-        .then(function (text) {
+        .then(function (buf) {
+          var text = new TextDecoder('utf-8').decode(buf);
           if (!text || text.indexOf('<plist') === -1) {
             throw new Error('Nội dung hồ sơ không hợp lệ');
           }
-          cachedConfigXml = text;
+          cachedBase64 = arrayBufferToBase64(buf);
           setButtonReady(true, 'Cài đặt lên iPhone (Safari)');
-          statusText.textContent = 'Sẵn sàng. Nhấn nút vàng để Safari tải hồ sơ.';
+          statusText.textContent = 'Sẵn sàng. Nhấn nút vàng để Safari mở trình cài đặt hồ sơ iOS.';
           statusText.className = 'status ok';
         })
         .catch(function (err) {
           setButtonReady(false, 'Chưa tải được hồ sơ');
-          statusText.textContent = 'Không nạp được hồ sơ (' + err.message + '). Hãy dùng nút tải dự phòng bên dưới.';
+          statusText.textContent = 'Không nạp được hồ sơ (' + err.message + '). Hãy dùng nút mở trực tiếp bên dưới.';
           statusText.className = 'status warn';
         });
 
       installBtn.addEventListener('click', function () {
-        if (!cachedConfigXml) return;
-        // Must execute synchronously inside user gesture handler for iOS Safari
-        var blob = new Blob([cachedConfigXml], { type: 'application/x-apple-aspen-config' });
-        var blobUrl = URL.createObjectURL(blob);
-        var a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = 'lien_quan_mobile.mobileconfig';
-        a.style.display = 'none';
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 60000);
-        statusText.textContent = 'Đã gửi hồ sơ. Vào Cài đặt → Đã tải về hồ sơ → Cài đặt.';
+        if (!cachedBase64) return;
+        statusText.textContent = 'Đang mở hồ sơ… Chọn Cho phép → Cài đặt → Đã tải về hồ sơ → Cài đặt.';
         statusText.className = 'status ok';
+        // Synchronous navigation to data: MIME URL triggers native iOS Settings Profile prompt (not Files download)
+        window.location.href = 'data:application/x-apple-aspen-config;base64,' + cachedBase64;
       });
     })();
   </script>

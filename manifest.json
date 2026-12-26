@@ -1,6 +1,6 @@
 {
   "name": "Liên Quân Mobile",
-  "short_name": "Liên Quân",
+  "short_name": "Liên Quân Mobile",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
